@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+SPDX-License-Identifier: Apache-2.0
+-/
+import Solution
+import Headline
+
+#print axioms HardGapBarrier1.Paper.thm1_rh_subhorizon_rs2_l1
+#print axioms HardGapBarrier1.Paper.thm1_unfolding_beta_bound
+#print axioms HardGapBarrier1.Paper.thm1_mvdiag13_budget
+#print axioms HardGapBarrier1.Paper.thm1_rs2_unfolded_bound
+#print axioms HardGapBarrier1.Paper.thm2_adjoint_l1_lower_above_M0
+#print axioms HardGapBarrier1.Paper.thm2_adjoint_l1_lower_allM_small_vmax
+#print axioms HardGapBarrier1.Paper.thm2_weak_deriv_psiStar_largeM
+#print axioms HardGapBarrier1.Paper.thm2_sym4_three_line_identity
+#print axioms HardGapBarrier1.Paper.thm2_sym4_margin_allM
+#print axioms HardGapBarrier1.Paper.thm2_bh025_rational_lp_bound
+#print axioms HardGapBarrier1.Paper.thm2_sym3050_rational_lp_bound
+#print axioms HardGapBarrier1.Paper.thm2_jump_variance_le_eight_v1
+#print axioms HardGapBarrier1.Paper.thm3_w_deriv_zero_golden
+#print axioms HardGapBarrier1.Paper.thm3_lambda_star_eq_golden_iff
+#print axioms HardGapBarrier1.Paper.thm3_C2_golden_closed_form
+#print axioms HardGapBarrier1.Paper.thm3_C2_log3_half_lt_one
+#print axioms HardGapBarrier1.Paper.thm3_global_weight_unitarity_golden
+#print axioms HardGapBarrier1.Paper.thm3_global_weight_unitarity_log3
+#print axioms HardGapBarrier1.Paper.thm3_hardgap_I_neg_bound
+#print axioms HardGapBarrier1.Paper.thm3_hardgap_I_neg_bound_uniform
+#print axioms HardGapBarrier1.Paper.thm3_hardgap_J_neg_bound
+#print axioms HardGapBarrier1.Paper.thm4_subharmonic_disk_adversarial_bound
+#print axioms HardGapBarrier1.Paper.thm4_subharmonic_disk_bdy_cap_fixed_lambda
+#print axioms HardGapBarrier1.Paper.thm4_subharmonic_disk_bdy_cap_uniform
+#print axioms HardGapBarrier1.Paper.thm4_subharmonic_disk_lam1_lp
+#print axioms HardGapBarrier1.Paper.thm4_subharmonic_disk_holder_exponents
+#print axioms HardGapBarrier1.Paper.thm4_tao15_log_chowla_mu_rh
+#print axioms HardGapBarrier1.Paper.thm4_haar_shell_energy_lower_bound_rh
+#print axioms HardGapBarrier1.Paper.thm4_exists_shell_energy_ge_of_rh
+#print axioms HardGapBarrier1.Paper.thm4_rh_forces_min_block_length_M
+#print axioms HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M_with
+#print axioms HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M
+#print axioms HardGapBarrier1.Headline.headline_golden_ratio_unitarity
+#print axioms HardGapBarrier1.Headline.headline_hardgap_gonek_hejhal
+#print axioms HardGapBarrier1.Headline.headline_rh_log_chowla_and_shell_floor
+#print axioms HardGapBarrier1.Headline.headline_subharmonic_disk_and_barrier1_closure

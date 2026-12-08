@@ -1,0 +1,175 @@
+name: 5-Kernel Lean 4, Comparator, FLINT & LaTeX Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-comparator:
+    name: "Kernels 1 & 2 — Sandboxed Comparator (${{ matrix.shard }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [rs2, adjoint, gonek-disk, shell, closure]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install bubblewrap sandbox for built-in Lean v4.36.0 lake comparator
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / -- true
+
+      - name: Install Lean toolchain & official Mathlib cache ONLY (zero unsandboxed build of Solution)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+
+      - name: Run official Lean v4.36.0 sandboxed lake comparator (C++ kernel + Rust nanoda_bin)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          which nanoda_bin
+          (cd lean && lake comparator --config "comparator-${{ matrix.shard }}.json")
+
+      - name: Export NDJSON proof closures & SHA-256 certificate hashes for Kernels 3 & 4
+        run: |
+          set -euo pipefail
+          mkdir -p proof-exports
+          CFG="lean/comparator-${{ matrix.shard }}.json"
+          CHAL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["challenge_module"])' "$CFG")
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "$CFG")
+          THEOREMS=$(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["theorem_names"]))' "$CFG")
+          (cd lean && test -f ".lake/build/lib/lean/${CHAL}.olean" || lake build "$CHAL")
+          (cd lean && test -f ".lake/build/lib/lean/${SOL}.olean" || lake build "$SOL")
+          (cd lean && lake env leanexport "$CHAL" -- $THEOREMS) > "proof-exports/${CHAL}.ndjson"
+          (cd lean && lake env leanexport "$SOL" -- $THEOREMS) > "proof-exports/${SOL}.ndjson"
+          test "$(wc -l < "proof-exports/${CHAL}.ndjson")" -gt 50
+          test "$(wc -l < "proof-exports/${SOL}.ndjson")" -gt 500
+          sha256sum "proof-exports/${CHAL}.ndjson" "proof-exports/${SOL}.ndjson" | tee "proof-exports/SHA256SUMS-${{ matrix.shard }}.txt"
+
+      - name: Upload NDJSON proof export & SHA-256 certificate
+        uses: actions/upload-artifact@v7
+        with:
+          name: proof-export-ndjson-${{ matrix.shard }}
+          path: proof-exports/
+
+  verify-verified-kernels:
+    name: "Kernels 3 & 4 — Verified Checkers (${{ matrix.shard }})"
+    needs: [verify-comparator]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [rs2, adjoint, gonek-disk, shell, closure]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download sandboxed NDJSON proof exports from Comparator job
+        uses: actions/download-artifact@v7
+        with:
+          name: proof-export-ndjson-${{ matrix.shard }}
+          path: proof-exports
+
+      - name: Verify SHA-256 export certificate
+        run: sha256sum -c "proof-exports/SHA256SUMS-${{ matrix.shard }}.txt"
+
+      - name: Install Lean v4.36.0 toolchain (bundled official con-ron & con-leche binaries)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Kernel 3 — Run leanprover/con-ron (--verified Aeneas-verified Rust checker)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "lean/comparator-${{ matrix.shard }}.json")
+          con-ron --verified --jobs=2 "proof-exports/${SOL}.ndjson"
+
+      - name: Kernel 4 — Run leanprover/con-leche (--verified formally verified Lean checker)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "lean/comparator-${{ matrix.shard }}.json")
+          con-leche --verified --jobs=2 "proof-exports/${SOL}.ndjson"
+
+  verify-wfail-and-lean4lean:
+    name: "Kernel 5 & Strict Build — --wfail + leanchecker + Lean lean4lean"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Strict zero-warning, zero-sorry build (lake build --wfail)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: "--wfail"
+
+      - name: Bundled C++ kernel replay (leanchecker & leanchecker-paranoid) + axiom audit
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake env lean VerifyAxioms.lean
+          ulimit -s unlimited || ulimit -s 65536 || true
+          for mod in SolutionRS2 SolutionAdjoint SolutionGonekDisk SolutionShell SolutionClosure Solution Headline; do
+            echo "=== leanchecker $mod ==="
+            lake env leanchecker "$mod"
+            echo "=== leanchecker-paranoid $mod ==="
+            lake env leanchecker-paranoid "$mod"
+          done
+
+      - name: Kernel 5 — Build & run digama0/lean4lean (single-threaded --fresh full closure replay)
+        run: |
+          set -euo pipefail
+          WORK_DIR="$(mktemp -d)"
+          git clone https://github.com/digama0/lean4lean.git "$WORK_DIR/lean4lean"
+          (cd "$WORK_DIR/lean4lean" && git checkout 23fd0341e823a332ce5df21a1897c8afcbf34471)
+          cp lean/lean-toolchain "$WORK_DIR/lean4lean/lean-toolchain"
+          (cd "$WORK_DIR/lean4lean" && lake build lean4lean)
+          (cd lean && lake env "$WORK_DIR/lean4lean/.lake/build/bin/lean4lean" --fresh Headline)
+
+  verify-flint-and-paper:
+    name: FLINT / Arb Certificates & LaTeX PDF Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+
+      - name: Run 65- and 218-digit FLINT/Arb + exact rational LP verification
+        working-directory: scripts
+        run: uv run python verify_flint.py
+
+      - name: Install pinned Tectonic & compile paper/hardgap-gonek-hejhal-barrier1.pdf
+        run: |
+          set -euo pipefail
+          TECTONIC_VER="0.17.0"
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VER}/tectonic-${TECTONIC_VER}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz
+          cd paper
+          ../tectonic -X compile hardgap-gonek-hejhal-barrier1.tex
+          ls -lh hardgap-gonek-hejhal-barrier1.pdf
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: hardgap-gonek-hejhal-barrier1-pdf
+          path: paper/hardgap-gonek-hejhal-barrier1.pdf

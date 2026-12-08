@@ -1,0 +1,16 @@
+{
+  "challenge_module": "StatementRS2",
+  "solution_module": "SolutionRS2",
+  "theorem_names": [
+    "HardGapBarrier1.Paper.thm1_rh_subhorizon_rs2_l1",
+    "HardGapBarrier1.Paper.thm1_unfolding_beta_bound",
+    "HardGapBarrier1.Paper.thm1_mvdiag13_budget",
+    "HardGapBarrier1.Paper.thm1_rs2_unfolded_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

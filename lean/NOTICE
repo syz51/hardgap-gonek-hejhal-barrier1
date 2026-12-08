@@ -1,0 +1,34 @@
+hardgap-gonek-hejhal-barrier1 — Third-Party Apache-2.0 Attribution Notice
+
+Original formalization modules under `lean/HardGapBarrier1/` and `lean/Foundations/`
+are Copyright (c) 2026 Yizhe Sun.
+
+This directory includes minimal transitive-closure prerequisite Lean 4 modules ported
+under the Apache License, Version 2.0 (see `LICENSE-APACHE`), retaining all original
+copyright headers and SPDX-License-Identifier lines:
+
+1. Anthropic `formal-math` (https://github.com/anthropics/formal-math)
+   Commits: `487d55985d80f85f6b749248c513ec43eae38336` and `6bb031d7ecd6f25331359cd20e5d4333f389da9b`
+   Copyright (c) 2026 Anthropic, PBC. Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/FormalMath/` (`Zeta23/`, `MV/`,
+   `LinAlg/`, `Num/`, `Meta/`, `Tactic/`, `Taper/`, `Prelude/`).
+
+2. OpenAI `math` (https://github.com/openai/math)
+   Commit: `3344da59991ed94f9ba711217b29c1d760badfa6`
+   Copyright (c) 2026 OpenAI. Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/OpenAI/PrimeGaps/`.
+
+3. `teorth/expdb` (https://github.com/teorth/expdb)
+   Commit: `e5010ca118ad2402771327354fff9ffb4c1e4d74`
+   Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/FormalMath/Oscillatory/`.
+
+4. Google DeepMind `formal-papers` (https://github.com/google-deepmind/formal-papers)
+   Commit: `91adefe6461210c45db016e24d90cbff62062886`
+   Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/PaperLib/NumberTheory/SmoothNumbers/`.
+
+5. `AxiomMath/RiemannJensen` (https://github.com/AxiomMath/RiemannJensen)
+   Commit: `99f4e82d63ea`
+   Licensed under Apache-2.0.
+   Relocated minimal transitive file `lean/FormalMath/RiemannJensen/Analysis/ZetaBounds.lean`.

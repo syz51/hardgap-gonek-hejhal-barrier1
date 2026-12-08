@@ -1,0 +1,15 @@
+{
+  "challenge_module": "StatementClosure",
+  "solution_module": "SolutionClosure",
+  "theorem_names": [
+    "HardGapBarrier1.Paper.thm4_rh_forces_min_block_length_M",
+    "HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M_with",
+    "HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
