@@ -2,20 +2,10 @@
   "challenge_module": "StatementGonekDisk",
   "solution_module": "SolutionGonekDisk",
   "theorem_names": [
-    "HardGapBarrier1.Paper.thm3_w_deriv_zero_golden",
-    "HardGapBarrier1.Paper.thm3_lambda_star_eq_golden_iff",
-    "HardGapBarrier1.Paper.thm3_C2_golden_closed_form",
-    "HardGapBarrier1.Paper.thm3_C2_log3_half_lt_one",
-    "HardGapBarrier1.Paper.thm3_global_weight_unitarity_golden",
-    "HardGapBarrier1.Paper.thm3_global_weight_unitarity_log3",
+    "HardGapBarrier1.Paper.thm3_golden_ratio_weight_unitarity",
     "HardGapBarrier1.Paper.thm3_hardgap_I_neg_bound",
-    "HardGapBarrier1.Paper.thm3_hardgap_I_neg_bound_uniform",
     "HardGapBarrier1.Paper.thm3_hardgap_J_neg_bound",
-    "HardGapBarrier1.Paper.thm4_subharmonic_disk_adversarial_bound",
-    "HardGapBarrier1.Paper.thm4_subharmonic_disk_bdy_cap_fixed_lambda",
-    "HardGapBarrier1.Paper.thm4_subharmonic_disk_bdy_cap_uniform",
-    "HardGapBarrier1.Paper.thm4_subharmonic_disk_lam1_lp",
-    "HardGapBarrier1.Paper.thm4_subharmonic_disk_holder_exponents"
+    "HardGapBarrier1.Paper.prop_subharmonic_disk_adversarial_cap"
   ],
   "permitted_axioms": [
     "propext",

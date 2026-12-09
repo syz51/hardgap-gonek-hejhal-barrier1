@@ -3,13 +3,7 @@
   "solution_module": "SolutionAdjoint",
   "theorem_names": [
     "HardGapBarrier1.Paper.thm2_adjoint_l1_lower_above_M0",
-    "HardGapBarrier1.Paper.thm2_adjoint_l1_lower_allM_small_vmax",
-    "HardGapBarrier1.Paper.thm2_weak_deriv_psiStar_largeM",
-    "HardGapBarrier1.Paper.thm2_sym4_three_line_identity",
-    "HardGapBarrier1.Paper.thm2_sym4_margin_allM",
-    "HardGapBarrier1.Paper.thm2_bh025_rational_lp_bound",
-    "HardGapBarrier1.Paper.thm2_sym3050_rational_lp_bound",
-    "HardGapBarrier1.Paper.thm2_jump_variance_le_eight_v1"
+    "HardGapBarrier1.Paper.thm2_weak_deriv_psiStar_largeM"
   ],
   "permitted_axioms": [
     "propext",

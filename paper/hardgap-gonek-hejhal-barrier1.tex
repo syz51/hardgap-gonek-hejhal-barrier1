@@ -55,7 +55,7 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 8, 2026}
+\date{December 9, 2026}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -71,9 +71,9 @@
 \begin{document}
 
 \begin{abstract}
-Assuming the Riemann Hypothesis (RH) and a uniform simple-zero spacing lower bound $\gamma_{n+1} - \gamma_n \ge 2\pi\dgap / \log(\gamma_{n+1}/(2\pi))$ on dyadic intervals for any fixed $\dgap \in (0,\frac{1}{2}]$, we establish four interconnected analytic and spectral theorems for $\zeta(s)$. First, under RH alone, we prove an explicit sub-horizon $L^1([0,1])$ pair-correlation discrepancy bound with constant $16.5$ (unfolded ceiling $18$ via a formalized Montgomery--Vaughan diagonal constant, and $9.850302\ldots < 10.5$ numerically via Preissmann's constant). Second, for uncorrelated block-phase pair-correlation models with phase support in $[-\frac{1}{4},\frac{1}{4}]$ and maximal spectral variance $\vmax < 1$, we establish a universal adjoint-conservation $L^1([0,1])$ lower bound, a uniform $H^1$ weak-derivative ceiling, an explicit singular-boundary $L^1$ lower bound for $v_1(\alpha) = \sin^2(\frac{\pi}{2}\alpha)$ ($\vmax = 1$), and a stationary $1$-dependent sharpness barrier.
+Assuming the Riemann Hypothesis (RH) and a uniform simple-zero spacing lower bound $\gamma_{n+1} - \gamma_n \ge 2\pi\dgap / \log(\gamma_{n+1}/(2\pi))$ on dyadic intervals for any fixed $\dgap \in (0,\frac{1}{2}]$, we establish five interconnected analytic and spectral results for $\zeta(s)$. First, under RH alone, we specialize the dyadic Montgomery--Vaughan / Baluyot--Goldston--Suriajaya--Turnage-Butterbaugh framework to an explicit $L^1([0,1])$ pair-correlation ceiling $16.5 / \log T_0$. Second, for uncorrelated block-phase models with phase support in $[-\frac{1}{4},\frac{1}{4}]$ and maximal variance $\vmax < 1$, we prove a universal adjoint-conservation $L^1([0,1])$ lower bound $\ge v_1/(750 M)$ and uniform $H^1$ regularity.
 
-Third, we identify the exact golden-ratio weight-unitarity threshold $\lunit = 2\log\varphi$ and critical density $\dcrit = 1/\sqrt{5}$ for the Carneiro--Chandee prime-sum weight, yielding $C_2(\lunit;\dgap) = (\log\varphi)/\dgap$ and sharp Gonek--Hejhal upper bounds for continuous shifted negative moments (for all $k > 0$ and uniformly on $k \in [1,2]$) and discrete negative moments of $\zeta'(\rho)$. Fourth, we prove a geometry-free subharmonic-disk adversarial-boundary inequality, a zero-exceptional-set Möbius shell energy floor (via Haar factorization and Tao's logarithmic two-point Chowla cancellation), and a gap-free contradiction ruling out uncorrelated block-phase spectral realizations across all large block lengths.
+Third, we identify the golden-ratio threshold $\lunit = 2\log\varphi$ where $w'_\lambda(0^+)$ vanishes for the Carneiro--Chandee weight, prove global weight-unitarity $e^{Au} w_{A + \lunit}(u) \le 1$, and deduce sharp Gonek--Hejhal upper bounds for continuous shifted negative moments (for all $k > 0$ and uniformly on $k \in [1,2]$) and discrete negative moments of $\zeta'(\rho)$. Fourth, combining an unconditional Haar factorization with Tao's logarithmic two-point Chowla cancellation yields a zero-exceptional-set Möbius shell energy floor. Composing these inputs with a periodic Fej\'er-comb cut-sum bound rules out uncorrelated block-phase spectral realizations across all large block lengths under the pair-correlation and boundary-jump realization hypothesis (Definition~\ref{def:realization}).
 \end{abstract}
 
 \maketitle
@@ -92,7 +92,7 @@ and random-matrix heuristics predict the shifted continuous analogue
 \end{equation}
 for $\alpha \gg (\log T_0)^{-1}$. Subsequent random-matrix work of Hughes, Keating, and O'Connell \cite{HughesKeatingOConnell2000} revealed a phase transition at $k = \frac{3}{2}$: for actual zeros of $\zeta(s)$ under GUE statistics, arbitrarily close zero pairs are expected to make \eqref{eq:gh-conj} fail for $k \ge \frac{3}{2}$. Recent work of Bui, Florea, and Milinovich \cite{BuiFloreaMilinovich2024} and Bui, Florea, and Heycock \cite{BuiFloreaHeycock2026} established upper bounds on $J_{-k}$ and $I_{-k}$ under RH using Carneiro--Chandee extremal majorants \cite{CarneiroChandee2011,CarneiroChandeeMilinovich2013}, showing how spacing repulsion controls small values of $|\zeta|$ and $|\zeta'|$.
 
-In this paper we study zeros obeying a uniform simple-zero spacing lower bound (a $\dgap$-hard-gap hypothesis) for a fixed $\dgap \in (0,\frac{1}{2}]$. While conjecturally false for true GUE zeros, this hypothesis is satisfied by rigid and Alternative-Hypothesis-type spacing models (such as half-integer spacing $\dgap = \frac{1}{2}$) and isolates well-spaced zero subfamilies. We show that \emph{any} fixed $\dgap \in (0,\frac{1}{2}]$ suffices under RH to recover the exact conjectured order in both \eqref{eq:gh-conj} and \eqref{eq:ineg-conj} for \emph{every} $k > 0$, and that composing this analytic input with an explicit $L^1([0,1])$ pair-correlation ceiling, an adjoint-conservation lower bound, and a zero-exceptional-set Möbius shell energy floor rules out uncorrelated block-phase spectral realizations (Definition~\ref{def:realization}) uniformly across all large block lengths $M$. As an independent companion result for arbitrary (non-periodic or adaptive) cut sets, Theorem~\ref{thm:disk} proves a geometry-free subharmonic-disk adversarial-boundary inequality under RH and $\dgap$-hard-gap. All main results in this manuscript have been formally machine-checked end-to-end from standard Mathlib definitions in Lean~4; the complete formalization, proof-free specifications, and 65-/218-digit FLINT/Arb numerical verification suite are available at \url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1} and archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}.
+In this paper we study zeros obeying a uniform simple-zero spacing lower bound (a $\dgap$-hard-gap hypothesis) for a fixed $\dgap \in (0,\frac{1}{2}]$. While conjecturally false for true GUE zeros, this hypothesis is satisfied by rigid and Alternative-Hypothesis-type spacing models (such as half-integer spacing $\dgap = \frac{1}{2}$) and isolates well-spaced zero subfamilies. We show that \emph{any} fixed $\dgap \in (0,\frac{1}{2}]$ suffices under RH to recover the exact conjectured order in both \eqref{eq:gh-conj} and \eqref{eq:ineg-conj} for \emph{every} $k > 0$, and that composing this analytic input with a quantitative RH sub-horizon $L^1([0,1])$ pair-correlation ceiling, an adjoint-conservation lower bound, a periodic Fej\'er-comb cut-sum bound, and a zero-exceptional-set Möbius shell energy floor rules out uncorrelated block-phase spectral realizations (Definition~\ref{def:realization}) uniformly across all large block lengths $M$. As a companion application of Montgomery's subharmonic-disk method \cite{Montgomery1971} to our uniform negative-moment bound, Proposition~\ref{prop:disk} in Section~\ref{sec:disk} records a geometry-free adversarial-boundary cap for arbitrary (non-periodic) well-spaced cut sets. All main results in this manuscript have been formally machine-checked end-to-end from standard Mathlib definitions in Lean~4; the complete formalization, proof-free specifications, and 65-/218-digit FLINT/Arb numerical verification suite are available at \url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1} and archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}.
 
 \subsection{Core Definitions}
 
@@ -141,12 +141,12 @@ Given an even continuous input density $f_u \colon \T_2 \to \R$ with total mass 
 \end{equation}
 \end{definition}
 
-For any $v_{\max} \in [0,1)$, set the explicit positivity and margin thresholds
+For any $v_{\max} \in [0,1)$, set the explicit positivity and margin thresholds (chosen in Section~\ref{sec:adjoint} so that $\|\eta\|_\infty \le \frac{1}{2}$ and the quadratic error stays below half the universal CUE pairing margin)
 \begin{align}\label{eq:M0-defs}
   M_{0,\mathrm{pos}}(\vmax) &:= \left(\frac{10}{(1-\vmax)^2}\right)^{4/3} + 1, \\
   M_{0,\mathrm{margin}}(\vmax) &:= \max\!\left(M_{0,\mathrm{pos}}(\vmax),\; \left(\frac{10000}{(1-\vmax)^2}\right)^2\right), \notag
 \end{align}
-and the effective seam constant
+and the effective seam constant (combining Theorems~\ref{thm:rs2} and \ref{thm:adjoint} in Corollary~\ref{cor:M-forced})
 \begin{equation}\label{eq:ceff-def}
   \ceff(m) \;:=\; \frac{1/750}{19 + 95 / (1 - \vmax)^2} \;>\; 0.
 \end{equation}
@@ -179,7 +179,7 @@ Given an uncorrelated block-phase model $m$, parameters $\dgap \in (0,\frac{1}{2
   \[
     \int_0^1 \bigl|F_Y(\alpha) - F_{Y,\mathrm{dyad}}(T_0, \alpha)\bigr|\,d\alpha \;\le\; \bigl(1 - \beta(T_0, T_0)^{-2}\bigr) + \frac{(\frac{3}{4} + \log 2) L_{\mathrm{lip}}}{\log T_0}.
   \]
-  (Note that the proof of Theorem~\ref{thm:closure}(1) uses this inequality solely after pairing against $\psi^*$; stating the $L^1$ form matches the Lean specification directly.)
+  (Note that the proof of Corollary~\ref{cor:M-forced} uses this inequality solely after pairing against $\psi^*$; stating the $L^1$ form matches the Lean specification directly.)
   \item \emph{(Boundary-jump decomposition)} The unweighted dyadic Möbius shell energy obeys
   \[
     E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\le\; C_{\mathrm{br}}\, E_{\mathrm{cut}}(m, \dgap, \gamma_{\mathrm{cut}}, M, T_0) + \frac{C_{\mathrm{err}}}{\log_2 T_0}.
@@ -187,54 +187,36 @@ Given an uncorrelated block-phase model $m$, parameters $\dgap \in (0,\frac{1}{2
 \end{enumerate}
 \end{definition}
 
-Definition~\ref{def:realization} contains zero hidden analytic theorems about $\zeta(s)$: every statement about $\zeta(s)$, $\zeta'(\rho)$, and $\mu(n)$ in Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:disk}, and \ref{thm:shell} below is proved directly from RH (and Definition~\ref{def:hardgap} where stated).
+Definition~\ref{def:realization} contains zero hidden analytic theorems about $\zeta(s)$: every statement about $\zeta(s)$, $\zeta'(\rho)$, and $\mu(n)$ in Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:shell}, and Proposition~\ref{prop:disk} below is proved directly from RH (and Definition~\ref{def:hardgap} where stated).
 
 \subsection{Main Theorems}
 
-Our first theorem establishes an explicit, model-independent sub-horizon $L^1([0,1])$ pair-correlation discrepancy ceiling under RH alone, giving an explicit $O(1/\log T_0)$ rate with certified constants for the dyadic pair-correlation density of \cite{Montgomery1973,BaluyotGoldstonSuriajayaTurnageButterbaugh2024} (whereas \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} proves an unconditional asymptotic without RH).
+Our first theorem is a quantitative RH specialization of the pair-correlation framework of Montgomery \cite{Montgomery1973}, Montgomery--Vaughan \cite{MontgomeryVaughan1974}, and Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} (who establish an unconditional asymptotic without RH): assuming RH, we obtain an explicit $O(1/\log T_0)$ discrepancy rate in $L^1([0,1])$ with a certified constant.
 
-\begin{theorem}[RH-only sub-horizon {$L^1([0,1])$} pair-correlation discrepancy]\label{thm:rs2}
-\leavevmode
-\begin{enumerate}
-  \item There exists an effective threshold $T_{\mathrm{RS2}} > e^e$ such that, assuming RH, for all $T_0 \ge T_{\mathrm{RS2}}$,
-  \begin{equation}\label{eq:rs2-main}
-    \int_0^1 \bigl|F_{Y,\mathrm{dyad}}(T_0, \alpha) - \alpha\bigr|\,d\alpha \;\le\; \frac{16.5}{\log T_0}.
-  \end{equation}
-  \item For all $T_0 \ge 4\pi$ and $t \in [T_0, 2T_0]$, the unfolding ratio obeys
-  \begin{equation}\label{eq:unfold-beta}
-    1 \;\le\; \beta(T_0, t) \qquad \text{and} \qquad 1 - \beta(T_0, t)^{-2} \;\le\; \frac{2\log 2}{\log(T_0 / \pi)}.
-  \end{equation}
-  \item Using the formalized Montgomery--Vaughan diagonal constant $13$ \cite{MontgomeryVaughan1974}, the explicit non-asymptotic unfolded budget summing the off-diagonal term $\frac{104}{3\pi}$, the archimedean/prime-power diagonal bound $\log 2 + (-\zeta'(\frac{3}{2})/\zeta(\frac{3}{2})) < \log 2 + 1.506$, the Cauchy--Schwarz cross-term bound $2(1 + \frac{\sqrt{\pi}}{2}e\,\mathrm{erfc}(1)) < 2.758$, and the unfolding drift $2\log 2$ satisfies $\frac{104}{3\pi} + (\log 2 + 1.506) + 2.758 + 2\log 2 < 18$. Consequently, any unfolded family $F_{\mathrm{unf}}(T_0, \alpha)$ whose $L^1([0,1])$ deviation from $F_{Y,\mathrm{dyad}}$ is at most $\frac{2\log 2}{\log(T_0/\pi)} + O((\log(T_0/\pi))^{-2})$ obeys $\int_0^1 |F_{\mathrm{unf}}(T_0, \alpha) - \alpha|\,d\alpha \le 18/\log T_0$ for all sufficiently large $T_0$.
-\end{enumerate}
+\begin{theorem}[Quantitative RH sub-horizon {$L^1([0,1])$} pair-correlation ceiling]\label{thm:rs2}
+There exists a threshold $T_{\mathrm{RS2}} > e^e$ such that, assuming RH, for all $T_0 \ge T_{\mathrm{RS2}}$,
+\begin{equation}\label{eq:rs2-main}
+  \int_0^1 \bigl|F_{Y,\mathrm{dyad}}(T_0, \alpha) - \alpha\bigr|\,d\alpha \;\le\; \frac{16.5}{\log T_0}.
+\end{equation}
 \end{theorem}
 
-\begin{remark}[Preissmann numerical comparison]\label{rem:preissmann}
-In the explicit non-asymptotic budget of Theorem~\ref{thm:rs2}(3), replacing the formalized Montgomery--Vaughan diagonal constant $13$ with Preissmann's sharper constant $\CPr = \sqrt{1 + \frac{2}{3}\sqrt{\frac{6}{5}}} = 1.315407\ldots$ \cite{Preissmann1984} lowers the off-diagonal $L^1$ term at $X = T_0/\pi$ from $\frac{104}{3\pi} = 11.034742\ldots$ to $\frac{8}{3}\CPr = 3.507753\ldots$; adding $\log 2 = 0.693147\ldots$, $-\zeta'(\frac{3}{2})/\zeta(\frac{3}{2}) = 1.505235\ldots$, and $2(1 + \frac{\sqrt{\pi}}{2}e\,\mathrm{erfc}(1)) = 2.757872\ldots$ gives a base constant $8.464007\ldots$ and unfolded total ($+2\log 2$) equal to $9.850302\ldots < 9.850303 \le 10.5$ (certified to 218 digits in FLINT/Arb in \path{scripts/verify_flint.py}). Because $16.5$ already yields a strictly positive $v_1$-cancelling seam constant $\ceff(m) > 0$, our formal proof retains the formalized diagonal constant $13$.
+\begin{remark}[Ported \texttt{MVDiag 13} constant vs.\ Preissmann's sharper constant]\label{rem:preissmann}
+In Section~\ref{sec:rs2}, our formal proof uses the ported Apache-2.0 Lean formalization \texttt{MVDiag 13} of the Montgomery--Vaughan inequality \cite{MontgomeryVaughan1974} (quadratic Hilbert constant $13$, giving two-endpoint Dirichlet-polynomial mean-value constant $26$; Table~B of \texttt{lean/INDEX.md}). By comparison, Montgomery and Vaughan \cite{MontgomeryVaughan1974} proved the sharper Hilbert constant $\frac{3}{2}\pi \approx 4.712$ (two-endpoint mean-value constant $3\pi \approx 9.425$), and Preissmann \cite{Preissmann1984} sharpened this to Hilbert constant $\pi\CPr \approx 4.1325$ (two-endpoint mean-value constant $2\pi\CPr \approx 8.265$, $3.15\times$ sharper than $26$), where $\CPr = \sqrt{1 + \frac{2}{3}\sqrt{\frac{6}{5}}} = 1.315407\ldots$. Replacing $26$ with $2\pi\CPr$ in Section~\ref{sec:rs2}'s asymptotic decomposition \eqref{eq:rs2-asymp} lowers the leading $1/\log X$ coefficient from $\frac{104}{3\pi} + \log 2 = 11.727889\ldots$ to $\frac{8}{3}\CPr + \log 2 = 4.200900\ldots$; retaining the non-asymptotic prime-power diagonal bound $-\zeta'(\frac{3}{2})/\zeta(\frac{3}{2}) = 1.505235\ldots$ and naive Cauchy--Schwarz cross-term $2(1 + \frac{\sqrt{\pi}}{2}e\,\mathrm{erfc}(1)) = 2.757872\ldots$ explicitly at order $1/\log X$ yields the conservative non-asymptotic Preissmann total $8.464007\ldots$ ($9.850302\ldots < 10.5$ with the $2\log 2$ unfolding drift, certified to 218 digits in FLINT/Arb in \path{scripts/verify_flint.py}). Because $16.5$ already yields a strictly positive $v_1$-cancelling seam constant $\ceff(m) > 0$, our formal proof retains the ported constant $13$.
 \end{remark}
 
-Our second theorem gives a universal $L^1([0,1])$ lower bound and uniform $H^1$ regularity for every uncorrelated block-phase model with $\vmax < 1$, together with an explicit singular-boundary $L^1$ lower bound at $\vmax = 1$.
+Our second theorem gives a universal $L^1([0,1])$ lower bound (with conservative universal constant $c_{L^1} := (M/v_1)\int_0^1 |F_Y(\alpha)-\alpha|\,d\alpha \ge 1/750$, roughly $20\times$ below the small-variance asymptotic limit $c_{\mathrm{ACUE}}^{\mathrm{BH}}$ in Section~\ref{sec:adjoint}) and uniform $H^1$ regularity for every uncorrelated block-phase model with $\vmax < 1$.
 
-\begin{theorem}[Adjoint-conservation $L^1$ lower bound, uniform $H^1$ ceiling, and singular-boundary witness]\label{thm:adjoint}
+\begin{theorem}[Adjoint-conservation $L^1$ lower bound and uniform $H^1$ ceiling]\label{thm:adjoint}
 Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model (Definition~\ref{def:blockphase}), and let $F_Y$ be any block-phase density of the form \eqref{eq:FY-model} with total mass $\frac{1}{2} + \int_0^1 f_u(\alpha)\,d\alpha \ge 1$.
 \begin{enumerate}
   \item \emph{(Universal large-$M$ $L^1$ lower bound)} For every $M \ge M_{0,\mathrm{margin}}(\vmax)$,
   \begin{equation}\label{eq:adj-lower}
     \int_0^1 \bigl|F_Y(\alpha) - \alpha\bigr|\,d\alpha \;\ge\; \frac{1}{750}\cdot\frac{v_1}{M}.
   \end{equation}
-  \item \emph{(All-$M \ge 1$ small-variance regime)} Whenever $20\vmax/(1-\vmax)^2 \le 1/500$, the lower bound \eqref{eq:adj-lower} holds for every $M \ge 1$.
   \item \emph{(Uniform weak-derivative bound)} For every $M \ge \max(1, (1-\vmax)^{-2})$, the normalized adjoint witness $\psi^* \in H^1(\T_2)$ obeys
   \begin{equation}\label{eq:h1-bound}
     \bigl|(D\psi^*)(t)\bigr| \;\le\; \frac{63 v_1}{(1 - \vmax)^2} \qquad \text{for }\mu_2\text{-almost every } t \in \T_2.
   \end{equation}
-  \item \emph{(Singular boundary $\vmax = 1$)} For any bounded multiplier $M_v$ on $L^2(\T_2)$ and any $m_M \in \R$, setting $h_M := (I - K_{2M})(M_v \mathbf{1})$, $u_M := m_M \mathbf{1} - h_M$, and $\psi_M := \mathbf{1} - u_M$ yields the exact operator identity
-  \begin{equation}\label{eq:three-line}
-    \bigl(I - (I - K_{2M})M_v\bigr)\psi_M \;=\; (1 - m_M)\mathbf{1} + (I - K_{2M})(M_v u_M).
-  \end{equation}
-  In particular, for the singular-boundary two-point model $\mathrm{BH}(\frac{1}{2})$ (uniform on $\{-\frac{1}{4}, \frac{1}{4}\}$, with $v_1(\alpha) = \sin^2(\frac{\pi}{2}\alpha) = \frac{1 - \cos(\pi\alpha)}{2}$ and $\vmax = v_1(1) = 1$), the explicit witness $\psi_M^{\mathrm{sb}}(t) := 1 - (1 + \cos(\pi t))/(4M)$ satisfies $\frac{1}{2} \le \psi_M^{\mathrm{sb}}(t) \le 1$ on $\T_2$, achieves the exact operator and atomic floor $1 - \frac{1}{4M} - \frac{1}{16M^2}$, and obeys the CUE pairing margin
-  \[
-    \left(1 - \frac{1}{4M} - \frac{1}{16M^2}\right) - \bigl\langle \psi_M^{\mathrm{sb}}, F_{\mathrm{CUE}}\bigr\rangle \;\ge\; \frac{1}{100 M}
-  \]
-  for every $M \ge 1$; hence for any nonnegative even continuous $f_u \ge 0$ with $\frac{1}{2} + \int_0^1 f_u(\alpha)\,d\alpha \ge 1$, the associated density $F_Y$ satisfies $\int_0^1 |F_Y(\alpha) - \alpha|\,d\alpha \ge \frac{1}{100 M}$ for all $M \ge 1$.
 \end{enumerate}
 \end{theorem}
 
@@ -250,15 +232,11 @@ and for $\dgap \in (0,\frac{1}{2}]$ set $\kappa(\dgap) := (1-\dgap)/(2\dgap)$ an
 \end{equation}
 
 \begin{theorem}[Golden-ratio weight-unitarity and sharp hard-gap Gonek--Hejhal moments]\label{thm:gonek}
-Set $\lunit := 2\log\varphi$ and $\dcrit := 1/\sqrt{5}$.
+Set $\lunit := 2\log\varphi$.
 \begin{enumerate}
-  \item \emph{(Exact golden-ratio threshold and global weight-unitarity)} The right derivative $w'_\lambda(0^+) = \log(e^{-\lambda}/(1 - e^{-\lambda})^2)$ vanishes at $\lambda = \lunit$, the unconstrained minimizer $\lambda_*(\dgap)$ of $C_2(\cdot;\dgap)$ satisfies $\lambda_*(\dgap) = \lunit \iff \dgap = \dcrit$ for $\dgap \in (0,1)$, and for every $\dgap > 0$,
-  \begin{equation}\label{eq:C2-golden}
-    C_2(\lunit; \dgap) \;=\; \frac{\log\varphi}{\dgap}.
-  \end{equation}
-  Moreover, $C_2(\log 3; \frac{1}{2}) = \frac{3}{2}\log 3 - \log 2 < 1$, and for \emph{all} $A \ge 0$ and $u \in (0,1]$,
+  \item \emph{(Exact golden-ratio threshold and global weight-unitarity)} For every $\lambda > 0$, the right derivative $w'_\lambda(0^+) = \log\bigl(e^{-\lambda}/(1 - e^{-\lambda})^2\bigr)$ vanishes at $\lambda = \lunit$; and for \emph{all} $A \ge 0$ and $u \in (0,1]$,
   \begin{equation}\label{eq:unitarity}
-    e^{Au}\, w_{A + \lunit}(u) \;\le\; 1, \qquad e^{Au}\, w_{A + \log 3}(u) \;\le\; 1.
+    e^{Au}\, w_{A + \lunit}(u) \;\le\; 1.
   \end{equation}
   \item \emph{(Sharp continuous negative moments, pointwise and uniform on $[1,2]$)} For every $\dgap \in (0,\frac{1}{2}]$, $k > 0$, and $c > 0$, there exists $C_k > 0$ such that for all $T_0 \ge e^{e^2}+1$ and $c/\log T_0 \le \alpha \le \frac{1}{2}$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$,
   \begin{equation}\label{eq:Ineg-thm}
@@ -272,62 +250,31 @@ Set $\lunit := 2\log\varphi$ and $\dcrit := 1/\sqrt{5}$.
 \end{enumerate}
 \end{theorem}
 
-Notice that below $\dcrit = 1/\sqrt{5} \approx 0.447214$, the unconstrained minimizer $\lambda_*(\dgap)$ falls below $\lunit = 2\log\varphi \approx 0.962424$, causing $w_{\lambda_*}(u)$ to exceed $1$ near $u = 0^+$ (for instance, in 65-digit FLINT/Arb arithmetic, $w_{\lunit - 10^{-3}}(10^{-3}) > 1.0000005$) and inflating the prime-sum variance beyond Harper's $k^2$ threshold. Pinning $\lambda$ at $\lunit$ eliminates this blow-up globally via \eqref{eq:unitarity} while preserving the closed-form slope \eqref{eq:C2-golden}.
+A short calculation shows that the unconstrained minimizer $\lambda_*(\dgap)$ of $C_2(\cdot;\dgap)$ crosses $\lunit = 2\log\varphi \approx 0.962424$ precisely at $\dcrit := 1/\sqrt{5} \approx 0.447214$, below which $w_{\lambda_*}(u)$ exceeds $1$ near $u = 0^+$ (for instance, in 65-digit FLINT/Arb arithmetic, $w_{\lunit - 10^{-3}}(10^{-3}) > 1.0000005$) and inflates the prime-sum variance beyond Harper's $k^2$ threshold. Pinning $\lambda$ at $\lunit$ eliminates this blow-up globally via \eqref{eq:unitarity} while simplifying $C_2(\lunit;\dgap)$ directly to $(\log\varphi)/\dgap$.
 
-Our fourth theorem is an independent companion bound for arbitrary (non-periodic or adaptive) $\Delta_M$-separated boundary sets $B \subset \Egap(\dgap, T_0)$ using the subharmonicity of $|\zeta|^{-2}$ on $\Re(s) > \frac{1}{2}$ under RH (it is not invoked inside Theorem~\ref{thm:closure}, which instead relies on the periodic Fej\'er comb of Proposition~\ref{prop:comb-littlewood}). Define the integrated boundary energy
-\begin{equation}\label{eq:Ebdy}
-  \mathcal{E}_{\mathrm{bdy}}(B, T_0) \;:=\; \int_{1/\log T_0}^{1/2} \left(\frac{1}{T_0}\sum_{t \in B} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2}\right)^{1/2} d\alpha.
+Our fourth theorem extracts a zero-exceptional-set lower bound for the dyadic Möbius shell energies \eqref{eq:Eshell-unw}--\eqref{eq:Eshell-sm} by pairing an exact Haar factorization \eqref{eq:haar-factor} with Tao's unconditional logarithmic two-point Chowla cancellation \cite[Corollary~1.5]{Tao2016}. Both ingredients are unconditional mathematical theorems (with exact asymptotic Haar average $\frac{6}{\pi^2}\log 2 \approx 0.4214$); RH appears in the hypothesis below solely because our self-contained Lean~4 formalization proves Tao's input under RH from Mathlib (Lemma~\ref{lem:tao-known}) rather than axiomatizing \cite{Tao2016}, and our elementary sieve lower bound $\frac{1}{9}$ is conservative relative to $\frac{6}{\pi^2}\log 2$ while sufficing identically for Theorem~\ref{thm:closure}.
+
+\begin{theorem}[Zero-exceptional-set Haar-averaged Möbius shell energy floor]\label{thm:shell}
+Assume RH. For every $c_0 \ge 1$, there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_0 \ge 16$ such that for all $X \ge X_0$, the Haar-averaged smooth shell energy satisfies
+\begin{equation}\label{eq:shell-haar}
+  \frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0} \;\ge\; \frac{1}{9},
 \end{equation}
-
-\begin{theorem}[Geometry-free subharmonic-disk adversarial-boundary inequality and uniform cap]\label{thm:disk}
-Let $\dgap \in (0,\frac{1}{2}]$.
-\begin{enumerate}
-  \item There exist $C_{\mathrm{disk}} > 0$ and $T_{\mathrm{disk}} > e^e$ such that for all $T_0 \ge T_{\mathrm{disk}}$, $\Delta_M > 0$, and $1/\log T_0 \le \alpha \le \frac{1}{2}$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$, every $\Delta_M$-separated finite set $B \subseteq \Egap(\dgap, T_0)$ satisfies
-  \begin{equation}\label{eq:disk-bound}
-    \frac{1}{T_0}\sum_{t \in B} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2} \;\le\; C_{\mathrm{disk}}\,\max\!\left(\frac{1}{\alpha^2},\; \frac{2}{\alpha\Delta_M}\right).
-  \end{equation}
-  \item For every fixed $\lambda > 0$ and $\eps > 0$, there exists $T_\eps > e^e$ such that for all $T_0 \ge T_\eps$, under RH and $\dgap$-hard-gap, every $(\log T_0)^\lambda$-separated finite set $B \subseteq \Egap(\dgap, T_0)$ obeys $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$.
-  \item \emph{(Uniform sub-polynomial separation cap)} For every $\eps > 0$, there exists $T_\eps > e^{e^e}$ such that for all $T_0 \ge T_\eps$, all $M \ge (\log T_0)\exp\bigl(4\sqrt{\log_2 T_0 \log_3 T_0}\bigr)$, and every $(M/\log T_0)$-separated finite set $B \subseteq \Egap(\dgap, T_0)$, under RH and $\dgap$-hard-gap, $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$.
-\end{enumerate}
+and consequently there exists $T_0 \in [X/\omega, X]$ with
+\begin{equation}\label{eq:shell-floor}
+  E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \;\ge\; \frac{1}{10} \qquad \text{and} \qquad E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\ge\; \frac{1}{20}.
+\end{equation}
 \end{theorem}
 
-Our fifth theorem combines Tao's unconditional logarithmic two-point Chowla cancellation \cite[Corollary~1.5]{Tao2016} (re-proved here from Mathlib under RH so the formalization remains completely self-contained without axiomatizing \cite{Tao2016}) with a new exact Haar factorization to extract a zero-exceptional-set lower bound for the dyadic Möbius shell energies \eqref{eq:Eshell-unw}--\eqref{eq:Eshell-sm}.
-
-\begin{theorem}[Zero-exceptional-set Möbius shell energy floor via logarithmic two-point Chowla]\label{thm:shell}
-Assume RH.
-\begin{enumerate}
-  \item \emph{(Tao \cite[Corollary~1.5]{Tao2016}; self-contained RH formalization)} For every integer shift $r \ge 1$ and every $\eps > 0$, there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_0 \ge 16\omega$ such that for all $X \ge X_0$,
-  \begin{equation}\label{eq:log-chowla}
-    \left|\frac{1}{\log \omega}\sum_{X/\omega < n \le X} \frac{\mu(n)\mu(n+r)}{n}\right| \;\le\; \eps.
-  \end{equation}
-  \item \emph{(Haar-averaged and pointwise Möbius shell floor)} For every $c_0 \ge 1$, there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_0 \ge 16$ such that for all $X \ge X_0$, the Haar-averaged smooth shell energy satisfies
-  \[
-    \frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0} \;\ge\; \frac{1}{9},
-  \]
-  and consequently there exists $T_0 \in [X/\omega, X]$ with
-  \begin{equation}\label{eq:shell-floor}
-    E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \;\ge\; \frac{1}{10} \qquad \text{and} \qquad E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\ge\; \frac{1}{20}.
-  \end{equation}
-\end{enumerate}
-\end{theorem}
-
-Finally, composing Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, and \ref{thm:shell} across the three exhaustive regimes $M < \ceff(m) v_1 \log T_0$, $\ceff(m) v_1 \log T_0 \le M \le T_0^{3/20}$, and $M > T_0^{3/20}$ yields our headline closure theorem:
+Finally, composing Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, and \ref{thm:shell} with the periodic Fej\'er-comb cut-sum bound of Proposition~\ref{prop:comb-littlewood} across the three exhaustive regimes $M < \ceff(m) v_1 \log T_0$, $\ceff(m) v_1 \log T_0 \le M \le T_0^{3/20}$, and $M > T_0^{3/20}$ yields our headline closure theorem:
 \begin{theorem}[Gap-free closure of uncorrelated block-phase spectral realizations]\label{thm:closure}
-Assume RH. Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model, and let $\dgap \in (0,\frac{1}{2}]$, $\gamma_{\mathrm{cut}} > 0$, $c_0 \ge 1$, $C_{\mathrm{br}} > 0$, and $C_{\mathrm{err}} \in \R$.
-\begin{enumerate}
-  \item \emph{(Forced minimum block length)} There exists $T_{\min}(m) > e^e$ such that for every $M \ge M_{0,\mathrm{margin}}(\vmax)$ and $T_0 \ge T_{\min}(m)$, Definition~\ref{def:realization}(1) forces
-  \begin{equation}\label{eq:M-forced}
-    M \;\ge\; \ceff(m)\, v_1 \log T_0.
-  \end{equation}
-  \item \emph{(Uniform contradiction across all large block lengths)} There exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_{\mathrm{eff}} \ge 16$ such that for every $X \ge X_{\mathrm{eff}}$ and every $M \ge M_{0,\mathrm{margin}}(\vmax)$ uniformly, it is impossible that both the $\dgap$-hard-gap condition on $[T_0/2, 3T_0]$ and an uncorrelated block-phase realization with constants $(C_{\mathrm{br}}, C_{\mathrm{err}})$ hold for all $T_0 \in [X/\omega, X]$.
-\end{enumerate}
+Assume RH. Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model, and let $\dgap \in (0,\frac{1}{2}]$, $\gamma_{\mathrm{cut}} > 0$, $c_0 \ge 1$, $C_{\mathrm{br}} > 0$, and $C_{\mathrm{err}} \in \R$. Then there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_{\mathrm{eff}} \ge 16$ such that for every $X \ge X_{\mathrm{eff}}$ and every $M \ge M_{0,\mathrm{margin}}(\vmax)$ uniformly, it is impossible that both the $\dgap$-hard-gap condition on $[T_0/2, 3T_0]$ and an uncorrelated block-phase spectral realization with constants $(C_{\mathrm{br}}, C_{\mathrm{err}})$ (Definition~\ref{def:realization}) hold for all $T_0 \in [X/\omega, X]$.
 \end{theorem}
 
-Table~\ref{tab:summary} summarizes the main certified constants and numerical comparison benchmarks across all theorems. Every symbol appearing in Table~\ref{tab:summary} is defined in the text above or in Sections~\ref{sec:rs2}--\ref{sec:disk}, and every certified row maps directly to a formally verified theorem in Lean~4 or a 65-/218-digit FLINT/Arb check in \texttt{scripts/verify\_flint.py}.
+Table~\ref{tab:summary} summarizes the main certified constants and numerical comparison benchmarks across our theorems. Every symbol appearing in Table~\ref{tab:summary} is defined in the text above or in Sections~\ref{sec:rs2}--\ref{sec:closure}, and every certified row maps directly to a formally verified theorem in Lean~4 or a 65-/218-digit FLINT/Arb check in \texttt{scripts/verify\_flint.py}.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of main certified constants and numerical comparison benchmarks. Here $C_{\mathrm{RS2}}$ is the sub-horizon $L^1([0,1])$ pair-correlation constant (Theorem~\ref{thm:rs2}), $c_{\mathrm{ACUE}}^{\mathrm{BH}}$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}}$ are the asymptotic two-point and three-point adjoint constants (Section~\ref{sec:adjoint}), $\lunit = 2\log\varphi$ and $\dcrit = 1/\sqrt{5}$ are the golden-ratio unitarity thresholds (Theorem~\ref{thm:gonek}), and $-e(1)$ is the subharmonic-disk decay exponent at $\lambda = 1$ (Lemma~\ref{lem:disk-exp}).}
+\caption{Summary of main certified constants and numerical comparison benchmarks. Here $C_{\mathrm{RS2}}$ is the sub-horizon $L^1([0,1])$ pair-correlation constant (Theorem~\ref{thm:rs2} and Remark~\ref{rem:preissmann}), $c_{L^1} := (M/v_1)\int_0^1 |F_Y(\alpha)-\alpha|\,d\alpha$ is the normalized adjoint $L^1$ constant (Theorem~\ref{thm:adjoint}(1)), $c_{\mathrm{ACUE}}^{\mathrm{BH}}$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}}$ are the small-variance asymptotic limits ($\delta_0 \to 0^+$ and $p \to 1^-$ after $M \to \infty$, Section~\ref{sec:adjoint}), and $\lunit = 2\log\varphi$ is the golden-ratio weight-unitarity threshold (Theorem~\ref{thm:gonek}).}
 \label{tab:summary}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -335,40 +282,22 @@ Table~\ref{tab:summary} summarizes the main certified constants and numerical co
 \toprule
 Quantity & Exact / Certified Value & Scope & Verification \\
 \midrule
-$C_{\mathrm{RS2}}$ (Lean \texttt{MVDiag 13}) & $16.5$ (unfolded $< 18$) & RH & Lean~4 (Thm.~\ref{thm:rs2}) \\
-$C_{\mathrm{RS2}}$ (Preissmann $\CPr$) & $8.464007\ldots$ (unfolded $9.850302\ldots < 10.5$) & RH & FLINT-218 (Rem.~\ref{rem:preissmann}) \\
-Universal adjoint $L^1$ floor $c_{L^1}$ & $\ge 1/750$ & $\vmax < 1$, $M \ge M_{0,\mathrm{margin}}$ & Lean~4 (Thm.~\ref{thm:adjoint}(1)) \\
-Singular-boundary $\mathrm{BH}(\frac{1}{2})$ margin & $\ge 1/(100 M)$ ($\psi_M^{\mathrm{sb}} \in [\frac{1}{2}, 1]$) & $\vmax = 1$, all $M \ge 1$ & Lean~4 (Thm.~\ref{thm:adjoint}(4)) \\
-$c_{\mathrm{ACUE}}^{\mathrm{BH}}$, $c_{\mathrm{ACUE}}^{\mathrm{Sym3}}$ & $0.02703946\ldots$, $0.03486735\ldots$ & Asymptotic $M \to \infty$ & FLINT-218 (Sec.~\ref{sec:adjoint}) \\
-Discrete LP $\mathrm{BH}(0.25)$ / $\mathrm{Sym3}(0.50)$ & $\ge \frac{277491}{12500000} > 0.022$ / $\ge \frac{16669}{625000} > 0.026$ & $n_{\mathrm{lat}} = 8, M = 2$ & Lean~4 + Exact $\Q$-LP \\
+$C_{\mathrm{RS2}}$ (ported \texttt{MVDiag 13}) & $16.5$ (asymp.\ lead $11.727889\ldots$) & RH & Lean~4 (Thm.~\ref{thm:rs2}) \\
+$C_{\mathrm{RS2}}$ (Preissmann $\CPr$) & $4.200900\ldots$ asymp.\ ($8.464007\ldots$ non-asymp., $9.850302\ldots$ unf.) & RH & FLINT-218 (Rem.~\ref{rem:preissmann}) \\
+Universal adjoint $L^1$ floor $c_{L^1}$ & $\ge 1/750$ (conservative) & $\vmax < 1$, $M \ge M_{0,\mathrm{margin}}$ & Lean~4 (Thm.~\ref{thm:adjoint}(1)) \\
+Uniform $H^1$ ceiling $\lVert D\psi^*\rVert_\infty$ & $\le 63 v_1 / (1-\vmax)^2$ & $M \ge \max(1,(1-\vmax)^{-2})$ & Lean~4 (Thm.~\ref{thm:adjoint}(2)) \\
+$c_{\mathrm{ACUE}}^{\mathrm{BH}}$, $c_{\mathrm{ACUE}}^{\mathrm{Sym3}}$ & $0.02703946\ldots$, $0.03486735\ldots$ & $M \to \infty$, then $\delta_0 \to 0^+$ / $p \to 1^-$ & FLINT-218 (Sec.~\ref{sec:adjoint}) \\
 $\lunit = 2\log\varphi$, $\dcrit = 1/\sqrt{5}$ & $0.9624236501\ldots$, $0.4472135955\ldots$ & Exact $w'_{\lunit}(0^+) = 0$ & Lean~4 + FLINT-65 \\
-$C_2(\lunit;\dgap)$ / $C_2(\log 3;\frac{1}{2})$ & $(\log\varphi)/\dgap$ / $\frac{3}{2}\log 3 - \log 2 < 1$ & All $\dgap \in (0,\frac{1}{2}]$ & Lean~4 (Thm.~\ref{thm:gonek}) \\
-Disk LP ($\lambda = 1$) / $-e(1)$ & $-35/408 = -0.085784\ldots$ / $-\frac{1}{2}(\sqrt{2}-1)^2$ & $p \in [1,2]$ & Lean~4 + Exact $\Q$-LP \\
-Möbius shell floor ($E_{\mathrm{shell}}^{\mathrm{sm}}$ / $E_{\mathrm{shell}}^{\mathrm{unw}}$) & $\ge 1/10$ / $\ge 1/20$ (Haar avg $\ge 1/9$) & RH, all $[X/\omega, X]$ & Lean~4 (Thm.~\ref{thm:shell}) \\
+Möbius shell floor ($E_{\mathrm{shell}}^{\mathrm{sm}}$ / $E_{\mathrm{shell}}^{\mathrm{unw}}$) & $\ge 1/10$ / $\ge 1/20$ (Haar avg $\ge 1/9$ vs.\ $\frac{6}{\pi^2}\log 2$) & RH (uncond.\ math), all $[X/\omega, X]$ & Lean~4 (Thm.~\ref{thm:shell}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Sub-Horizon \texorpdfstring{$L^1([0,1])$}{L1([0,1])} Pair-Correlation Bound}\label{sec:rs2}
 
-We prove Theorem~\ref{thm:rs2} by combining the dyadic Montgomery explicit formula \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024}, a Mellin contour analysis of the diagonal prime sum $D(x)$, and the Montgomery--Vaughan mean-value inequality \cite{MontgomeryVaughan1974} for Dirichlet polynomials.
+We prove Theorem~\ref{thm:rs2} as a quantitative RH specialization of Montgomery \cite{Montgomery1973}, Montgomery--Vaughan \cite{MontgomeryVaughan1974}, and the dyadic explicit formula of Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024}, combining a Mellin contour analysis of the diagonal prime sum $D(x)$ with the ported Montgomery--Vaughan mean-value inequality (\texttt{MVDiag 13}, Table~B of \texttt{lean/INDEX.md}).
 
-\begin{lemma}[Unfolding ratio estimate]\label{lem:unfold}
-For every $T_0 \ge 4\pi$ and $t \in [T_0, 2T_0]$, the ratio $\beta(T_0, t) = \log(T_0/\pi)/\log(t/(2\pi))$ satisfies \eqref{eq:unfold-beta}.
-\end{lemma}
-
-\begin{proof}
-Since $T_0 \ge 4\pi$ and $T_0 \le t \le 2T_0$, we have $t/(2\pi) \ge 2$ and $t/(2\pi) \le T_0/\pi$, so $0 < \log(t/(2\pi)) \le \log(T_0/\pi)$, which immediately gives $\beta(T_0, t) \ge 1$. Moreover,
-\[
-  0 \;\le\; \log(T_0/\pi) - \log(t/(2\pi)) \;=\; \log\!\left(\frac{2T_0}{t}\right) \;\le\; \log 2.
-\]
-Writing $L_X := \log(T_0/\pi)$ and $L_t := \log(t/(2\pi)) \le L_X$, we obtain
-\[
-  1 - \beta(T_0, t)^{-2} \;=\; \frac{(L_X - L_t)(L_X + L_t)}{L_X^2} \;\le\; \frac{(\log 2)(2 L_X)}{L_X^2} \;=\; \frac{2\log 2}{\log(T_0/\pi)}. \qedhere
-\]
-\end{proof}
-
-Next, set for $x \ge 1$ and $t \in \R$ the prime-power Dirichlet sum
+Set for $x \ge 1$ and $t \in \R$ the prime-power Dirichlet sum
 \begin{equation}\label{eq:S-and-D}
   S(x, t) \;:=\; \sum_{n=1}^{\infty} a_n(x) n^{-it}, \qquad
   a_n(x) \;:=\; \frac{\Lambda(n)}{\sqrt{n}}\,\min\!\left(\frac{n}{x}, \frac{x}{n}\right), \qquad
@@ -407,51 +336,48 @@ Substituting $x = X^\alpha$, dividing by $\log X$, and integrating over $\alpha 
 \end{proof}
 
 \begin{lemma}[Montgomery--Vaughan off-diagonal $L^1$ bound]\label{lem:mv-offdiag}
-Assume RH. Let $C_{\mathrm{MV}}$ be any admissible diagonal constant in the Montgomery--Vaughan mean-value theorem $\bigl|\int_{T_0}^{2T_0} |S(x, t)|^2\,dt - T_0 D(x)\bigr| \le 2\pi C_{\mathrm{MV}} \sum_{n \ge 1} n a_n(x)^2$ (for instance $C_{\mathrm{MV}} = 26/(2\pi) = 13/\pi$ from \texttt{MVDiag 13}, giving the factor $26$, or $C_{\mathrm{MV}} = \CPr$ from Preissmann \cite{Preissmann1984}). Setting $X = T_0/\pi$, there exists $C_{\mathrm{mv}} > 0$ such that for all $T_0 \ge 4\pi$,
+Assume RH. Setting $X = T_0/\pi$, there exists $C_{\mathrm{mv}} > 0$ such that for all $T_0 \ge 4\pi$,
 \[
   \int_0^1 \left|\frac{1}{T_0 \log X}\int_{T_0}^{2T_0} |S(X^\alpha, t)|^2\,dt - \frac{D(X^\alpha)}{\log X}\right| d\alpha \;\le\; \frac{104/(3\pi)}{\log X} + \frac{C_{\mathrm{mv}}}{(\log X)^2}.
 \]
 \end{lemma}
 
 \begin{proof}
-For each $x \ge 1$, the weighted Montgomery--Vaughan inequality \cite{MontgomeryVaughan1974} (formalized in \path{lean/FormalMath/MV/Final.lean} with diagonal constant $13$, corresponding to Hilbert constant $26$) bounds
+For each $x \ge 1$, the frequency spacing $\delta_n = \log(1 + 1/n)$ satisfies $\delta_n^{-1} \le n + 1$, so the ported weighted Montgomery--Vaughan inequality \cite{MontgomeryVaughan1974} (formalized in \path{lean/FormalMath/MV/Final.lean} with quadratic Hilbert constant $13$, giving two-endpoint mean-value constant $26$) bounds
 \[
-  \left|\int_{T_0}^{2T_0} |S(x, t)|^2\,dt - T_0 D(x)\right| \;\le\; 26 \sum_{n=1}^{\infty} n\, a_n(x)^2.
+  \left|\int_{T_0}^{2T_0} |S(x, t)|^2\,dt - T_0 D(x)\right| \;\le\; 26 \sum_{n=1}^{\infty} (n + 1)\, a_n(x)^2 \;=\; 26 \sum_{n=1}^{\infty} n\, a_n(x)^2 + 26 D(x).
 \]
 Split $\sum_{n \ge 1} n a_n(x)^2 = x^{-2}\sum_{n \le x} n^2 \Lambda(n)^2 + x^2\sum_{n > x} n^{-2} \Lambda(n)^2$. By the prime number theorem (or RH Chebyshev bounds), $\sum_{n \le u} \Lambda(n)^2 = u\log u - u + O(\sqrt{u}\log^2 u)$, so partial summation gives
 \[
   x^{-2}\sum_{n \le x} n^2 \Lambda(n)^2 \;=\; \frac{1}{3} x \log x + O(x), \qquad
   x^2\sum_{n > x} n^{-2}\Lambda(n)^2 \;=\; x \log x + O(x),
 \]
-whence $\sum_{n \ge 1} n a_n(x)^2 = \frac{4}{3} x \log x + O(x)$. Substituting $x = X^\alpha$ with $X = T_0/\pi$, dividing by $T_0 \log X = \pi X \log X$, and integrating over $\alpha \in [0,1]$ yields
+while $D(x) = \log x + O(1) = O(x)$, whence $\sum_{n \ge 1} (n + 1) a_n(x)^2 = \frac{4}{3} x \log x + O(x)$. Substituting $x = X^\alpha$ with $X = T_0/\pi$, dividing by $T_0 \log X = \pi X \log X$, and integrating over $\alpha \in [0,1]$ yields
 \[
   \frac{26}{\pi X \log X}\int_0^1 \frac{4}{3} \alpha X^\alpha \log X\,d\alpha + O\!\left(\frac{1}{(\log X)^2}\right) \;=\; \frac{104}{3\pi \log X}\bigl(1 - O((\log X)^{-1})\bigr) + O\!\left(\frac{1}{(\log X)^2}\right),
 \]
-since $\int_0^1 \alpha X^{\alpha - 1}\,d\alpha = (\log X)^{-1} - (1 - X^{-1})(\log X)^{-2}$.
+since $\int_0^1 \alpha X^{\alpha - 1}\,d\alpha = (\log X)^{-1} - (1 - X^{-1})(\log X)^{-2}$. (Applying Preissmann's sharper bound $2\pi\CPr\sum_{n \ge 1}(n+\frac{1}{2})a_n(x)^2$ \cite{Preissmann1984} replaces $104/(3\pi)$ with $\frac{8}{3}\CPr$.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:rs2}]
-Part~(2) is Lemma~\ref{lem:unfold}. For part~(1), set $X = T_0/\pi$ and apply the dyadic explicit formula and Lorentzian representation of \cite[Lemmas~1--4]{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} under RH (where every zero has $\sigma = \frac{1}{2}$). Expressing $F_{\mathrm{dyad}}(\alpha; X, T_0)$ through the $L^2$-norm of the dyadic Lorentzian zero sum $A_{T_0}(X^\alpha, t)$ and matching it to $S(X^\alpha, t)$ plus the archimedean main term $X^{-\alpha} \log(t/(2\pi))$ gives, after integrating the archimedean error over $t \in [T_0, 2T_0]$ and $\alpha \in [0,1]$,
+Set $X = T_0/\pi$ and apply the dyadic explicit formula and Lorentzian representation of \cite[Lemmas~1--4]{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} under RH (where every zero has $\sigma = \frac{1}{2}$). Expressing $F_{\mathrm{dyad}}(\alpha; X, T_0)$ through the $L^2$-norm of the dyadic Lorentzian zero sum $A_{T_0}(X^\alpha, t)$ and matching it to $S(X^\alpha, t)$ plus the archimedean main term $X^{-\alpha} \log(t/(2\pi))$ gives, after integrating the archimedean error over $t \in [T_0, 2T_0]$ and $\alpha \in [0,1]$,
 \[
   \int_0^1 \left|F_{\mathrm{dyad}}(\alpha; X, T_0) - \frac{1}{T_0 \log X}\int_{T_0}^{2T_0} |S(X^\alpha, t)|^2\,dt - X^{-2\alpha}\log X\right| d\alpha \;\le\; \frac{\log 2}{\log X} + \frac{C_{\mathrm{ex}}}{(\log X)^2}
 \]
-for an absolute constant $C_{\mathrm{ex}} > 0$ (the leading $(\log 2)/\log X$ comes from $\int_0^1 X^{-2\alpha}\log X\,d\alpha$ weighted by the dyadic drift $\log(t/T_0)$ on $[T_0, 2T_0]$, while the cross-term and truncation errors integrate to $O((\log X)^{-2})$ in $L^1([0,1])$). Combining this bound with Lemmas~\ref{lem:diag-D} and \ref{lem:mv-offdiag} via the triangle inequality gives
+for an absolute constant $C_{\mathrm{ex}} > 0$: the leading $(\log 2)/\log X$ comes from $\int_0^1 X^{-2\alpha}\log X\,d\alpha$ weighted by the dyadic drift $\log(t/T_0)$ on $[T_0, 2T_0]$, while the archimedean-to-prime cross-term integrates to $O(T_0^{-1}\log^2 T_0) = O((\log X)^{-2})$ via oscillation (integration by parts of $n^{-it}$ in $t$, improving on the $O((\log X)^{-1})$ naive Cauchy--Schwarz bound), and the remaining truncation errors integrate to $O((\log X)^{-2})$ in $L^1([0,1])$. Combining this bound with Lemmas~\ref{lem:diag-D} and \ref{lem:mv-offdiag} via the triangle inequality gives
 \begin{equation}\label{eq:rs2-asymp}
   \int_0^1 \bigl|F_{Y,\mathrm{dyad}}(T_0, \alpha) - \alpha\bigr|\,d\alpha \;\le\; \frac{104/(3\pi) + \log 2}{\log X} + \frac{C}{(\log X)^2},
 \end{equation}
 where $C := C_D + C_{\mathrm{mv}} + C_{\mathrm{ex}}$. Setting $L_0 := \max(20, C)$ and $T_{\mathrm{RS2}} := \max(e^e + 1, \pi e^{L_0})$, for every $T_0 \ge T_{\mathrm{RS2}}$ we have $\log X = \log T_0 - \log \pi \ge \frac{9}{10}\log T_0$ (since $\log \pi \le 2$ and $\log X \ge 20$), $C/(\log X)^2 \le 1/\log X$, and $104/(3\pi) + \log 2 + 1 \le 13$ (as $\pi > 3.1415$ and $\log 2 < 0.6932$). Hence the right-hand side of \eqref{eq:rs2-asymp} is at most $13 / (\frac{9}{10}\log T_0) \le 16.5 / \log T_0$, proving \eqref{eq:rs2-main}.
-
-For part~(3), the explicit non-asymptotic budget keeps both the prime-power diagonal bound $-\zeta'(\frac{3}{2})/\zeta(\frac{3}{2}) = 1.505235\ldots < 1.506$ and the Cauchy--Schwarz archimedean-to-prime cross-term integral $2(1 + \frac{\sqrt{\pi}}{2}e\,\mathrm{erfc}(1)) = 2.757872\ldots < 2.758$ explicitly at order $1/\log X$ (whereas in the asymptotic limit \eqref{eq:rs2-asymp} they are absorbed into $O((\log X)^{-2})$); using $\pi > 3.1415$ and $\log 2 < 0.6931471808$ gives $\frac{104}{3\pi} + (\log 2 + 1.506) + 2.758 + 2\log 2 < 11.04 + 2.20 + 2.76 + 1.39 = 17.39 < 18$. For any unfolded family $F_{\mathrm{unf}}$ within $\frac{2\log 2}{\log X} + \frac{C_u}{(\log X)^2}$ of $F_{Y,\mathrm{dyad}}$ in $L^1([0,1])$, adding this deviation to \eqref{eq:rs2-asymp} gives numerator at most $104/(3\pi) + 3\log 2 + 1 \le 15$ for $\log X \ge \max(20, C + C_u)$, and $15 / (\frac{9}{10}\log T_0) < 18/\log T_0$.
 \end{proof}
 
 \section{Adjoint-Conservation \texorpdfstring{$L^1$}{L1} Lower Bound, Uniform \texorpdfstring{$H^1$}{H1} Regularity, and Sharpness Barriers}\label{sec:adjoint}
 
-We now prove Theorem~\ref{thm:adjoint} and establish the accompanying discrete rational-LP certificates, jump-variance bound, and stationary $1$-dependent sharpness barrier.
+We now prove Theorem~\ref{thm:adjoint} and document the accompanying singular-boundary example, stationary $1$-dependent sharpness barrier, and small-$M$ numerical benchmarks.
 
 \begin{lemma}[Exact distributional adjoint identity and $L^1$ duality]\label{lem:adj-duality}
 Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model and $M > 0$. Then:
 \begin{enumerate}
-  \item $K_{2M}$ and $M_{v_1}$ are self-adjoint on $L^2(\T_2)$, $\langle \mathcal{L}_M^* \psi, f\rangle_{L^2} = \langle \psi, \mathcal{L}_M f\rangle_{L^2}$, and $\|T\|_{L^2 \to L^2} = \|(I - K_{2M})M_{v_1}\|_{L^2 \to L^2} \le \vmax < 1$.
   \item The unique Neumann solution $\psi_{\mathrm{ex}} = \mathbf{1} + \eta$ of $\mathcal{L}_M^* \psi_{\mathrm{ex}} = \mathbf{1}$ lies in $H^1_{\mathrm{even}}(\T_2)$ with real Fourier coefficients and continuous representative $\psi^* = c_{\mathrm{norm}} \psi_{\mathrm{ex}}$ obeying $\|\psi^*\|_\infty = 1$ and $c_{\mathrm{norm}} \in (0, 1]$.
   \item For every even continuous $f_u \colon \T_2 \to \R$ with $\frac{1}{2} + \int_0^1 f_u(\alpha)\,d\alpha \ge 1$ and $F_Y$ given by \eqref{eq:FY-model},
   \begin{equation}\label{eq:dist-adj}
@@ -465,15 +391,13 @@ Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model and $M > 0$. Then:
 \end{lemma}
 
 \begin{proof}
-(1) Since $K_{2M}$ acts diagonally on the Fourier basis $\{e^{i\pi k t}\}_{k \in \Z}$ by the real multipliers $w_k^{\mathrm{Fej}} := \max(0, 1 - |k|/(2M)) \in [0, 1]$, Parseval's identity shows $K_{2M}$ is self-adjoint with $0 \le I - K_{2M} \le I$, so $\|I - K_{2M}\|_{L^2 \to L^2} \le 1$. Likewise $M_{v_1}$ is multiplication by the real-valued even function $v_1 \in [0, \vmax]$, so it is self-adjoint with $\|M_{v_1}\|_{L^2 \to L^2} \le \vmax$. Hence $\langle \mathcal{L}_M^* \psi, f\rangle = \langle \psi, \mathcal{L}_M f\rangle$ and $\|T\|_{L^2 \to L^2} \le \vmax < 1$.
-
-(2) Because $\|T\|_{L^2 \to L^2} \le \vmax < 1$, $(I - T)^{-1} = \sum_{j=0}^\infty T^j$ converges in operator norm with norm at most $(1 - \vmax)^{-1}$ and preserves the closed subspace of real-valued even functions. Since $\mathrm{supp}(\nu) \subseteq [-\frac{1}{4}, \frac{1}{4}]$, $v_1(\alpha) = 1 - |\hat\nu(\alpha)|^2$ is smooth on $[-1,1]$ with even periodic extension in $H^1(\T_2)$ and $\|v_1'\|_\infty \le \pi v_1$ (in fact $v_1(\alpha) = \frac{1}{2}\iint 2\sin^2(\pi\alpha(\theta_2-\theta_1))\,d\nu\otimes d\nu$ with $|\theta_2 - \theta_1| \le \frac{1}{2}$). Differentiating $\eta = T(\mathbf{1} + \eta)$ uses the exact weak-derivative intertwining relation $D K_{2M} = K_{2M}^{\mathrm{odd}} D$ on $H^1_{\mathrm{even}}(\T_2) \to L^2_{\mathrm{odd}}(\T_2)$ (where $K_{2M}^{\mathrm{odd}}$ has the same Fej\'er multipliers on sine modes):
+(1) Since $K_{2M}$ acts diagonally on the Fourier basis $\{e^{i\pi k t}\}_{k \in \Z}$ by real multipliers $w_k^{\mathrm{Fej}} := \max(0, 1 - |k|/(2M)) \in [0, 1]$ and $M_{v_1}$ is multiplication by the real-valued even function $v_1 \in [0, \vmax]$, both operators are self-adjoint on $L^2(\T_2)$, $\langle \mathcal{L}_M^* \psi, f\rangle_{L^2} = \langle \psi, \mathcal{L}_M f\rangle_{L^2}$, and $\|T\|_{L^2 \to L^2} = \|(I - K_{2M})M_{v_1}\|_{L^2 \to L^2} \le \vmax < 1$. Hence $(I - T)^{-1} = \sum_{j=0}^\infty T^j$ converges in operator norm with norm at most $(1 - \vmax)^{-1}$ and preserves the closed subspace of real-valued even functions. Since $\mathrm{supp}(\nu) \subseteq [-\frac{1}{4}, \frac{1}{4}]$, $v_1(\alpha) = 1 - |\hat\nu(\alpha)|^2$ is smooth on $[-1,1]$ with even periodic extension in $H^1(\T_2)$ and $\|v_1'\|_\infty \le \pi v_1$ (in fact $v_1(\alpha) = \frac{1}{2}\iint 2\sin^2(\pi\alpha(\theta_2-\theta_1))\,d\nu\otimes d\nu$ with $|\theta_2 - \theta_1| \le \frac{1}{2}$). Differentiating $\eta = T(\mathbf{1} + \eta)$ uses the exact weak-derivative intertwining relation $D K_{2M} = K_{2M}^{\mathrm{odd}} D$ on $H^1_{\mathrm{even}}(\T_2) \to L^2_{\mathrm{odd}}(\T_2)$ (where $K_{2M}^{\mathrm{odd}}$ has the same Fej\'er multipliers on sine modes):
 \begin{equation}\label{eq:eta-deriv}
   \bigl(I - (I - K_{2M}^{\mathrm{odd}}) M_{v_1}\bigr)(D\eta) \;=\; D\bigl((I - K_{2M}) v_1\bigr) + (I - K_{2M}^{\mathrm{odd}})(v_1' \eta).
 \end{equation}
 Since $\|(I - K_{2M}^{\mathrm{odd}}) M_{v_1}\|_{L^2 \to L^2} \le \vmax < 1$, \eqref{eq:eta-deriv} shows $\eta \in H^1_{\mathrm{even}}(\T_2)$. By the one-dimensional Sobolev embedding $H^1(\T_2) \hookrightarrow A(\T_2) \hookrightarrow C(\T_2)$, $\eta$ has an absolutely summable Fourier series and continuous representative, so $c_{\mathrm{norm}} = \|\mathbf{1} + \eta\|_\infty^{-1} \in (0, 1]$ (as $\hat\eta(0) = 0$ implies $\max(\mathbf{1} + \eta) \ge 1$).
 
-(3) Split $F_Y = \mathcal{L}_M f_u + \frac{1}{2} v_1 K_{2M}^{\mathrm{ker}}$. By part~(1) and evenness,
+(2) Split $F_Y = \mathcal{L}_M f_u + \frac{1}{2} v_1 K_{2M}^{\mathrm{ker}}$. By self-adjointness and evenness,
 \[
   \int_0^1 \psi^*(\alpha)(\mathcal{L}_M f_u)(\alpha)\,d\alpha \;=\; \langle \psi^*, \mathcal{L}_M f_u\rangle_{L^2} \;=\; \langle \mathcal{L}_M^* \psi^*, f_u\rangle_{L^2} \;=\; c_{\mathrm{norm}} \int_0^1 f_u(\alpha)\,d\alpha.
 \]
@@ -484,17 +408,17 @@ For the atomic term, Parseval's identity gives $\int_0^1 \psi^*(\alpha) v_1(\alp
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:adjoint}]
-First we establish the uniform $L^2$, $L^\infty$, and $H^1$ bounds on $\eta = \psi_{\mathrm{ex}} - \mathbf{1}$ driving parts~(1)--(3). Because $\eta = (I - T)^{-1}(I - K_{2M})v_1$ and $(1 - w_k^{\mathrm{Fej}})^2 \le \min(1, |k|/(2M))^2$, Fourier decay of $v_1 \in H^1(\T_2)$ yields for \emph{all} $M \ge 1$ the explicit $L^2$ and $H^1$ estimates $\|\eta\|_{L^2} \le \frac{v_1}{(1-\vmax) M}$ and $\|D\eta\|_{L^2} \le \frac{11 v_1}{(1-\vmax)^2 \sqrt{M}}$ (from applying $(I - (I - K_{2M}^{\mathrm{odd}})M_{v_1})^{-1}$ to \eqref{eq:eta-deriv}). By the sharp one-dimensional Sobolev/Gagliardo--Nirenberg interpolation $\|\eta\|_\infty \le \sqrt{2}\,\|\eta\|_{L^2}^{1/2}\|D\eta\|_{L^2}^{1/2}$ (since $\hat\eta(0) = 0$ and $\sqrt{22} < 5$), we obtain
+First we establish the uniform $L^2$, $L^\infty$, and $H^1$ bounds on $\eta = \psi_{\mathrm{ex}} - \mathbf{1}$ driving parts~(1)--(2). Because $\eta = (I - T)^{-1}(I - K_{2M})v_1$ and $(1 - w_k^{\mathrm{Fej}})^2 \le \min(1, |k|/(2M))^2$, Fourier decay of $v_1 \in H^1(\T_2)$ yields for \emph{all} $M \ge 1$ the explicit $L^2$ and $H^1$ estimates $\|\eta\|_{L^2} \le \frac{v_1}{(1-\vmax) M}$ and $\|D\eta\|_{L^2} \le \frac{11 v_1}{(1-\vmax)^2 \sqrt{M}}$ (from applying $(I - (I - K_{2M}^{\mathrm{odd}})M_{v_1})^{-1}$ to \eqref{eq:eta-deriv}). By the sharp one-dimensional Sobolev/Gagliardo--Nirenberg interpolation $\|\eta\|_\infty \le \sqrt{2}\,\|\eta\|_{L^2}^{1/2}\|D\eta\|_{L^2}^{1/2}$ (since $\hat\eta(0) = 0$ and $\sqrt{22} < 5$), we obtain
 \begin{equation}\label{eq:eta-linf-allM}
   \|\eta\|_\infty \;\le\; \frac{5 v_1}{(1 - \vmax)^2 M^{3/4}} \qquad (\forall M \ge 1).
 \end{equation}
-For part~(3), rearranging \eqref{eq:eta-deriv} pointwise as
+For part~(2), rearranging \eqref{eq:eta-deriv} pointwise as
 \[
   (1 - v_1) D\eta \;=\; D\bigl((I - K_{2M})v_1\bigr) + (I - K_{2M}^{\mathrm{odd}})(v_1' \eta) - K_{2M}^{\mathrm{odd}}\bigl(D(v_1 \eta)\bigr),
 \]
 using the $L^1$-unitarity of the Fej\'er kernel to bound $\|D((I - K_{2M})v_1)\|_\infty \le 2\|v_1'\|_\infty$ and Bernstein's inequality $\|K_{2M}^{\mathrm{odd}} g\|_\infty \le \sqrt{2M}\,\|g\|_{L^2}$ on the band-limited term $K_{2M}^{\mathrm{odd}}(D(v_1 \eta))$ (where $\sqrt{2M} \cdot \|D\eta\|_{L^2}$ cancels $\sqrt{M}$ identically!), and dividing by $1 - v_1 \ge 1 - \vmax$ yields $|(D\psi^*)(t)| \le 63 v_1 / (1-\vmax)^2$ a.e.\ for all $M \ge \max(1, (1-\vmax)^{-2})$ (using $M \ge (1-\vmax)^{-2}$ to control the quadratic cross-term $\|v_1' \eta\|_\infty$).
 
-To prove parts~(1) and (2), write
+To prove part~(1), write
 \[
   1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \;=\; -\langle (I - K_{2M})v_1, F_{\mathrm{CUE}}\rangle - \langle (I - K_{2M})(v_1\eta), F_{\mathrm{CUE}}\rangle.
 \]
@@ -506,69 +430,23 @@ Because $v_1(\alpha) = \frac{1}{2}\iint (1 - \cos(2\pi\alpha(\theta_2-\theta_1))
 \[
   -\bigl\langle (I - K_{2M})(1 - \cos(2\pi\tau\cdot)),\, F_{\mathrm{CUE}}\bigr\rangle \;\ge\; \frac{c_{\mathrm{univ}}}{M}\sin^2(\pi\tau)
 \]
-with an explicit universal constant $c_{\mathrm{univ}} > 1/250$. Three canonical finite-support examples illustrate this family: the symmetric two-point model $\mathrm{BH}(\delta_0)$ placing equal mass $\frac{1}{2}$ at $\pm\delta_0/2$ ($\delta_0 \in (0, \frac{1}{2}]$, $v_1(\alpha) = \sin^2(\pi\delta_0\alpha)$); the symmetric three-point model $\mathrm{Sym3}(p)$ placing mass $p \in (0,1)$ at $0$ and $(1-p)/2$ at $\pm\frac{1}{4}$ ($v_1(\alpha) = 1 - (p + (1-p)\cos(\frac{\pi}{2}\alpha))^2$); and the four-point singular-boundary family $\mathrm{Sym4}(p)$ placing mass $p/2$ at $\{0, \frac{1}{2}\}$ and $(1-p)/2$ at $\{-\frac{1}{4}, \frac{1}{4}\}$ ($p \in [0,1]$, $v_1(\alpha) = 1 - \cos^2(\frac{\pi}{2}\alpha)(p^2 + (1-p)^2 + 2p(1-p)\cos(\frac{\pi}{2}\alpha))$, for which $v_1(1) = 1$ and the $p = 0$ endpoint coincides with $\mathrm{BH}(\frac{1}{2})$). For $\mathrm{BH}(\delta_0)$ and $\mathrm{Sym3}(p)$, the exact asymptotic constants as $M \to \infty$ are $c_{\mathrm{ACUE}}^{\mathrm{BH}} = \frac{\log 2}{\pi^2} - \frac{7\zeta(3)}{2\pi^4} = 0.02703946\ldots$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}} = \frac{1}{4\pi} - \frac{2\log 2}{\pi^3} = 0.03486735\ldots$. Meanwhile, Cauchy--Schwarz in Fourier space against the CUE weights $\langle \cos(\pi k\cdot), F_{\mathrm{CUE}}\rangle$ and $\|\eta\|_{L^2} \le v_1/((1-\vmax)M)$ bounds $|\langle (I - K_{2M})(v_1 \eta), F_{\mathrm{CUE}}\rangle| \le \frac{20 v_1^2}{(1-\vmax)^2 M^{3/2}}$, yielding
+with an explicit universal constant $c_{\mathrm{univ}} > 1/250$. Three canonical finite-support examples illustrate this family: the symmetric two-point model $\mathrm{BH}(\delta_0)$ placing equal mass $\frac{1}{2}$ at $\pm\delta_0/2$ ($\delta_0 \in (0, \frac{1}{2}]$, $v_1(\alpha) = \sin^2(\pi\delta_0\alpha)$); the symmetric three-point model $\mathrm{Sym3}(p)$ placing mass $p \in (0,1)$ at $0$ and $(1-p)/2$ at $\pm\frac{1}{4}$ ($v_1(\alpha) = 1 - (p + (1-p)\cos(\frac{\pi}{2}\alpha))^2$); and the four-point singular-boundary family $\mathrm{Sym4}(p)$ placing mass $p/2$ at $\{0, \frac{1}{2}\}$ and $(1-p)/2$ at $\{-\frac{1}{4}, \frac{1}{4}\}$ ($p \in [0,1]$, $v_1(\alpha) = 1 - \cos^2(\frac{\pi}{2}\alpha)(p^2 + (1-p)^2 + 2p(1-p)\cos(\frac{\pi}{2}\alpha))$, for which $v_1(1) = 1$ and the $p = 0$ endpoint coincides with $\mathrm{BH}(\frac{1}{2})$). For $\mathrm{BH}(\delta_0)$ and $\mathrm{Sym3}(p)$, taking $M \to \infty$ followed by the small-variance limits $\delta_0 \to 0^+$ (where $v_1(\alpha)/v_1(1) \to \alpha^2$) and $p \to 1^-$ (where $v_1(\alpha)/v_1(1) \to 1 - \cos(\frac{\pi}{2}\alpha)$, which also coincides with $\mathrm{BH}(\frac{1}{4})$) gives the exact small-variance asymptotic infima $c_{\mathrm{ACUE}}^{\mathrm{BH}} = \frac{\log 2}{\pi^2} - \frac{7\zeta(3)}{2\pi^4} = 0.02703946\ldots$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}} = \frac{1}{4\pi} - \frac{2\log 2}{\pi^3} = 0.03486735\ldots$ (at finite $\delta_0$ or $p < 1$, the $M \to \infty$ limits lie strictly above these infima). Meanwhile, Cauchy--Schwarz in Fourier space against the CUE weights $\langle \cos(\pi k\cdot), F_{\mathrm{CUE}}\rangle$ and $\|\eta\|_{L^2} \le v_1/((1-\vmax)M)$ bounds $|\langle (I - K_{2M})(v_1 \eta), F_{\mathrm{CUE}}\rangle| \le \frac{20 v_1^2}{(1-\vmax)^2 M^{3/2}}$, yielding
 \[
   1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \;\ge\; \left(c_{\mathrm{univ}} - \frac{20 v_1}{(1-\vmax)^2\sqrt{M}}\right)\frac{v_1}{M} \qquad (\forall M \ge 1).
 \]
-For $M \ge M_{0,\mathrm{margin}}(\vmax)$ we have $\sqrt{M} \ge 10000/(1-\vmax)^2$, so the error term is at most $1/500$ while $c_{\mathrm{univ}} > 1/250$, giving $1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \ge \frac{1}{500} v_1/M$, and $M \ge M_{0,\mathrm{pos}}(\vmax)$ ensures by \eqref{eq:eta-linf-allM} that $\|\eta\|_\infty \le \frac{1}{2}$, hence $c_{\mathrm{norm}} = (1 + \|\eta\|_\infty)^{-1} \ge \frac{2}{3}$. Multiplying by $c_{\mathrm{norm}}$ gives $c_{\mathrm{norm}} - \langle \psi^*, F_{\mathrm{CUE}}\rangle \ge \frac{2}{3}\cdot\frac{1}{500}\frac{v_1}{M} = \frac{1}{750}\frac{v_1}{M}$, and \eqref{eq:l1-duality} yields \eqref{eq:adj-lower}. In the small-variance regime $20\vmax/(1-\vmax)^2 \le 1/500$, for \emph{every} $M \ge 1$ we have both $\frac{20 v_1}{(1-\vmax)^2\sqrt{M}} \le \frac{1}{500}$ and, directly from \eqref{eq:eta-linf-allM}, $\|\eta\|_\infty \le \frac{5\vmax}{(1-\vmax)^2} \le \frac{1}{2000} \le \frac{1}{2}$, whence $c_{\mathrm{norm}} \ge \frac{2}{3}$ and \eqref{eq:adj-lower} holds for all $M \ge 1$, proving part~(2).
-
-For part~(4), expand the left-hand side of \eqref{eq:three-line} using $\psi_M = \mathbf{1} - u_M$:
-\begin{align*}
-  \bigl(I - (I - K_{2M})M_v\bigr)(\mathbf{1} - u_M)
-  &= \mathbf{1} - u_M - (I - K_{2M})(M_v \mathbf{1}) + (I - K_{2M})(M_v u_M) \\
-  &= \mathbf{1} - (m_M \mathbf{1} - h_M) - h_M + (I - K_{2M})(M_v u_M) \\
-  &= (1 - m_M)\mathbf{1} + (I - K_{2M})(M_v u_M).
-\end{align*}
-Now specialize to the singular-boundary two-point model $\mathrm{BH}(\frac{1}{2})$ with $v_1(t) = \sin^2(\frac{\pi}{2}t) = \frac{1 - \cos(\pi t)}{2}$. Because $I - K_{2M}$ kills mode $k = 0$ and multiplies mode $k \ge 1$ by $\min(1, k/(2M))$, for every $M \ge 1$ we obtain $h_M = (I - K_{2M})(M_{v_1}\mathbf{1}) = -\frac{\cos(\pi t)}{4M}$. Taking $m_M = \frac{1}{4M}$ yields $u_M(t) = \frac{1 + \cos(\pi t)}{4M}$ and $\psi_M^{\mathrm{sb}}(t) = 1 - \frac{1 + \cos(\pi t)}{4M} \in [\frac{1}{2}, 1]$, with
-\[
-  (M_{v_1} u_M)(t) \;=\; \frac{1 - \cos^2(\pi t)}{8M} \;=\; \frac{1 - \cos(2\pi t)}{16M}, \qquad (I - K_{2M})(M_{v_1} u_M)(t) \;=\; -\frac{\cos(2\pi t)}{16M^2}.
-\]
-Substituting into \eqref{eq:three-line} gives the exact pointwise operator floor
-\[
-  (\mathcal{L}_M^* \psi_M^{\mathrm{sb}})(t) \;=\; 1 - \frac{1}{4M} - \frac{\cos(2\pi t)}{16M^2} \;\ge\; 1 - \frac{1}{4M} - \frac{1}{16M^2} \qquad (\forall t \in \T_2,\; M \ge 1),
-\]
-and direct Fourier evaluation at $t = 0$ gives the matching atomic term $\psi_M^{\mathrm{sb}}(0) + (K_{2M}(M_{v_1}\psi_M^{\mathrm{sb}}))(0) = (1 - \frac{1}{2M}) + (\frac{1}{4M} - \frac{1}{16M^2}) = 1 - \frac{1}{4M} - \frac{1}{16M^2}$. Evaluating the CUE pairing via $\langle \mathbf{1}, F_{\mathrm{CUE}}\rangle = 1$ and $\langle \cos(\pi\cdot), F_{\mathrm{CUE}}\rangle = \frac{1}{2} - \frac{2}{\pi^2}$ gives
-\[
-  \left(1 - \frac{1}{4M} - \frac{1}{16M^2}\right) - \bigl\langle \psi_M^{\mathrm{sb}}, F_{\mathrm{CUE}}\bigr\rangle
-  \;=\; \frac{\frac{1}{8} - \frac{1}{2\pi^2}}{M} - \frac{1}{16M^2}
-  \;\ge\; \frac{\frac{1}{16} - \frac{1}{2\pi^2}}{M}
-  \;\ge\; \frac{1}{100 M},
-\]
-because $M \ge 1$ implies $1/(16M^2) \le 1/(16M)$ and $\pi > 3.14$ implies $1/(2\pi^2) < 1/19.7 < 1/16 - 1/100$. Consequently, for any nonnegative even continuous $f_u \ge 0$ with $\frac{1}{2} + \int_0^1 f_u \ge 1$, pairing $\psi_M^{\mathrm{sb}} \in [\frac{1}{2}, 1]$ with $F_Y = \mathcal{L}_M f_u + \frac{1}{2}v_1 K_{2M}^{\mathrm{ker}}$ yields $\frac{1}{2}\psi_M^{\mathrm{sb}}(0) + \int_0^1 \psi_M^{\mathrm{sb}} F_Y \ge (1 - \frac{1}{4M} - \frac{1}{16M^2})(\frac{1}{2} + \int_0^1 f_u) \ge 1 - \frac{1}{4M} - \frac{1}{16M^2}$, and subtracting $\langle \psi_M^{\mathrm{sb}}, F_{\mathrm{CUE}}\rangle$ gives $\int_0^1 |F_Y(\alpha) - \alpha|\,d\alpha \ge \frac{1}{100 M}$ for all $M \ge 1$.
+For $M \ge M_{0,\mathrm{margin}}(\vmax)$ we have $\sqrt{M} \ge 10000/(1-\vmax)^2$, so the error term is at most $1/500$ while $c_{\mathrm{univ}} > 1/250$, giving $1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \ge \frac{1}{500} v_1/M$, and $M \ge M_{0,\mathrm{pos}}(\vmax)$ ensures by \eqref{eq:eta-linf-allM} that $\|\eta\|_\infty \le \frac{1}{2}$, hence $c_{\mathrm{norm}} = (1 + \|\eta\|_\infty)^{-1} \ge \frac{2}{3}$. Multiplying by $c_{\mathrm{norm}}$ gives $c_{\mathrm{norm}} - \langle \psi^*, F_{\mathrm{CUE}}\rangle \ge \frac{2}{3}\cdot\frac{1}{500}\frac{v_1}{M} = \frac{1}{750}\frac{v_1}{M}$, and \eqref{eq:l1-duality} yields \eqref{eq:adj-lower}. Note that in the small-variance regime $20\vmax/(1-\vmax)^2 \le 1/500$, the exact same estimate and \eqref{eq:eta-linf-allM} already give $\|\eta\|_\infty \le \frac{1}{2000} \le \frac{1}{2}$ and hence \eqref{eq:adj-lower} for \emph{every} $M \ge 1$.
 \end{proof}
 
-\needspace{4\baselineskip}
-\begin{proposition}[Jump-variance bound and discrete rational-LP lower bounds]\label{prop:certs-adjoint}
-\leavevmode
+\begin{remark}[Sharpness of $\vmax < 1$, singular-boundary example, and $1$-dependent barrier]\label{rem:sharpness}
+Both hypotheses in Theorem~\ref{thm:adjoint} are sharp for Neumann inversion of $\mathcal{L}_M^*$:
 \begin{enumerate}
-  \item For every Borel probability measure $\nu$ on $\R$, the phase-jump variance $J_{\mathrm{var}}(\nu) := \iint_{\R^2} |e^{4\pi i \theta_2} - e^{4\pi i \theta_1}|^2\,d\nu(\theta_1)\,d\nu(\theta_2)$ obeys $J_{\mathrm{var}}(\nu) \le 8 v_1(\nu; 1)$.
-  \item On the $8$-point cosine discretization ($n_{\mathrm{lat}} = 8$, $M = 2$, $3$-decimal rational rounding of both the variance profile $v_m$ and cosine table $\cos_8(mk)$) of the one-sided $L^1([0,1])$ minimization relaxation for $F_Y$, weak duality over $\Q$ certifies the strict lower bounds $c_{L^1} \ge \frac{277491}{12500000} > 0.022$ for $\mathrm{BH}(0.25)$ ($v_1(1) = \frac{1}{2}$) and $c_{L^1} \ge \frac{16669}{625000} > 0.026$ for $\mathrm{Sym3}(0.50)$ ($v_1(1) = \frac{3}{4}$).
+  \item \emph{Singular boundary $\vmax = 1$:} Every member of $\mathrm{Sym4}(p)$ ($p \in [0,1]$) satisfies $v_1(1) = 1$, placing $0$ in the essential spectrum of $\mathcal{L}_M^*$ (note that for $p > 0$, $\mathrm{Sym4}(p)$ places mass at $\frac{1}{2} \notin [-\frac{1}{4}, \frac{1}{4}]$, so the pure two-point endpoint $p = 0$, i.e.\ $\mathrm{BH}(\frac{1}{2})$, isolates $\vmax = 1$ within the support constraint $\mathrm{supp}(\nu) \subseteq [-\frac{1}{4}, \frac{1}{4}]$). For $\mathrm{Sym4}(0.50)$ in our un-aliased cosine discretization ($M = 16$, $n_{\mathrm{lat}} = 256 \to 1024$), $\mathrm{cond}(\mathcal{L}_M^*)$ blows up from $1.73 \times 10^5$ to $3.32 \times 10^6$ and $\|D\psi^*\|_\infty$ grows from $21.68$ to $363.1$. At the pure two-point endpoint $\mathrm{BH}(\frac{1}{2})$ ($v_1(t) = \sin^2(\frac{\pi}{2}t) = \frac{1 - \cos(\pi t)}{2}$), one can bypass Neumann inversion directly: setting $h_M := (I - K_{2M})(M_{v_1}\mathbf{1}) = -\frac{\cos(\pi t)}{4M}$, $m_M := \frac{1}{4M}$, $u_M := m_M\mathbf{1} - h_M = \frac{1 + \cos(\pi t)}{4M}$, and $\psi_M^{\mathrm{sb}} := \mathbf{1} - u_M \in [\frac{1}{2}, 1]$, linearity gives $\mathcal{L}_M^* \psi_M^{\mathrm{sb}} = (1 - m_M)\mathbf{1} + (I - K_{2M})(M_{v_1} u_M) = 1 - \frac{1}{4M} - \frac{\cos(2\pi t)}{16M^2} \ge 1 - \frac{1}{4M} - \frac{1}{16M^2}$ for all $M \ge 1$ (matching the atomic term at $t = 0$), and $\bigl(1 - \frac{1}{4M} - \frac{1}{16M^2}\bigr) - \langle \psi_M^{\mathrm{sb}}, F_{\mathrm{CUE}}\rangle = (\frac{1}{8} - \frac{1}{2\pi^2})/M - \frac{1}{16M^2} \ge \frac{1}{100 M}$, which implies $\int_0^1 |F_Y(\alpha) - \alpha|\,d\alpha \ge \frac{1}{100 M}$ for every nonnegative even continuous $f_u \ge 0$ with $\frac{1}{2} + \int_0^1 f_u \ge 1$.
+  \item \emph{Stationary $1$-dependent phases:} Relaxing uncorrelated block phases to genuinely stationary $1$-dependent block phases breaks Neumann contraction even when $\vmax < 1$ and $\mathrm{supp}(\nu) \subseteq [-\frac{1}{4},\frac{1}{4}]$. Consider the random-parity paired-block process on $\theta \in \{-0.20, +0.20\}$: draw a uniform parity $P \in \{0,1\}$, draw $\theta_{2r+P}$ i.i.d.\ uniformly in $\{-0.20, +0.20\}$, and set $\theta_{2r+P+1} = -\theta_{2r+P}$. Writing $v_\infty(\alpha) := v_1(\nu; \alpha)$ for the uncorrelated marginal variance deficit and $\rho_1(\alpha) := \E[e^{2\pi i \alpha(\theta_{b+1}-\theta_b)}]$ for the lag-$1$ phase characteristic correlation, this process is strictly stationary and $1$-dependent with $\vmax = \sin^2(0.4\pi) \approx 0.9045 < 1$, yet its lag-$1$ variance deficit attains the Bochner--Herglotz extremal $d_1(\alpha) := 1 - \Re\rho_1(\alpha) = \frac{3}{2}v_\infty(\alpha)$ with $\sup d_1 \approx 1.3568 > 1$, driving the weighted $L^2$ operator norm $\|T_{\mathrm{1\text{-}dep}}\|_{L^2} \approx 1.2551 > 1$ at $M = 16$ (versus $0.9038 < 1$ for the uncorrelated model with identical marginal $\nu$; verified in \texttt{scripts/verify\_flint.py}).
 \end{enumerate}
-\end{proposition}
+\end{remark}
 
-\begin{proof}
-(1) For all $\theta_1, \theta_2 \in \R$, $|e^{4\pi i \theta_2} - e^{4\pi i \theta_1}|^2 = 4\sin^2(2\pi(\theta_2 - \theta_1)) = 16\sin^2(\pi(\theta_2 - \theta_1))\cos^2(\pi(\theta_2 - \theta_1)) \le 4\cdot 4\sin^2(\pi(\theta_2 - \theta_1)) = 4|e^{2\pi i \theta_2} - e^{2\pi i \theta_1}|^2$. Integrating against $\nu \otimes \nu$ and expanding $|e^{2\pi i \theta_2} - e^{2\pi i \theta_1}|^2 = 2 - 2\Re(e^{2\pi i \theta_2} e^{-2\pi i \theta_1})$ yields $\iint |e^{2\pi i \theta_2} - e^{2\pi i \theta_1}|^2\,d(\nu\otimes\nu) = 2(1 - |\hat\nu(1)|^2) = 2v_1(\nu;1)$, whence $J_{\mathrm{var}}(\nu) \le 8 v_1(\nu;1)$.
-
-(2) To obtain an explicit rational proof of positivity at small block length $M = 2$, we solved the discrete $L^1$ linear program numerically via HiGHS and rounded the dual weights to five decimal places (denominators $10^5$); the resulting proof itself is purely algebraic weak duality and does not depend on the LP solver. Specifically, in the discrete cosine basis $k \in \{0,\dots,8\}$ with trapezoidal weights $w_k^{\mathrm{trap}} \in \{1,2,\dots,2,1\}$, quadrature weights $q_m = \frac{1}{8}$ ($1 \le m \le 7$), $q_8 = \frac{1}{16}$, and constraint matrix $R_{m,k} = w_k^{\mathrm{trap}} \cos_8(mk)(1 - v_m \min(k/4, 1))$, any dual vector $y \in \Q^8$ with $0 \le y_m \le q_m$ and scalar $\lambda_{\mathrm{LP}} \in \Q$ satisfying the reduced-cost inequalities $\lambda_{\mathrm{LP}} w_k^{\mathrm{trap}} \le \sum_{m=1}^8 y_m R_{m,k}$ for all $k \in \{0,\dots,8\}$ yields, for every primal-feasible $(p, e)$ with $p_0 \ge 1$, $p_k, e_m \ge 0$, $\sum_k w_k^{\mathrm{trap}} p_k = 8$, and $\sum_k R_{m,k} p_k - m/8 \le e_m$,
-\[
-  \sum_{m=1}^8 q_m e_m \;\ge\; \sum_{m=1}^8 y_m e_m \;\ge\; \sum_{k=0}^8 \left(\sum_{m=1}^8 y_m R_{m,k}\right) p_k - \sum_{m=1}^8 y_m \frac{m}{8} \;\ge\; 7\lambda_{\mathrm{LP}} + \sum_{m=1}^8 y_m\!\left(R_{m,0} - \frac{m}{8}\right).
-\]
-Substituting the explicit rational dual certificates
-\begin{align*}
-  y^{\mathrm{BH}} &= \left(\tfrac{5027}{50000}, \tfrac{403}{4000}, \tfrac{2033}{20000}, \tfrac{2059}{20000}, \tfrac{1299}{12500}, \tfrac{5247}{50000}, \tfrac{10931}{100000}, \tfrac{1}{16}\right), &
-  \lambda_{\mathrm{LP}}^{\mathrm{BH}} &= -\tfrac{2513287}{50000000}, \\
-  y^{\mathrm{Sym3}} &= \left(\tfrac{8723}{100000}, \tfrac{8783}{100000}, \tfrac{8949}{100000}, \tfrac{1841}{20000}, \tfrac{9393}{100000}, \tfrac{4717}{50000}, \tfrac{9859}{100000}, \tfrac{1}{16}\right), &
-  \lambda_{\mathrm{LP}}^{\mathrm{Sym3}} &= -\tfrac{436123}{10000000}
-\end{align*}
-verifies every reduced-cost inequality identically in $\Q$ and yields $4\sum q_m e_m \ge \frac{277491}{12500000}$ for $\mathrm{BH}(0.25)$ and $\frac{8}{3}\sum q_m e_m \ge \frac{16669}{625000}$ for $\mathrm{Sym3}(0.50)$.
-\end{proof}
-
-\begin{remark}[Sharpness of the $\vmax < 1$ and uncorrelated hypotheses]\label{rem:sharpness}
-Both hypotheses in Theorem~\ref{thm:adjoint}(1)--(3) are sharp for Neumann inversion of $\mathcal{L}_M^*$:
-\begin{enumerate}
-  \item At $\vmax = 1$, every member of the four-point family $\mathrm{Sym4}(p)$ ($p \in [0,1]$) satisfies $v_1(1) = 1$, placing $0$ in the essential spectrum of $\mathcal{L}_M^*$. For the uniform model $\mathrm{Sym4}(0.50)$, in our un-aliased cosine discretization ($M = 16$, $n_{\mathrm{lat}} = 256 \to 1024$), $\mathrm{cond}(\mathcal{L}_M^*)$ blows up from $1.73 \times 10^5$ to $3.32 \times 10^6$ and $\|D\psi^*\|_\infty$ grows from $21.68$ to $363.1$. At the pure two-point endpoint $p = 0$ ($\mathrm{BH}(\frac{1}{2})$, $v_1(\alpha) = \sin^2(\frac{\pi}{2}\alpha)$), Theorem~\ref{thm:adjoint}(4) bypasses Neumann inversion completely via the algebraic identity \eqref{eq:three-line}.
-  \item Relaxing uncorrelated block phases to genuinely stationary $1$-dependent block phases breaks Neumann contraction even when $\vmax < 1$ and $\mathrm{supp}(\nu) \subseteq [-\frac{1}{4},\frac{1}{4}]$. Consider the random-parity paired-block process on $\theta \in \{-0.20, +0.20\}$: draw a uniform parity $P \in \{0,1\}$, draw $\theta_{2r+P}$ i.i.d.\ uniformly in $\{-0.20, +0.20\}$, and set $\theta_{2r+P+1} = -\theta_{2r+P}$. This process is strictly stationary and $1$-dependent with $\vmax = \sin^2(0.4\pi) \approx 0.9045 < 1$, yet its lag-$1$ variance deficit attains the Bochner--Herglotz extremal $d_1(\alpha) := 1 - \Re\rho_1(\alpha) = \frac{3}{2}v_\infty(\alpha)$ with $\sup d_1 \approx 1.3568 > 1$, driving the weighted $L^2$ operator norm $\|T_{\mathrm{1\text{-}dep}}\|_{L^2} \approx 1.2551 > 1$ at $M = 16$ (versus $0.9038 < 1$ for the uncorrelated model with identical marginal $\nu$; verified in \texttt{scripts/verify\_flint.py}).
-\end{enumerate}
+\begin{remark}[Small-$M$ numerical benchmarks]\label{rem:discrete-lp}
+At $M = 2$ below $M_{0,\mathrm{margin}}(\vmax)$, discrete checks on the $8$-point cosine grid ($n_{\mathrm{lat}} = 8$, exact rational LP with zero duality gap in \path{scripts/verify_flint.py}) confirm strictly positive $L^1$ lower bounds $c_{L^1} > 0.022$ for $\mathrm{BH}(0.25)$ and $c_{L^1} > 0.026$ for $\mathrm{Sym3}(0.50)$, lying below their respective $M \to \infty$ limits ($0.034867\ldots$ for $\mathrm{BH}(0.25)$ and $0.048024\ldots$ for $\mathrm{Sym3}(0.50)$) and consistent with the small-variance asymptotic infima $c_{\mathrm{ACUE}}^{\mathrm{BH}} \approx 0.0270$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}} \approx 0.0349$.
 \end{remark}
 
 \section{Golden-Ratio Weight-Unitarity and Sharp Hard-Gap Gonek--Hejhal Moments}\label{sec:gonek}
@@ -580,7 +458,7 @@ For every $\lambda > 0$ and $u \in (0,1]$, writing $q := e^{-\lambda} \in (0,1)$
 \begin{equation}\label{eq:sharp-lin-env}
   e^{\lambda u} w_\lambda(u) \;=\; u \sum_{j=0}^{\infty} (j+1) q^j \!\left(\frac{1}{u+j} - \frac{q^2 e^{2\lambda u}}{j+2-u}\right) \;\le\; 1 + \bigl(-2\log(1-q)\bigr)\,u.
 \end{equation}
-Consequently, for all $A \ge 0$ and $u \in (0,1]$, both inequalities in \eqref{eq:unitarity} hold.
+Consequently, for all $A \ge 0$ and $u \in (0,1]$, the global weight-unitarity inequality \eqref{eq:unitarity} holds.
 \end{lemma}
 
 \begin{proof}
@@ -602,9 +480,8 @@ Subtracting the two bounds cancels the rational part identically because $\frac{
 \]
 Multiplying by $u$ yields \eqref{eq:sharp-lin-env}. Now take $\lambda = A + \lunit$ with $A \ge 0$. Since $\varphi^2 = \varphi + 1$, we have $e^{-\lunit} = \varphi^{-2}$ and $1 - \varphi^{-2} = \varphi^{-1}$. Hence $q = e^{-(A+\lunit)} \le \varphi^{-2}$, $1 - q \ge \varphi^{-1}$, and therefore $-2\log(1-q) \le 2\log\varphi = \lunit$. Multiplying \eqref{eq:sharp-lin-env} by $e^{-\lunit u}$ and applying $1 + x \le e^x$ gives
 \[
-  e^{Au} w_{A+\lunit}(u) \;=\; e^{-\lunit u}\bigl(e^{(A+\lunit)u} w_{A+\lunit}(u)\bigr) \;\le\; e^{-\lunit u}(1 + \lunit u) \;\le\; 1.
+  e^{Au} w_{A+\lunit}(u) \;=\; e^{-\lunit u}\bigl(e^{(A+\lunit)u} w_{A+\lunit}(u)\bigr) \;\le\; e^{-\lunit u}(1 + \lunit u) \;\le\; 1. \qedhere
 \]
-For the second inequality in \eqref{eq:unitarity}, note $\log 3 > \lunit$ (since $3 > \varphi^2 = (3+\sqrt{5})/2$), whence $e^{Au} w_{A+\log 3}(u) \le e^{-(\log 3)u}(1 + (-2\log\frac{2}{3})u) \le 1$, because $-2\log\frac{2}{3} = 2\log\frac{3}{2} < \lunit < \log 3$.
 \end{proof}
 
 \begin{lemma}[Hard-gap prime-sum majorants]\label{lem:hardgap-majorant}
@@ -668,22 +545,19 @@ Because $0 \le P_k(u) \le \frac{k+2}{k+1} q^{k+1}$ and $0 \le N_j(u) \le e^{\lam
 \[
   w'_\lambda(0^+) \;=\; -\lambda - 2\log(1 - e^{-\lambda}) \;=\; \log\!\left(\frac{e^{-\lambda}}{(1 - e^{-\lambda})^2}\right).
 \]
-Using $\varphi^2 = \varphi + 1$, $e^{-\lunit} = \varphi^{-2}$ and $1 - e^{-\lunit} = \varphi^{-1}$, whence $e^{-\lunit}/(1 - e^{-\lunit})^2 = \varphi^{-2}/\varphi^{-2} = 1$, so $w'_{\lunit}(0^+) = \log(e^{-\lunit}/(1 - e^{-\lunit})^2) = 0$. Next, $\lambda_*(\dgap) = \lunit \iff (1+\dgap)/(1-\dgap) = \varphi^2 \iff (1+\varphi^2)\dgap = \varphi^2 - 1 = \varphi$; since $1 + \varphi^2 = 2 + \varphi = \sqrt{5}\,\varphi$, dividing by $\varphi > 0$ gives $\dgap = 1/\sqrt{5} = \dcrit$. Substituting $\lambda = \lunit$ into \eqref{eq:C2-def} gives
-\[
-  C_2(\lunit; \dgap) \;=\; \frac{1-\dgap}{2\dgap}(2\log\varphi) + \log\varphi \;=\; \frac{\log\varphi}{\dgap}.
-\]
-At $\lambda = \log 3$ and $\dgap = \frac{1}{2}$, $C_2(\log 3; \frac{1}{2}) = \frac{1}{2}\log 3 + \log\frac{3}{2} = \frac{3}{2}\log 3 - \log 2 = \frac{1}{2}\log\frac{27}{4} < 1$ because $27/4 = 6.75 < 2.7^2 < e^2$. Global weight-unitarity \eqref{eq:unitarity} is Lemma~\ref{lem:golden-envelope}.
+Using $\varphi^2 = \varphi + 1$, $e^{-\lunit} = \varphi^{-2}$ and $1 - e^{-\lunit} = \varphi^{-1}$, whence $e^{-\lunit}/(1 - e^{-\lunit})^2 = \varphi^{-2}/\varphi^{-2} = 1$, so $w'_{\lunit}(0^+) = 0$. Global weight-unitarity \eqref{eq:unitarity} is Lemma~\ref{lem:golden-envelope}. For the subsequent parts, note directly from $\varphi^2 = \varphi + 1$ that $\lambda_*(\dgap) = \lunit \iff (1+\dgap)/(1-\dgap) = \varphi^2 \iff \dgap = 1/\sqrt{5} = \dcrit$, and substituting $\lambda = \lunit$ into \eqref{eq:C2-def} yields $C_2(\lunit; \dgap) = \frac{1-\dgap}{2\dgap}(2\log\varphi) + \log\varphi = (\log\varphi)/\dgap$.
 
-(2) Fix $\dgap \in (0,\frac{1}{2}]$, $c > 0$, and $k > 0$, and take $\lambda_0 = \lunit = 2\log\varphi$ in Lemma~\ref{lem:hardgap-majorant}(2), with slope $C_{\mathrm{sl}} := \max(1, C_2(\lunit; \dgap)) = \max(1, (\log\varphi)/\dgap)$. Write $L_{\mathrm{sc}} := \min(\log T_0, 1/\alpha)$. Following Harper's multi-scale decomposition \cite[Sections~3--4]{Harper2013}, define a rapidly increasing sequence of prime-truncation exponents $\beta_1 < \beta_2 < \dots < \beta_I$ starting from $\beta_1 := (\log_2 T_0)^{-2}$ up to $\beta_I := \min(e^{-1000(k+1)C_{\mathrm{sl}}}, (100(k+1)C_{\mathrm{sl}})^{-4})$ with $\beta_{j+1} = 20\beta_j$ (cutting off at $x_j := \exp(\beta_j L_{\mathrm{sc}})$), and partition $[T_0, 2T_0]$ into the good set $\mathcal{T}$ where every dyadic prime-block sum $F_j(t)$ obeys $|F_j(t)| \le \beta_j^{-3/4}$, the intermediate bad sets $\mathcal{S}(j)$ ($1 \le j \le I-1$) where block $j+1$ first exceeds $\beta_{j+1}^{-3/4}$, and the tail bad set $\mathcal{S}(0)$ where block $1$ exceeds $\beta_1^{-3/4}$.
+(2) Fix $\dgap \in (0,\frac{1}{2}]$, $c > 0$, and $k > 0$, and take $\lambda_0 = \lunit = 2\log\varphi$ in Lemma~\ref{lem:hardgap-majorant}(2), with slope $C_{\mathrm{sl}} := \max(1, C_2(\lunit; \dgap)) = \max(1, (\log\varphi)/\dgap)$. Write $L_{\mathrm{sc}} := \min(\log T_0, 1/\alpha)$. Following Harper's multi-scale decomposition \cite[Sections~3--4]{Harper2013}, define a rapidly increasing sequence of prime-truncation exponents $\beta_1 < \beta_2 < \dots < \beta_I$ starting from $\beta_1 := (\log_2 T_0)^{-2}$ up to $\beta_I := \min(e^{-1000(k+1)C_{\mathrm{sl}}}, (100(k+1)C_{\mathrm{sl}})^{-4})$ with $\beta_{j+1} = 20\beta_j$ (cutting off at $x_j := \exp(\beta_j \log T_0) = T_0^{\beta_j}$, so $L_t / \log x_j \le 1/\beta_j$ uniformly in $\alpha$), and partition $[T_0, 2T_0]$ into the good set $\mathcal{T}$ where every dyadic prime-block sum $F_j(t)$ obeys $|F_j(t)| \le \beta_j^{-3/4}$, the intermediate bad sets $\mathcal{S}(j)$ ($1 \le j \le I-1$) where block $j+1$ first exceeds $\beta_{j+1}^{-3/4}$, and the tail bad set $\mathcal{S}(0)$ where block $1$ exceeds $\beta_1^{-3/4}$.
 
 Crucially, by \eqref{eq:unitarity}, for every prime $p \le x$ the weight in $P(x, \alpha\log x + \lunit, t)$ obeys
 \[
   p^\alpha\, w_{\alpha\log x + \lunit}\!\left(\frac{\log p}{\log x}\right) \;\le\; 1,
 \]
-so the prime-sum variance on each interval $(x_{j-1}, x_j]$ is bounded by $\sum_{x_{j-1} < p \le x_j} p^{-1 - 2\alpha}$ with \emph{unit} leading constant! On $\mathcal{T}$, truncating $\exp(2k F_j(t))$ to a Taylor polynomial of degree $R_j \asymp \max(1,k)\beta_j^{-3/4}$ produces a Dirichlet polynomial of length $\le T_0^{1/20}$, whose mean square over $[T_0, 2T_0]$ is bounded by Montgomery--Vaughan as
+so the prime-sum variance on each interval $(x_{j-1}, x_j]$ is bounded by $\sum_{x_{j-1} < p \le x_j} p^{-1 - 2\alpha}$ with \emph{unit} leading constant! On $\mathcal{T}$, writing $F_j(t) = \Re\tilde{F}_j(t)$ for the corresponding complex prime-block sum and truncating $\exp(k \tilde{F}_j(t))$ (whose squared modulus is $\exp(2k F_j(t))$) to a Taylor polynomial of degree $R_j \asymp \max(1,k)\beta_j^{-3/4}$ produces a Dirichlet polynomial of length $\le T_0^{1/20}$, whose mean square over $[T_0, 2T_0]$ is bounded by Montgomery--Vaughan as
 \[
-  \ll\; \exp\!\left(2k^2 \sum_{p \le x_I} p^{-1-2\alpha}\right) \;\ll_k\; L_{\mathrm{sc}}^{k^2}.
+  \ll\; \exp\!\left(k^2 \sum_{p \le x_I} p^{-1-2\alpha}\right) \;\ll_k\; L_{\mathrm{sc}}^{k^2},
 \]
+since $\sum_{p \le T_0^{\beta_I}} p^{-1-2\alpha} = \log L_{\mathrm{sc}} + O_k(1)$ uniformly for $c/\log T_0 \le \alpha \le \frac{1}{2}$.
 On each $\mathcal{S}(j)$ ($1 \le j \le I-1$), applying Lemma~\ref{lem:hardgap-majorant}(2) at truncation $x_j$ incurs the deterministic factor $\exp(2k C_{\mathrm{sl}}/\beta_j)$, while multiplying by the homogeneous power $|F_{j+1}(t)|^{2m_{j+1}}$ ($m_{j+1} = \lfloor 1/(10\beta_{j+1})\rfloor$) yields super-exponential Markov decay $\exp(-\frac{1}{400\beta_j}\log(1/\beta_{j+1}))$, which overwhelms $\exp(2k C_{\mathrm{sl}}/\beta_j)$ because $\beta_I$ is chosen small relative to $(k C_{\mathrm{sl}})^{-1}$. On $\mathcal{S}(0)$, a standard prime-moment dyadic tail estimate closes the integral via Cauchy--Schwarz.
 
 For the $[1,2]$-uniform bound, inspect the explicit threshold parameters in the multi-scale proof (formalized in \path{lean/HardGapBarrier1/S4_UniformHarperDisk.lean}): the top truncation exponent $\beta_I$ is decreasing in $k$, every large-$T_0$ threshold requirement is monotone increasing in $k > 0$, and the resulting master constant is monotone increasing on $k \in (0, 2]$. Thus taking $T_{\mathrm{thr}}$ and $C_{\mathrm{asymp}}$ at $k = 2$ covers all $k \in [1, 2]$ simultaneously for $T_0 \ge T_{\mathrm{thr}}$, while the compact range $e^{e^2} + 1 \le T_0 < T_{\mathrm{thr}}$ is uniformly bounded by evaluating Lemma~\ref{lem:hardgap-majorant}(2) at $x = 4$ with $k \le 2$.
@@ -703,36 +577,26 @@ Because the truncated exponential of $-k P(x, \lunit, \gamma_0)$ carries alterna
 If the spacing parameter $\dgap(T_0) \to 0$, the double-exponential dependence $\exp(\exp(\Theta(k/\dgap)))$ in Harper's multi-scale constant stays admissible down to $\dgap \gg (\log_4 T_0)^{-1}$. Conversely, if a positive fraction $\varepsilon > 0$ of zeros form pairs at normalized separation $\eta_{\mathrm{pair}} \to 0$, those pairs add $\asymp \varepsilon T_0 (\log T_0) \eta_{\mathrm{pair}}^{-2k}$ to $J_{-k}(T_0)$, breaking $J_{-1}(T_0) \ll T_0$ as soon as $\eta_{\mathrm{pair}} \ll \sqrt{\varepsilon / \log T_0}$. In our synthetic circular ensemble at $N = 192$ (\path{scripts/verify_flint.py}), $\dgap = 0.50$ gives normalized $J_{-1} \approx 1.33$, whereas introducing a $13.3\%$ fraction of pairs at $\eta_{\mathrm{pair}} = 10^{-3}$ amplifies $J_{-1}$ past $10^4$.
 \end{remark}
 
-\section{Subharmonic-Disk Adversarial-Boundary Inequality}\label{sec:disk}
+\section{Companion Subharmonic-Disk Adversarial-Boundary Proposition}\label{sec:disk}
 
-We now prove Theorem~\ref{thm:disk} together with the exact bounded-$p$ Hölder exponent formula and the $\lambda = 1$ rational-LP certificate.
+As a standalone application of Montgomery's subharmonic-disk mean-value method \cite{Montgomery1971} to the uniform negative-moment bound of Theorem~\ref{thm:gonek}(2), we record a geometry-free adversarial-boundary inequality for arbitrary (non-periodic or adaptive) $\Delta_M$-separated sets $B \subseteq \Egap(\dgap, T_0)$. (This proposition is not invoked inside Theorem~\ref{thm:closure}, which instead uses the periodic Fej\'er comb of Proposition~\ref{prop:comb-littlewood}.) Define the integrated boundary energy
+\begin{equation}\label{eq:Ebdy}
+  \mathcal{E}_{\mathrm{bdy}}(B, T_0) \;:=\; \int_{1/\log T_0}^{1/2} \left(\frac{1}{T_0}\sum_{t \in B} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2}\right)^{1/2} d\alpha.
+\end{equation}
 
-\begin{lemma}[Bounded-$p$ Hölder exponent and exact $\lambda = 1$ rational LP]\label{lem:disk-exp}
-For $\lambda > 0$, define $p(\lambda) := \min(2, \sqrt{1+\lambda}) \in (1, 2]$ and
-\[
-  e(\lambda) \;:=\; \begin{cases} \frac{1}{2}(\sqrt{1+\lambda}-1)^2 & \text{if } 0 < \lambda \le 3, \\ \frac{\lambda - 1}{4} & \text{if } \lambda > 3. \end{cases}
-\]
+\begin{proposition}[Geometry-free subharmonic-disk adversarial-boundary inequality and uniform cap]\label{prop:disk}
+Let $\dgap \in (0,\frac{1}{2}]$.
 \begin{enumerate}
-  \item For every $\lambda > 0$ and every $\theta \in (-\infty, 1]$,
-  \begin{equation}\label{eq:holder-exp}
-    -\frac{\lambda}{2}\left(1 - \frac{1}{p(\lambda)}\right) + \theta\,\frac{(p(\lambda) - 1)^2}{2p(\lambda)} \;\le\; -e(\lambda) \;<\; 0.
+  \item There exist $C_{\mathrm{disk}} > 0$ and $T_{\mathrm{disk}} > e^e$ such that for all $T_0 \ge T_{\mathrm{disk}}$, $\Delta_M > 0$, and $1/\log T_0 \le \alpha \le \frac{1}{2}$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$, every $\Delta_M$-separated finite set $B \subseteq \Egap(\dgap, T_0)$ satisfies
+  \begin{equation}\label{eq:disk-bound}
+    \frac{1}{T_0}\sum_{t \in B} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2} \;\le\; C_{\mathrm{disk}}\,\max\!\left(\frac{1}{\alpha^2},\; \frac{2}{\alpha\Delta_M}\right).
   \end{equation}
-  \item At $\lambda = 1$, on the $6$-point rational grid $p \in \{1, \frac{5}{4}, \frac{7}{5}, \frac{17}{12}, \frac{3}{2}, 2\}$, the minimax linear program maximizing $z$ subject to $\theta \in [0,1]$ and $z - \frac{(p-1)^2}{2p}\theta \le -\frac{1}{2}(1 - 1/p)$ for all $p$ in the grid has exact rational optimum $z_{\mathrm{opt}} = -\frac{35}{408} < 0$, attained at $\theta = 1$ and binding at $p = \frac{17}{12}$.
+  \item \emph{(Uniform sub-polynomial separation cap)} For every $\eps > 0$, there exists $T_\eps > e^{e^e}$ such that for all $T_0 \ge T_\eps$, all $M \ge (\log T_0)\exp\bigl(4\sqrt{\log_2 T_0 \log_3 T_0}\bigr)$, and every $(M/\log T_0)$-separated finite set $B \subseteq \Egap(\dgap, T_0)$, under RH and $\dgap$-hard-gap, $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$. In particular, any fixed power separation $\Delta_M = (\log T_0)^\lambda$ ($\lambda > 0$) falls inside this regime for all sufficiently large $T_0$.
 \end{enumerate}
-\end{lemma}
+\end{proposition}
 
 \begin{proof}
-(1) Since $\theta \le 1$ and $(p-1)^2/(2p) \ge 0$, the left-hand side of \eqref{eq:holder-exp} is at most $-\frac{\lambda}{2}(1 - 1/p) + (p-1)^2/(2p)$. When $0 < \lambda \le 3$, $s := \sqrt{1+\lambda} \in (1, 2]$ satisfies $p(\lambda) = s$ and $\lambda = s^2 - 1$, so
-\[
-  -\frac{s^2-1}{2}\left(1 - \frac{1}{s}\right) + \frac{(s-1)^2}{2s} \;=\; -\frac{(s-1)^2(s+1) - (s-1)^2}{2s} \;=\; -\frac{1}{2}(s-1)^2 \;<\; 0.
-\]
-When $\lambda > 3$, $p(\lambda) = 2$, so $-\frac{\lambda}{2}\cdot\frac{1}{2} + \frac{1}{4} = -(\lambda - 1)/4 < 0$.
-
-(2) To obtain an exact rational benchmark at $\lambda = 1$ (where the continuous optimum is $-\frac{1}{2}(\sqrt{2}-1)^2 \approx -0.0857864$), we sampled six simple fractions bracketing $\sqrt{2}$ and verified the LP optimum via HiGHS; the proof itself is two lines of exact rational arithmetic independent of any solver. Specifically, at $p = \frac{17}{12}$ the constraint reads $z - \frac{25}{408}\theta \le -\frac{5}{34}$; combining this with $\theta \le 1$ yields $z \le -\frac{5}{34} + \frac{25}{408} = -\frac{35}{408} < 0$. Conversely, $(z, \theta) = (-\frac{35}{408}, 1)$ satisfies all six rational inequalities identically, certifying zero duality gap.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:disk}]
-(1) Under RH, $\zeta(s)$ is holomorphic and nonvanishing on $\{\Re s > \frac{1}{2}\}$, so $\zeta(s)^{-2}$ is holomorphic and $|\zeta(s)|^{-2}$ is subharmonic there. For each $t \in B$, consider the open disk $D_t := \{s \in \C : |s - (\frac{1}{2}+\alpha+it)| < \alpha/2\}$ of area $\frac{\pi}{4}\alpha^2$ contained inside the vertical strip $\{\frac{1}{2} + \frac{\alpha}{2} < \sigma < \frac{1}{2} + \frac{3\alpha}{2}\}$. By the subharmonic mean-value inequality,
+(1) Under RH, $\zeta(s)$ is holomorphic and nonvanishing on $\{\Re s > \frac{1}{2}\}$, so $\zeta(s)^{-2}$ is holomorphic and $|\zeta(s)|^{-2}$ is subharmonic there. Following Montgomery's disk mean-value method \cite[Chapter~1]{Montgomery1971}, for each $t \in B$ consider the open disk $D_t := \{s \in \C : |s - (\frac{1}{2}+\alpha+it)| < \alpha/2\}$ of area $\frac{\pi}{4}\alpha^2$ contained inside the vertical strip $\{\frac{1}{2} + \frac{\alpha}{2} < \sigma < \frac{1}{2} + \frac{3\alpha}{2}\}$. By the subharmonic mean-value inequality,
 \begin{equation}\label{eq:disk-mv}
   \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2} \;\le\; \frac{4}{\pi \alpha^2} \iint_{D_t} \bigl|\zeta(\sigma + iu)\bigr|^{-2}\,d\sigma\,du.
 \end{equation}
@@ -745,69 +609,71 @@ On the sub-interval $\sigma \in [\alpha/2, \min(3\alpha/2, \frac{1}{2})]$, apply
 
 For the boundary strip $B_{\mathrm{bdy}}$, its cardinality is at most $\alpha/\Delta_M + 2 \le 3\max(\alpha^{-2}, 2/(\alpha\Delta_M))$ (since $\alpha \le \frac{1}{2}$), while Lemma~\ref{lem:hardgap-majorant}(1) at a fixed small truncation gives the coarse pointwise ceiling $|\zeta(\frac{1}{2}+\alpha+it)|^{-2} \le T_0^{1/4}$ for every $t \in \Egap(\dgap, T_0)$ and sufficiently large $T_0$. Hence $(1/T_0)\sum_{t \in B_{\mathrm{bdy}}} |\zeta|^{-2} \le |B_{\mathrm{bdy}}| T_0^{-3/4} \le 3\max(\alpha^{-2}, 2/(\alpha\Delta_M))$, completing the proof of \eqref{eq:disk-bound}.
 
-(2) Let $\Delta_M = (\log T_0)^\lambda$ with fixed $\lambda > 0$, and put $p := p(\lambda) \in (1, 2]$ and $q := p/(p-1)$. On the range $\alpha \in [1/\log T_0, \frac{1}{2}]$, since $\Delta_M = (\log T_0)^\lambda > 1 \ge 2\alpha$ for large $T_0$, the disks $D_t$ ($t \in B_{\mathrm{int}}$) are \emph{strictly pairwise disjoint}, and their union $U_\alpha := \bigsqcup_{t \in B_{\mathrm{int}}} D_t$ has two-dimensional Lebesgue area
+(2) Given $M \ge (\log T_0)\exp(4\sqrt{\log_2 T_0 \log_3 T_0})$, write $\Delta_M := M/\log T_0 = (\log T_0)^\lambda$ with $\lambda \ge 4\sqrt{\log_3 T_0 / \log_2 T_0} > 0$, and choose the bounded Hölder exponent $p := \min(2, \sqrt{1+\lambda}) \in (1, 2]$. For all sufficiently large $T_0$ we have $\Delta_M > 1 \ge 2\alpha$ on $\alpha \in [1/\log T_0, \frac{1}{2}]$, so the disks $D_t$ ($t \in B_{\mathrm{int}}$) are \emph{strictly pairwise disjoint}, and their union $U_\alpha := \bigsqcup_{t \in B_{\mathrm{int}}} D_t$ has two-dimensional Lebesgue area
 \[
   |U_\alpha| \;=\; |B_{\mathrm{int}}|\,\frac{\pi\alpha^2}{4} \;\le\; \left(\frac{T_0}{\Delta_M} + 1\right)\frac{\pi\alpha^2}{4} \;\ll\; \frac{\alpha^2}{\Delta_M}\,T_0.
 \]
-Summing \eqref{eq:disk-mv} over $B_{\mathrm{int}}$ and applying Hölder's inequality with exponents $(p, q)$ on $U_\alpha$ yields
+Summing \eqref{eq:disk-mv} over $B_{\mathrm{int}}$ and applying Hölder's inequality with conjugate exponents $(p, p/(p-1))$ on $U_\alpha$ yields
 \begin{align*}
   \frac{1}{T_0}\sum_{t \in B_{\mathrm{int}}} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2}
   &\le \frac{4}{\pi\alpha^2 T_0}\,|U_\alpha|^{1 - 1/p}\left(\iint_{U_\alpha} |\zeta(\sigma+iu)|^{-2p}\,d\sigma\,du\right)^{1/p} \\
   &\ll \alpha^{-2/p}\,\Delta_M^{-(1 - 1/p)}\left(\int_{\alpha/2}^{3\alpha/2} I_{-p}(\sigma, T_0)\,d\sigma\right)^{1/p}.
 \end{align*}
-Write $\alpha = (\log T_0)^{-\theta}$ with $\theta \in [\log 2 / \log_2 T_0, 1]$. By Theorem~\ref{thm:gonek}(2) at exponent $p$ (and the right-strip bound for $\sigma > \frac{1}{2}$), $I_{-p}(\sigma, T_0) \le C_p (2/\alpha)^{p^2}$ for $\sigma \in [\alpha/2, 3\alpha/2]$, so $\int_{\alpha/2}^{3\alpha/2} I_{-p}(\sigma, T_0)\,d\sigma \ll C_p \alpha^{1 - p^2}$. Substituting this into the display above and taking square roots gives
-\begin{align*}
-  \left(\frac{1}{T_0}\sum_{t \in B_{\mathrm{int}}} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2}\right)^{1/2}
-  &\ll\; \sqrt{C_p}\,\alpha^{-1}\,\Delta_M^{-\frac{1}{2}(1 - 1/p)}\,\alpha^{-\frac{(p-1)^2}{2p}} \\
-  &=\; \frac{\sqrt{C_p}}{\alpha}\,(\log T_0)^{-\frac{\lambda}{2}(1 - 1/p) + \theta\frac{(p-1)^2}{2p}}.
-\end{align*}
-By Lemma~\ref{lem:disk-exp}(1), the exponent of $\log T_0$ is at most $-e(\lambda) < 0$ uniformly in $\theta \in [0,1]$. Integrating $d\alpha/\alpha$ over $[1/\log T_0, \frac{1}{2}]$ adds only a factor $\log_2 T_0$, while the boundary strip contributes $\ll T_0^{-3/8}\log_2 T_0$. Thus
-\begin{equation}\label{eq:disk-energy-decay}
-  \mathcal{E}_{\mathrm{bdy}}(B, T_0) \;\ll\; \Bigl(\sqrt{1 + \max(16 C_p, C_R)}\,(\log T_0)^{-e(\lambda)} + T_0^{-3/8}\Bigr)\log_2 T_0,
-\end{equation}
-which tends to $0$ as $T_0 \to \infty$ for every fixed $\lambda > 0$.
-
-(3) When $M \ge (\log T_0)\exp(4\sqrt{\log_2 T_0 \log_3 T_0})$, write $\Delta_M := M/\log T_0 = (\log T_0)^\lambda$ with $\lambda \ge 4\sqrt{\log_3 T_0 / \log_2 T_0} > 0$. Because $p(\lambda) \in (1, 2]$, the $[1,2]$-uniform bound of Theorem~\ref{thm:gonek}(2) supplies a single constant $C_{\mathrm{unif}}$ valid for every $p(\lambda)$ simultaneously, so \eqref{eq:disk-energy-decay} holds with $C_p$ replaced by $C_{\mathrm{unif}}$. If $\lambda \le 1$, then $\sqrt{1+\lambda} - 1 = \lambda/(\sqrt{1+\lambda}+1) \ge \frac{2}{5}\lambda$, whence
+Write $\alpha = (\log T_0)^{-\theta}$ with $\theta \in [\log 2 / \log_2 T_0, 1]$. Because $p \in (1, 2]$, the $[1,2]$-uniform bound of Theorem~\ref{thm:gonek}(2) supplies a single constant $C_{\mathrm{unif}}$ (independent of $p$) such that $I_{-p}(\sigma, T_0) \le C_{\mathrm{unif}} (2/\alpha)^{p^2}$ for $\sigma \in [\alpha/2, \min(3\alpha/2, \frac{1}{2})]$ (with the right-strip bound for $\sigma > \frac{1}{2}$), so $\int_{\alpha/2}^{3\alpha/2} I_{-p}(\sigma, T_0)\,d\sigma \ll C_{\mathrm{unif}} \alpha^{1 - p^2}$. Taking square roots gives
 \[
-  e(\lambda) \;=\; \frac{1}{2}(\sqrt{1+\lambda}-1)^2 \;\ge\; \frac{2}{25}\lambda^2 \;\ge\; \frac{32}{25}\,\frac{\log_3 T_0}{\log_2 T_0},
+  \left(\frac{1}{T_0}\sum_{t \in B_{\mathrm{int}}} \bigl|\zeta(\tfrac{1}{2}+\alpha+it)\bigr|^{-2}\right)^{1/2}
+  \;\ll\; \frac{\sqrt{C_{\mathrm{unif}}}}{\alpha}\,(\log T_0)^{-\frac{\lambda}{2}(1 - 1/p) + \theta\frac{(p-1)^2}{2p}}.
 \]
-and therefore $(\log T_0)^{-e(\lambda)} \log_2 T_0 \le (\log_2 T_0)^{-32/25} \cdot \log_2 T_0 = (\log_2 T_0)^{-7/25} \to 0$. If $\lambda > 1$, then $e(\lambda) \ge e(1) > \frac{1}{12}$, so $(\log T_0)^{-e(\lambda)}\log_2 T_0 \le (\log T_0)^{-1/12}\log_2 T_0 \to 0$. Combining both branches gives $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$ uniformly for all $T_0 \ge T_\eps$.
+Since $\theta \le 1$, direct algebra bounds the exponent uniformly by $-e(\lambda) < 0$, where $e(\lambda) := \frac{1}{2}(\sqrt{1+\lambda}-1)^2$ for $0 < \lambda \le 3$ (substituting $\lambda = s^2 - 1$ with $s = p = \sqrt{1+\lambda}$) and $e(\lambda) := (\lambda - 1)/4$ for $\lambda > 3$ (where $p = 2$). Integrating $d\alpha/\alpha$ over $[1/\log T_0, \frac{1}{2}]$ adds a factor $\log_2 T_0$, while the boundary strip contributes $\ll T_0^{-3/8}\log_2 T_0$, yielding
+\begin{equation}\label{eq:disk-energy-decay}
+  \mathcal{E}_{\mathrm{bdy}}(B, T_0) \;\ll\; \Bigl(\sqrt{1 + \max(16 C_{\mathrm{unif}}, C_R)}\,(\log T_0)^{-e(\lambda)} + T_0^{-3/8}\Bigr)\log_2 T_0.
+\end{equation}
+If $\lambda \le 1$, then $\sqrt{1+\lambda} - 1 = \lambda/(\sqrt{1+\lambda}+1) \ge \frac{2}{5}\lambda$, whence $e(\lambda) \ge \frac{2}{25}\lambda^2 \ge \frac{32}{25}\frac{\log_3 T_0}{\log_2 T_0}$ and $(\log T_0)^{-e(\lambda)} \log_2 T_0 \le (\log_2 T_0)^{-7/25} \to 0$. If $\lambda > 1$, then $e(\lambda) \ge e(1) > \frac{1}{12}$, so $(\log T_0)^{-e(\lambda)}\log_2 T_0 \le (\log T_0)^{-1/12}\log_2 T_0 \to 0$. Combining both branches gives $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$ uniformly for all $T_0 \ge T_\eps$.
 \end{proof}
 
 \section{Möbius Shell Energy Floor and Unified Closure}\label{sec:closure}
 
-We now prove Theorems~\ref{thm:shell} and \ref{thm:closure}.
+We first record the classical logarithmic two-point Chowla cancellation of Tao \cite{Tao2016} used as an input to Theorem~\ref{thm:shell}. Tao proved \eqref{eq:log-chowla} unconditionally; to keep our Lean~4 formalization completely self-contained from Mathlib without external axioms, we formalize its RH-conditional specialization (Table~B of \texttt{lean/INDEX.md}).
 
-\begin{proof}[Proof of Theorem~\ref{thm:shell}]
-(1) Logarithmic two-point Chowla cancellation for $\mu$ is an unconditional theorem of Tao \cite[Corollary~1.5]{Tao2016}. For a completely self-contained, axiom-free formalization in Lean~4 without importing \cite{Tao2016} as an external axiom, we formalize the RH-conditional specialization in \path{lean/HardGapBarrier1/ShellLowerBound/T3D_MatomakiRadziwill.lean} and \path{lean/HardGapBarrier1/ShellLowerBound/T3D_EntropyDecrement.lean}: under RH, the non-vanishing of $\zeta(s)$ on $\Re s > \frac{1}{2}$ forces the pretentious distance
+\begin{lemma}[Known; Tao {\cite[Corollary~1.5]{Tao2016}}, formalized under RH from Mathlib for completeness]\label{lem:tao-known}
+Assume RH. For every integer shift $r \ge 1$ and every $\eps > 0$, there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_0 \ge 16\omega$ such that for all $X \ge X_0$,
+\begin{equation}\label{eq:log-chowla}
+  \left|\frac{1}{\log \omega}\sum_{X/\omega < n \le X} \frac{\mu(n)\mu(n+r)}{n}\right| \;\le\; \eps.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the unconditional proof of Tao \cite[Corollary~1.5]{Tao2016}, the short-interval non-pretentious input comes from Matomäki--Radziwiłł \cite{MatomakiRadziwill2016}. In our self-contained Lean~4 formalization (Table~B of \path{lean/INDEX.md}; see \path{lean/HardGapBarrier1/ShellLowerBound/T3D_EntropyDecrement.lean}), assuming RH forces the pretentious distance
 \[
   \mathbb{D}(\mu, \chi n^{it}; X)^2 \;:=\; \sum_{p \le X} \frac{1 - \Re\bigl(\mu(p)\overline{\chi(p)}\, p^{-it}\bigr)}{p}
 \]
-to diverge uniformly over bounded-conductor characters $\chi$ and shifts $|t| \le X$, supplying the non-pretentious input for the Matomäki--Radziwiłł \cite{MatomakiRadziwill2016} logarithmically averaged short-interval cancellation bound. Tao's entropy-decrement argument \cite[Section~3]{Tao2016} then averages the correlation sum
+to diverge uniformly over bounded-conductor characters $\chi$ and shifts $|t| \le X$, yielding the logarithmically averaged short-interval cancellation bound of Matomäki--Radziwiłł directly from $\zeta(s) \neq 0$ on $\Re s > \frac{1}{2}$. Tao's entropy-decrement argument \cite[Section~3]{Tao2016} then averages the logarithmic two-point correlation
 \[
   S_r(X/\omega, X) \;:=\; \frac{1}{\log \omega}\sum_{X/\omega < n \le X} \frac{\mu(n)\mu(n+r)}{n}
 \]
-over dyadic prime scales $p \in [H_j, 2H_j]$ and decouples residue classes mod $p$ via Pinsker's inequality, yielding $|S_r(X/\omega, X)| \le \eps$ for $\omega \ge \omega_0(r, \eps)$ and $X \ge X_0(r, \eps, \omega)$.
+over dyadic prime scales $p \in [H_j, 2H_j]$ and decouples residue classes modulo $p$ via Pinsker's inequality, yielding \eqref{eq:log-chowla}.
+\end{proof}
 
-(2) Let $c_0 \ge 1$, set $N_1 := c_0 X/(2\pi\omega)$ and $N_2 := c_0 X/(2\pi)$ (so $N_2/N_1 = \omega$), and pick a truncation $R := \lceil 3200 c_0^2\rceil + 1$. Expanding $|\Sigma_{\mathrm{shell}}(X_1, 2X_1, t)|^2$ inside \eqref{eq:Eshell-sm}, changing variables via the Haar substitution $T_0 \mapsto 2\pi u / c_0$ in the logarithmic integral $\frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0}$, and integrating the Fourier transform $\widehat{w}_{\mathrm{Fej}}(\xi)$ (which decays as $O(\xi^{-2})$) over the off-diagonal shifts $m = n + r$ ($1 \le r \le R$) and tail $r > R$ produces the exact Haar factorization (\path{lean/HardGapBarrier1/ShellLowerBound/T3D_HaarFactorization.lean}):
+\begin{proof}[Proof of Theorem~\ref{thm:shell}]
+Let $c_0 \ge 1$, set $N_1 := c_0 X/(2\pi\omega)$ and $N_2 := c_0 X/(2\pi)$ (so $N_2/N_1 = \omega$), and pick a truncation $R := \lceil 3200 c_0^2\rceil + 1$. Expanding $|\Sigma_{\mathrm{shell}}(X_1, 2X_1, t)|^2$ inside \eqref{eq:Eshell-sm}, changing variables via the Haar substitution $T_0 \mapsto 2\pi u / c_0$ in the logarithmic integral $\frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0}$, and integrating the Fourier transform $\widehat{w}_{\mathrm{Fej}}(\xi)$ (which decays as $O(\xi^{-2})$) over the off-diagonal shifts $m = n + r$ ($1 \le r \le R$) and tail $r > R$ produces the unconditional exact Haar factorization (\path{lean/HardGapBarrier1/ShellLowerBound/T3D_HaarFactorization.lean}):
 \begin{multline}\label{eq:haar-factor}
   \left|\frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0}
   - \frac{\log 2}{\log\omega}\sum_{N_1 < n \le N_2} \frac{\mu(n)^2}{n}
   - 2\Re\sum_{r=1}^R w_r(c_0)\,S_r(N_1, N_2)\right| \\
   \le\; \frac{32 c_0^2}{R} + \frac{4 + 16R}{\log\omega} + \frac{80(R+1)^3}{N_1},
 \end{multline}
-where each off-diagonal weight $w_r(c_0) := \int_1^2 e^{i 2\pi r/(c_0 u)} \widehat{w}_{\mathrm{Fej}}(2\pi r/(c_0 u))\,\frac{du}{u}$ satisfies $|w_r(c_0)| \le \log 2 \le 1$. By elementary square-divisor sieving ($\sum_{d \ge 2} d^{-2} \le 97/144$), the squarefree diagonal sum obeys
+where each off-diagonal weight $w_r(c_0) := \int_1^2 e^{i 2\pi r/(c_0 u)} \widehat{w}_{\mathrm{Fej}}(2\pi r/(c_0 u))\,\frac{du}{u}$ satisfies $|w_r(c_0)| \le \log 2 \le 1$. Notice that as $X/\omega, \omega \to \infty$, $\frac{1}{\log\omega}\sum_{N_1 < n \le N_2} \mu(n)^2/n \to 6/\pi^2$, so combining \eqref{eq:haar-factor} with Tao's unconditional theorem \cite[Corollary~1.5]{Tao2016} actually gives the exact unconditional asymptotic limit $\frac{6}{\pi^2}\log 2 \approx 0.4214$. For an elementary, rapidly formalized lower bound, square-divisor sieving ($\sum_{d \ge 2} d^{-2} \le 97/144$) gives
 \[
   \sum_{N_1 < n \le N_2} \frac{\mu(n)^2}{n} \;\ge\; \frac{3}{10}\log\omega - 2,
 \]
-so for $\log\omega \ge 2000R + 400$ the diagonal term in \eqref{eq:haar-factor} is at least $\frac{3}{10}\log 2 - \frac{1}{100} \ge \frac{197}{1000}$. Applying part~(1) to each $r \in \{1,\dots,R\}$ with $\eps_r = 1/(200R)$ bounds the off-diagonal sum by $2 \cdot R \cdot \frac{1}{200R} = \frac{1}{100}$, while our choice of $R$, $\omega_0$, and $X_0$ makes each of the three error terms in \eqref{eq:haar-factor} at most $\frac{1}{100}$. Hence
+so for $\log\omega \ge 2000R + 400$ the diagonal term in \eqref{eq:haar-factor} is at least $\frac{3}{10}\log 2 - \frac{1}{100} \ge \frac{197}{1000}$. Applying Lemma~\ref{lem:tao-known} to each $r \in \{1,\dots,R\}$ with $\eps_r = 1/(200R)$ bounds the off-diagonal sum by $2 \cdot R \cdot \frac{1}{200R} = \frac{1}{100}$, while our choice of $R$, $\omega_0$, and $X_0$ makes each of the three error terms in \eqref{eq:haar-factor} at most $\frac{1}{100}$. Hence
 \[
-  \frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0} \;\ge\; \frac{197}{1000} - \frac{4}{100} \;=\; \frac{157}{1000} \;>\; \frac{1}{9}.
+  \frac{1}{\log\omega}\int_{X/\omega}^X E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0)\,\frac{dT_0}{T_0} \;\ge\; \frac{197}{1000} - \frac{4}{100} \;=\; \frac{157}{1000} \;>\; \frac{1}{9},
 \]
-Because the Haar probability measure $\frac{dT_0}{T_0\log\omega}$ on $[X/\omega, X]$ has total mass $1$, there must exist $T_0 \in [X/\omega, X]$ with $E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \ge \frac{1}{10}$. Finally, $w_{\mathrm{Fej}}(y) \le 2$ everywhere implies $E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \le 2 E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0)$, yielding $E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \ge \frac{1}{20}$.
+proving \eqref{eq:shell-haar}. Because the Haar probability measure $\frac{dT_0}{T_0\log\omega}$ on $[X/\omega, X]$ has total mass $1$, there immediately exists $T_0 \in [X/\omega, X]$ with $E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \ge \frac{1}{10}$, and since $w_{\mathrm{Fej}}(y) \le 2$ everywhere implies $E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \le 2 E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0)$, we conclude $E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \ge \frac{1}{20}$.
 \end{proof}
 
-Before proving Theorem~\ref{thm:closure}, we record the periodic Fej\'er-comb and super-comb pointwise bounds for the cut-sum energy $E_{\mathrm{cut}}$ defined in \eqref{eq:Ecut}.
+Before proving Theorem~\ref{thm:closure}, we establish the periodic Fej\'er-comb and super-comb pointwise bounds for the cut-sum energy $E_{\mathrm{cut}}$ defined in \eqref{eq:Ecut}, and deduce the forced minimum block length from Theorems~\ref{thm:rs2} and \ref{thm:adjoint}.
 
 \begin{proposition}[Periodic Fej\'er-comb and super-comb cut-sum bounds]\label{prop:comb-littlewood}
 Let $\dgap \in (0,\frac{1}{2}]$ and $\gamma_{\mathrm{cut}} > 0$. There exist constants $K_{\mathrm{Har}} > 0$, $C_{\mathrm{Lit}} \ge 1$, and $T_{\mathrm{har}} > e^e$ (independent of $m$ and $M$) such that for every uncorrelated block-phase model $m$, every $M \ge 1$, and every $T_0 \ge T_{\mathrm{har}}$, assuming RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$:
@@ -824,7 +690,7 @@ Let $\dgap \in (0,\frac{1}{2}]$ and $\gamma_{\mathrm{cut}} > 0$. There exist con
 \end{proposition}
 
 \begin{proof}
-(1) By Proposition~\ref{prop:certs-adjoint}(1), $J_{\mathrm{var}}(m) \le 8 v_1$. Inside \eqref{eq:Ecut}, set $K_c := \max(1, \lfloor M/4\rfloor)$ and $\xi := L_{T_0}/M = 2\pi/\Delta_M$. The nonnegative Fej\'er comb $\Phi_{K_c}(\xi, \tau) := \frac{1}{K_c}\bigl|\sum_{r=0}^{K_c-1} e^{i r \xi \tau}\bigr|^2 = \sum_{|r| < K_c}(1 - |r|/K_c)e^{i r \xi \tau}$ obeys $\Phi_{K_c}(\xi, \tau) \ge M/32$ on every cut interval $[b\Delta_M - \eta_{\mathrm{cut}}, b\Delta_M + \eta_{\mathrm{cut}}]$ and $\Phi_{K_c}(\xi, \tau) \le K_c \le M$ everywhere, so
+(1) First observe that for all $\theta_1, \theta_2 \in \R$, $|e^{4\pi i \theta_2} - e^{4\pi i \theta_1}|^2 = 4\sin^2(2\pi(\theta_2 - \theta_1)) = 16\sin^2(\pi(\theta_2 - \theta_1))\cos^2(\pi(\theta_2 - \theta_1)) \le 4|e^{2\pi i \theta_2} - e^{2\pi i \theta_1}|^2$; integrating against $\nu \otimes \nu$ gives $J_{\mathrm{var}}(m) \le 4\cdot 2(1 - |\hat\nu(1)|^2) = 8 v_1$. Inside \eqref{eq:Ecut}, set $K_c := \max(1, \lfloor M/4\rfloor)$ and $\xi := L_{T_0}/M = 2\pi/\Delta_M$. The nonnegative Fej\'er comb $\Phi_{K_c}(\xi, \tau) := \frac{1}{K_c}\bigl|\sum_{r=0}^{K_c-1} e^{i r \xi \tau}\bigr|^2 = \sum_{|r| < K_c}(1 - |r|/K_c)e^{i r \xi \tau}$ obeys $\Phi_{K_c}(\xi, \tau) \ge M/32$ on every cut interval $[b\Delta_M - \eta_{\mathrm{cut}}, b\Delta_M + \eta_{\mathrm{cut}}]$ and $\Phi_{K_c}(\xi, \tau) \le K_c \le M$ everywhere, so
 \[
   \frac{1}{T_0}\sum_{b \in \mathcal{B}(M, T_0)} \frac{1}{2\eta_{\mathrm{cut}}}\int_{t_b - \eta_{\mathrm{cut}}}^{t_b + \eta_{\mathrm{cut}}} \mathbf{1}_{\Egap}(\tau)\,A_{\mathrm{cut}}(\tau)^2\,d\tau \;\ll\; \frac{L_{T_0}}{M}\,\frac{1}{T_0}\int_{T_0}^{2T_0} \Phi_{K_c}(\xi, \tau)\,\mathbf{1}_{\Egap}(\tau)\,A_{\mathrm{cut}}(\tau)^2\,d\tau.
 \]
@@ -832,42 +698,48 @@ Apply Cauchy--Schwarz in $\alpha$ to $A_{\mathrm{cut}}$ with factors $(\log T_0)
 \[
   A_{\mathrm{cut}}(\tau)^2 \;\le\; \sqrt{\frac{\pi}{\gamma_{\mathrm{cut}}\log_2 T_0}}\int_0^{1/4} (\log T_0)^{-\gamma_{\mathrm{cut}}\alpha}\sqrt{\alpha}\,\bigl|\zeta(\tfrac{1}{2}+\alpha+i\tau)\bigr|^{-2}\,d\alpha.
 \]
-Now interchange the $\alpha$- and $\tau$-integrals (justified by uniform continuity of the truncated Harper majorant on $[0, \frac{1}{4}]\times[T_0, 2T_0]$) and decompose $\tau \in [T_0, 2T_0]$ via Harper's multi-scale partition from Theorem~\ref{thm:gonek}(2) at $k = 1$ (Dirichlet polynomial length $X \le T_0^{3/20}$). Cover $[T_0, 2T_0]$ by Gaussian Schwartz windows $\exp(-\pi((\tau - t_\ell)/\sqrt{T_0})^2)$ of width $\sqrt{T_0}$ and expand $\Phi_{K_c}(\xi, \tau)$ into harmonics $e^{i r \xi \tau}$ ($|r| < K_c$). For $r = 0$, the zero-frequency term contributes the diagonal $O(\frac{L_{T_0}}{M} I_{-1})$. For $r \neq 0$, rational separation of Dirichlet-polynomial ratios $m/n$ ($m, n \le T_0^{3/20}$) implies that non-resonant pairs $|r\xi - \log(m/n)| \gg T_0^{-3/10}$ decay super-exponentially under the Gaussian Fourier transform, whereas each resonant pair $m/n \approx e^{r\xi}$ corresponds to a unique harmonic $r$ and incurs the off-diagonal weight $(m/n)^{-1/2} \asymp e^{-|r|\xi/2}$; summing over $r \ge 1$ yields the convergent geometric series $\frac{L_{T_0}}{M}\sum_{r \ge 1} e^{-r L_{T_0}/(2M)} \ll 1$, giving total weight $O(1 + \frac{\log T_0}{M})$ uniformly for all $1 \le M \le T_0^{3/20}$. On the tail bad set $\mathcal{S}(0)$, the pointwise bound $\Phi_{K_c}(\xi, \tau) \le M$ makes $\frac{L_{T_0}}{M}\Phi_{K_c} \le L_{T_0}$ independent of $M$, eliminating any exponential cap on $M$. Finally, integrating $\sqrt{\alpha}\min(\log T_0, 1/\alpha) \le \alpha^{-1/2}$ against $(\log T_0)^{-\gamma_{\mathrm{cut}}\alpha}$ supplies a second factor $\sqrt{\pi/(\gamma_{\mathrm{cut}}\log_2 T_0)}$, yielding \eqref{eq:comb-bound}.
+Now interchange the $\alpha$- and $\tau$-integrals (justified by uniform continuity of the truncated Harper majorant on $[0, \frac{1}{4}]\times[T_0, 2T_0]$) and decompose $\tau \in [T_0, 2T_0]$ via Harper's multi-scale partition from Theorem~\ref{thm:gonek}(2) at $k = 1$ (Dirichlet polynomial length $X \le T_0^{3/20}$), noting that the quarter-gap indicator $\mathbf{1}_{\Egap}(\tau)$ invokes Lemma~\ref{lem:hardgap-majorant}(1) (which holds uniformly down to $\alpha = 0$) across the near-line range $\alpha \in [0, 1/\log T_0]$. Cover $[T_0, 2T_0]$ by Gaussian Schwartz windows $\exp(-\pi((\tau - t_\ell)/\sqrt{T_0})^2)$ of width $\sqrt{T_0}$ and expand $\Phi_{K_c}(\xi, \tau)$ into harmonics $e^{i r \xi \tau}$ ($|r| < K_c$). For $r = 0$, the zero-frequency term contributes the diagonal $O(\frac{L_{T_0}}{M} I_{-1})$. For $r \neq 0$, rational separation of Dirichlet-polynomial ratios $m/n$ ($m, n \le T_0^{3/20}$) implies that non-resonant pairs $|r\xi - \log(m/n)| \gg T_0^{-3/10}$ decay super-exponentially under the Gaussian Fourier transform, whereas each resonant pair $m/n \approx e^{r\xi}$ corresponds to a unique harmonic $r$ and incurs the off-diagonal weight $(m/n)^{-1/2} \asymp e^{-|r|\xi/2}$; summing over $r \ge 1$ yields the convergent geometric series $\frac{L_{T_0}}{M}\sum_{r \ge 1} e^{-r L_{T_0}/(2M)} \ll 1$, giving total weight $O(1 + \frac{\log T_0}{M})$ uniformly for all $1 \le M \le T_0^{3/20}$. On the tail bad set $\mathcal{S}(0)$, the pointwise bound $\Phi_{K_c}(\xi, \tau) \le M$ makes $\frac{L_{T_0}}{M}\Phi_{K_c} \le L_{T_0}$ independent of $M$, eliminating any exponential cap on $M$. Finally, integrating $\sqrt{\alpha}\min(\log T_0, 1/\alpha) \le \alpha^{-1/2}$ against $(\log T_0)^{-\gamma_{\mathrm{cut}}\alpha}$ supplies a second factor $\sqrt{\pi/(\gamma_{\mathrm{cut}}\log_2 T_0)}$, yielding \eqref{eq:comb-bound}.
 
-(2) For $M > T_0^{3/20}$, apply Lemma~\ref{lem:hardgap-majorant}(1) at truncation $\log x = c_1 \log_2 T_0$ (with $\lambda_0 = \lunit$) to obtain the pointwise Hard-Gap Littlewood ceiling $|\zeta(\frac{1}{2}+\alpha+i\tau)|^{-1} \le \exp(C_{\mathrm{Lit}}\log T_0 / \log_2 T_0)$ for every $\tau \in \Egap(\dgap, T_0)$ and $\alpha \in [0, \frac{1}{4}]$. Since $J_{\mathrm{var}}(m) \le 8$ and $|\mathcal{B}(M, T_0)| \le T_0 L_{T_0} / (\pi M)$, bounding the integral in \eqref{eq:Ecut} pointwise gives \eqref{eq:littlewood-bound}.
+(2) For $M > T_0^{3/20}$, apply Lemma~\ref{lem:hardgap-majorant}(1) at the balancing truncation $x = (\log T_0)^2$ (i.e.\ $\log x = 2\log_2 T_0$, with $\lambda_0 = \lunit$) to obtain the pointwise Hard-Gap Littlewood ceiling $|\zeta(\frac{1}{2}+\alpha+i\tau)|^{-1} \le \exp(C_{\mathrm{Lit}}\log T_0 / \log_2 T_0)$ for every $\tau \in \Egap(\dgap, T_0)$ and $\alpha \in [0, \frac{1}{4}]$. Since $J_{\mathrm{var}}(m) \le 8$ and $|\mathcal{B}(M, T_0)| \le T_0 L_{T_0} / (\pi M)$, bounding the integral in \eqref{eq:Ecut} pointwise gives \eqref{eq:littlewood-bound}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:closure}]
-(1) Let $T_{\mathrm{RS2}} > e^e$ be given by Theorem~\ref{thm:rs2}(1), and put $T_{\min}(m) := \max(T_{\mathrm{RS2}}, \pi e^{20})$. For any $M \ge M_{0,\mathrm{margin}}(\vmax)$ and $T_0 \ge T_{\min}(m)$, note that $M \ge \max(1, (1-\vmax)^{-2})$ and $\log(T_0/\pi) \ge \frac{9}{10}\log T_0$. Under RH and Definition~\ref{def:realization}(1), we have:
-\begin{itemize}
-  \item $\int_0^1 |F_Y(\alpha) - \alpha|\,d\alpha \ge \frac{1}{750} v_1 / M$ by Theorem~\ref{thm:adjoint}(1);
-  \item $\int_0^1 |F_{Y,\mathrm{dyad}}(T_0, \alpha) - \alpha|\,d\alpha \le 16.5 / \log T_0$ by Theorem~\ref{thm:rs2}(1);
-  \item $1 - \beta(T_0, T_0)^{-2} \le \frac{2\log 2}{\frac{9}{10}\log T_0} \le \frac{2}{\log T_0}$ by Theorem~\ref{thm:rs2}(2); and
-  \item by Theorem~\ref{thm:adjoint}(3) we may take $L_{\mathrm{lip}} = 63 v_1 / (1-\vmax)^2$, giving $(\frac{3}{4} + \log 2) L_{\mathrm{lip}} \le 95 / (1-\vmax)^2$ (as $v_1 < 1$ and $\frac{3}{4} + \log 2 < 1.45$, $1.45 \times 63 < 95$).
-\end{itemize}
-Applying the triangle inequality on $[0,1]$ yields
+\begin{corollary}[Forced minimum block length]\label{cor:M-forced}
+Assume RH and let $m = (\nu, \vmax)$ be an uncorrelated block-phase model. There exists $T_{\min}(m) > e^e$ such that for every $M \ge M_{0,\mathrm{margin}}(\vmax)$ and $T_0 \ge T_{\min}(m)$, the pair-correlation realization hypothesis Definition~\ref{def:realization}(1) forces
+\begin{equation}\label{eq:M-forced}
+  M \;\ge\; \ceff(m)\, v_1 \log T_0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $T_{\mathrm{RS2}} > e^e$ be given by Theorem~\ref{thm:rs2}, and put $T_{\min}(m) := \max(T_{\mathrm{RS2}}, \pi e^{20})$. For any $M \ge M_{0,\mathrm{margin}}(\vmax)$ and $T_0 \ge T_{\min}(m)$, we have $M \ge \max(1, (1-\vmax)^{-2})$ and $L_X := \log(T_0/\pi) \ge \frac{9}{10}\log T_0$. Writing $L_{T_0} := \log(T_0/(2\pi)) = L_X - \log 2 \in (0, L_X]$, the unfolding drift obeys
+\[
+  1 - \beta(T_0, T_0)^{-2} \;=\; \frac{(L_X - L_{T_0})(L_X + L_{T_0})}{L_X^2} \;\le\; \frac{(\log 2)(2 L_X)}{L_X^2} \;=\; \frac{2\log 2}{L_X} \;\le\; \frac{2}{\log T_0}.
+\]
+Under RH and Definition~\ref{def:realization}(1), combining Theorem~\ref{thm:adjoint}(1) ($\int_0^1 |F_Y(\alpha) - \alpha|\,d\alpha \ge \frac{1}{750} v_1 / M$), Theorem~\ref{thm:rs2} ($\int_0^1 |F_{Y,\mathrm{dyad}}(T_0, \alpha) - \alpha|\,d\alpha \le 16.5 / \log T_0$), the unfolding drift $\le 2/\log T_0$, and Theorem~\ref{thm:adjoint}(2) ($L_{\mathrm{lip}} = 63 v_1 / (1-\vmax)^2$, so $(\frac{3}{4} + \log 2) L_{\mathrm{lip}} \le 95 / (1-\vmax)^2$ since $v_1 < 1$ and $1.45 \times 63 < 95$) via the triangle inequality on $[0,1]$ yields
 \[
   \frac{1}{750}\cdot\frac{v_1}{M} \;\le\; \frac{16.5 + 2 + 95/(1-\vmax)^2}{\log T_0} \;\le\; \frac{19 + 95/(1-\vmax)^2}{\log T_0},
 \]
-and rearranging gives $M \ge \ceff(m) v_1 \log T_0$ with $\ceff(m)$ from \eqref{eq:ceff-def}.
+and rearranging gives \eqref{eq:M-forced} with $\ceff(m)$ from \eqref{eq:ceff-def}.
+\end{proof}
 
-(2) Let $\omega_0 \ge 4$ be given by Theorem~\ref{thm:shell}(2), let $T_{\min}(m)$ be from part~(1), and take $K_{\mathrm{Har}}$, $C_{\mathrm{Lit}}$, and $T_{\mathrm{har}}$ from Proposition~\ref{prop:comb-littlewood}. Define
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+Let $\omega_0 \ge 4$ be given by Theorem~\ref{thm:shell}, let $T_{\min}(m)$ come from Corollary~\ref{cor:M-forced}, and take $K_{\mathrm{Har}}$, $C_{\mathrm{Lit}}$, and $T_{\mathrm{har}}$ from Proposition~\ref{prop:comb-littlewood}. Define
 \[
   T_{\mathrm{req}} \;:=\; \max\bigl(T_{\min}(m),\, T_{\mathrm{har}},\, T_{\mathrm{err}},\, T_{\mathrm{comb}},\, T_{\mathrm{lit}}\bigr),
 \]
 where:
 \begin{itemize}
-  \item $T_{\mathrm{err}} := \exp(\exp(40 C_{\mathrm{err}} + 2))$, ensuring $C_{\mathrm{err}}/\log_2 T_0 \le \frac{1}{40}$;
+  \item $T_{\mathrm{err}} := \exp(\exp(40 \max(0, C_{\mathrm{err}}) + 2))$, ensuring $C_{\mathrm{err}}/\log_2 T_0 \le \frac{1}{40}$;
   \item $T_{\mathrm{comb}} := \exp\bigl(\exp\bigl(40 C_{\mathrm{br}} K_{\mathrm{Har}}(\vmax + \ceff(m)^{-1})/\gamma_{\mathrm{cut}} + 1\bigr)\bigr)$; and
   \item $T_{\mathrm{lit}}$ is chosen so that $C_{\mathrm{Lit}}(\log T_0 / T_0^{3/20})\exp(2 C_{\mathrm{Lit}} \log T_0 / \log_2 T_0) < 1/(40 C_{\mathrm{br}})$ for all $T_0 \ge T_{\mathrm{lit}}$.
 \end{itemize}
-Given any $\omega \ge \omega_0$, let $X_0(\omega)$ come from Theorem~\ref{thm:shell}(2) and set $X_{\mathrm{eff}} := \max(X_0(\omega), \omega T_{\mathrm{req}})$. For any $X \ge X_{\mathrm{eff}}$ and any $M \ge M_{0,\mathrm{margin}}(\vmax)$, suppose for contradiction that both the $\dgap$-hard-gap condition and Definition~\ref{def:realization} hold for all $T_0 \in [X/\omega, X]$. By Theorem~\ref{thm:shell}(2), there exists $T_0 \in [X/\omega, X]$ with $E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \ge \frac{1}{20}$. Because $T_0 \ge X/\omega \ge T_{\mathrm{req}}$, the boundary-jump decomposition gives
+Given any $\omega \ge \omega_0$, let $X_0(\omega)$ come from Theorem~\ref{thm:shell} and set $X_{\mathrm{eff}} := \max(X_0(\omega), \omega T_{\mathrm{req}})$. For any $X \ge X_{\mathrm{eff}}$ and any $M \ge M_{0,\mathrm{margin}}(\vmax)$, suppose for contradiction that both the $\dgap$-hard-gap condition and Definition~\ref{def:realization} hold for all $T_0 \in [X/\omega, X]$. By Theorem~\ref{thm:shell}, there exists $T_0 \in [X/\omega, X]$ with $E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \ge \frac{1}{20}$. Because $T_0 \ge X/\omega \ge T_{\mathrm{req}}$, the boundary-jump decomposition gives
 \begin{equation}\label{eq:contra-floor}
   \frac{1}{20} \;\le\; E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\le\; C_{\mathrm{br}}\, E_{\mathrm{cut}}(m, \dgap, \gamma_{\mathrm{cut}}, M, T_0) + \frac{1}{40}.
 \end{equation}
 We now split $M$ exhaustively into three disjoint regimes:
 \begin{enumerate}
-  \item \emph{Sub-horizon regime $M < \ceff(m) v_1 \log T_0$:} Impossible directly by part~(1).
+  \item \emph{Sub-horizon regime $M < \ceff(m) v_1 \log T_0$:} Impossible directly by Corollary~\ref{cor:M-forced}.
   \item \emph{Intermediate comb regime} ($\ceff(m) v_1 \log T_0 \le M \le T_0^{3/20}$): here $v_1 (\log T_0)/M \le \ceff(m)^{-1}$ and $v_1 \le \vmax$, so \eqref{eq:comb-bound} cancels $v_1$ identically:
   \[
     C_{\mathrm{br}}\, E_{\mathrm{cut}}(m, \dgap, \gamma_{\mathrm{cut}}, M, T_0) \;\le\; \frac{C_{\mathrm{br}} K_{\mathrm{Har}}(\vmax + \ceff(m)^{-1})}{\gamma_{\mathrm{cut}} \log_2 T_0} \;<\; \frac{1}{40},
@@ -886,18 +758,18 @@ All three regimes yield a contradiction, completing the proof.
 Three aspects of Theorem~\ref{thm:closure} merit explicit clarification:
 \begin{enumerate}
   \item \emph{Zero exceptional set vs.\ almost-all-scale bounds:} Using Theorem~\ref{thm:shell} (via \cite{Tao2016}) removes any exceptional set of scales $T_0$ and requires no lower bound on the parameter $\gamma_{\mathrm{cut}} > 0$. An alternative route via the quantitative almost-all-scale correlations of Tao and Teräväinen \cite[Theorem~3.1]{TaoTeravainen2026} operates for sufficiently small $\gamma_{\mathrm{cut}}$ outside a sparse exceptional set of scales.
-  \item \emph{Observable-bridge framing:} Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:disk}, and \ref{thm:shell} are pure analytic theorems about $\zeta(s)$ and $\mu(n)$ with no model-realization predicates. Theorem~\ref{thm:closure} invokes Definition~\ref{def:realization} specifically to bridge a concrete block-phase lattice model to the pair-correlation and Möbius-shell observables, and holds uniformly across all $M \ge M_{0,\mathrm{margin}}(\vmax)$ (whereas the all-$M \ge 1$ small-$\vmax$ extension belongs specifically to the adjoint lower bound of Theorem~\ref{thm:adjoint}(2)).
-  \item \emph{Open residuals beyond this paper:} Four regimes lie outside Theorem~\ref{thm:closure}: (i) omniscient adaptive (non-periodic) cut locations inside the narrow strip
+  \item \emph{Observable-bridge framing:} Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:shell}, and Proposition~\ref{prop:disk} are pure analytic statements about $\zeta(s)$ and $\mu(n)$ with no model-realization predicates. Theorem~\ref{thm:closure} invokes Definition~\ref{def:realization} to bridge a concrete block-phase lattice model to the pair-correlation and Möbius-shell observables, and holds uniformly across all $M \ge M_{0,\mathrm{margin}}(\vmax)$ (whereas the all-$M \ge 1$ small-$\vmax$ observation at the end of Theorem~\ref{thm:adjoint}'s proof applies specifically to the adjoint lower bound).
+  \item \emph{Open residuals beyond this paper:} Four regimes lie outside Theorem~\ref{thm:closure}: (i) omniscient adaptive (non-periodic) cut locations inside the sub-polynomial strip
   \[
     \ceff v_1 \log T_0 \;\le\; M \;\le\; (\log T_0)\exp\bigl(4\sqrt{\log_2 T_0 \log_3 T_0}\bigr)
   \]
-  below Theorem~\ref{thm:disk}(3); (ii) ultra-small-$v_1$ deterministic aligned models; (iii) singular boundary $\vmax = 1$ or strongly correlated $1$-dependent phases with $\sup(1 - \Re\rho_1) \ge 1$ (Remark~\ref{rem:sharpness}); and (iv) zero configurations violating the simple-zero $\dgap$-hard-gap condition (Remark~\ref{rem:breakdown}).
+  below Proposition~\ref{prop:disk}(2); (ii) ultra-small-$v_1$ deterministic aligned models; (iii) singular boundary $\vmax = 1$ or strongly correlated $1$-dependent phases with $\sup(1 - \Re\rho_1) \ge 1$ (Remark~\ref{rem:sharpness}); and (iv) zero configurations violating the simple-zero $\dgap$-hard-gap condition (Remark~\ref{rem:breakdown}).
 \end{enumerate}
 \end{remark}
 
 \section{Formal Verification, Certificate Inventory, and Transparency Disclosure}\label{sec:verify}
 
-Every main theorem (Theorems~\ref{thm:rs2}, \ref{thm:adjoint}--\ref{thm:closure}), together with Lemma~\ref{lem:unfold}, Proposition~\ref{prop:certs-adjoint}, and Lemma~\ref{lem:disk-exp}, is exported across five proof-free comparator shards ($32$ declarations in total), and every intermediate lemma and proposition (Lemmas~\ref{lem:diag-D}, \ref{lem:mv-offdiag}, \ref{lem:adj-duality}, \ref{lem:golden-envelope}, \ref{lem:hardgap-majorant}, and Proposition~\ref{prop:comb-littlewood}) is formally verified inside the internal proof modules in Lean~4 (\texttt{leanprover/lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \texttt{sorry} in all proof modules and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The repository (\url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}) packages the minimal transitive closure ($353$ library modules: $178$ paper-specific modules plus $175$ minimal Apache-2.0 analytic number theory and operator prerequisites documented in \texttt{lean/NOTICE}, alongside $13$ top-level specification and verification entrypoints).
+The paper's substantive original results (Theorems~\ref{thm:rs2}, \ref{thm:adjoint}--\ref{thm:closure}, Proposition~\ref{prop:disk}, and Proposition~\ref{prop:comb-littlewood}) are exported across five proof-free comparator shards ($10$ declarations in Table~A of \mbox{\path{lean/INDEX.md}}), while known prerequisites formalized from Mathlib for completeness (Lemma~\ref{lem:tao-known}, the ported \texttt{MVDiag 13} bound, and the Carneiro--Chandee / Landau--Gonek inputs) are segregated in Table~B of \mbox{\path{lean/INDEX.md}} and excluded from the comparator novelty count. Every supporting lemma and corollary (Lemmas~\ref{lem:diag-D}, \ref{lem:mv-offdiag}, \ref{lem:adj-duality}, \ref{lem:golden-envelope}, \ref{lem:hardgap-majorant}, \ref{lem:tao-known}, and Corollary~\ref{cor:M-forced}) is likewise formally verified inside the internal proof modules in Lean~4 (\texttt{leanprover/lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \texttt{sorry} in all proof modules and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The repository (\url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}) packages the minimal transitive closure ($353$ library modules: $178$ paper-specific modules plus $175$ minimal Apache-2.0 analytic number theory and operator prerequisites documented in \path{lean/NOTICE}, alongside $13$ top-level specification and verification entrypoints).
 
 To eliminate trust in any single type checker or custom script, continuous integration verifies the formalization across five independent Lean~4 kernels in three programming languages:
 \begin{enumerate}
@@ -907,26 +779,24 @@ To eliminate trust in any single type checker or custom script, continuous integ
   \item the formally verified Lean checker \texttt{con-leche --verified}; and
   \item Mario Carneiro's independent pure-Lean kernel \texttt{lean4lean --fresh}.
 \end{enumerate}
-The proof-free theorem specifications are split across five comparator shards (\path{lean/StatementRS2.lean}, \path{lean/StatementAdjoint.lean}, \path{lean/StatementGonekDisk.lean}, \path{lean/StatementShell.lean}, and \path{lean/StatementClosure.lean}), paired with \path{lean/Headline.lean} for rapid five-minute auditing, \path{lean/INDEX.md} for a one-to-one theorem mapping, and \path{lean/DEPARTURES.md} documenting all four permanent Bucket-A representation choices with strictly zero Bucket-B weakenings.
+The proof-free theorem specifications are split across five comparator shards (\path{lean/StatementRS2.lean}, \path{lean/StatementAdjoint.lean}, \path{lean/StatementGonekDisk.lean}, \path{lean/StatementShell.lean}, and \path{lean/StatementClosure.lean}), paired with \mbox{\path{lean/Headline.lean}} for rapid five-minute auditing, \mbox{\path{lean/INDEX.md}} for the two-table novelty vs.\ prerequisite map, and \mbox{\path{lean/DEPARTURES.md}} documenting all four permanent Bucket-A representation choices with strictly zero Bucket-B weakenings.
 
-Independent 65- and 218-digit FLINT/Arb ball-arithmetic enclosures (where every floating number is replaced by an interval certified to contain the true real value) and exact rational-LP checks are provided in \path{scripts/verify_flint.py}; Table~\ref{tab:certs} inventories all algebraic and numerical certificates.
+Independent 65- and 218-digit FLINT/Arb ball-arithmetic enclosures (where every floating number is replaced by an interval certified to contain the true real value) and spectral/ablation cross-checks are provided in \path{scripts/verify_flint.py}; Table~\ref{tab:certs} inventories all numerical verification checks.
 
 \begin{table}[htb]
 \centering
-\caption{Inventory of algebraic rational certificates (machine-checked inside Lean~4) and independent FLINT/Arb numerical cross-checks.}
+\caption{Inventory of independent FLINT/Arb numerical enclosures and spectral cross-checks in \texttt{scripts/verify\_flint.py} (none of the main Lean~4 proofs depend on floating-point or interval arithmetic).}
 \label{tab:certs}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
-Certificate & File & Dimensions / Entries & Verifier \\
+Numerical Cross-Check & File & Precision / Scope & Verifier \\
 \midrule
-$\mathrm{BH}(0.25)$ dual LP ($c_{L^1} > 0.022$) & \path{lean/HardGapBarrier1/T1_CertsAndSeam.lean} & $8$ weights, $\max\text{den}=10^5$ & Lean~4 + \path{scripts/verify_flint.py} \\
-$\mathrm{Sym3}(0.50)$ dual LP ($c_{L^1} > 0.026$) & \path{lean/HardGapBarrier1/T1_CertsAndSeam.lean} & $8$ weights, $\max\text{den}=10^5$ & Lean~4 + \path{scripts/verify_flint.py} \\
-Disk $\lambda = 1$ LP ($z_{\mathrm{opt}} = -35/408$) & \path{lean/HardGapBarrier1/T1_CertsAndSeam.lean} & $6$ grid constraints in $\Q$ & Lean~4 + \path{scripts/verify_flint.py} \\
-Preissmann $C_{\mathrm{RS2}}$ / $c_{\mathrm{ACUE}}$ & \path{scripts/verify_flint.py} & $218$/$250$-digit Arb balls & \texttt{uv run python verify\_flint.py} \\
-Golden-ratio interval jet & \path{scripts/verify_flint.py} & $65$/$85$-digit, $512$ boxes & \texttt{uv run python verify\_flint.py} \\
-Adjoint $L^*$ / $\mathrm{Sym4}$ / $1$-dep & \path{scripts/verify_flint.py} & $n_{\mathrm{lat}} = 1024$ / $256$ & \texttt{uv run python verify\_flint.py} \\
+Preissmann $C_{\mathrm{RS2}}$ / $c_{\mathrm{ACUE}}$ & \path{scripts/verify_flint.py} & $218$/$250$-digit Arb balls & \texttt{cd scripts \&\& uv run python verify\_flint.py} \\
+Golden-ratio interval jet & \path{scripts/verify_flint.py} & $65$/$85$-digit, $512$ boxes & \texttt{cd scripts \&\& uv run python verify\_flint.py} \\
+Adjoint $L^*$ / $\mathrm{Sym4}$ / $1$-dep & \path{scripts/verify_flint.py} & $n_{\mathrm{lat}} = 1024$ / $256$ & \texttt{cd scripts \&\& uv run python verify\_flint.py} \\
+Synthetic hard-gap ablation & \path{scripts/verify_flint.py} & $N = 192$ ensemble & \texttt{cd scripts \&\& uv run python verify\_flint.py} \\
 \bottomrule
 \end{tabular}
 \end{table}

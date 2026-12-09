@@ -281,7 +281,7 @@ private lemma littlewood_super_comb_lt {C c T₀ : ℝ} (hC : 0 < C) (hc : 0 < c
 
 /-- **Parametric Zero-Exceptional-Set Gap-Free Barrier-1 Contradiction:**
 For EVERY `UncorrelatedBlockPhaseModel` `m`, EVERY `δ_gap ∈ (0, 1/2]`, `β > 0`, `c₀ ≥ 1`, and
-ARBITRARY bridge constants `C_br > 0`, `C_err ≥ 0`, under `RiemannHypothesis`, there exists
+ARBITRARY bridge constants `C_br > 0`, `C_err : ℝ`, under `RiemannHypothesis`, there exists
 `ω₀ ≥ 4` such that for every `ω ≥ ω₀` there exists `X_eff ≥ 16` such that for ALL `X ≥ X_eff`
 and ALL `M ≥ M0_margin m.v_max` uniformly, window `HardGap δ_gap` and
 `UncorrelatedBlockPhaseRealizationWith m δ_gap β c₀ C_br C_err M` on `[X / ω, X]` are

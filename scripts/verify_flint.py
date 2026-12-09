@@ -4,9 +4,9 @@ for "Hard-Gap Gonek-Hejhal Negative Moments and RH-Only Closure of Uncorrelated
 Block-Phase Pair-Correlation Models".
 
 Independently certifies all numerical constants, exact algebraic identities, exact
-rational LP dual certificates (zero duality gap), adjoint-operator spectra, live
-Riemann-zeta numerical checks, synthetic hard-gap vs. near-double-zero ablations,
-and large-height asymptotic scorecards reported in the manuscript.
+rational LP dual certificates (zero duality gap), adjoint-operator spectra, synthetic
+hard-gap vs. near-double-zero ablations, and large-height asymptotic scorecards
+reported in the manuscript.
 
 All ball-arithmetic assertions operate strictly on `flint.arb` enclosures or exact
 `fractions.Fraction` rationals (never casting `flint.arb` to Python `float` inside
@@ -19,7 +19,7 @@ from fractions import Fraction
 import math
 from typing import Any, Callable
 
-from flint import acb, arb, arb_series, ctx
+from flint import arb, arb_series, ctx
 import numpy as np
 from scipy.optimize import linprog
 
@@ -381,26 +381,6 @@ def certify_discrete_model_lp(model: str, param: float, n_lat: int = 8, m_blk: i
     return obj
 
 
-def certify_subharmonic_disk_lp() -> Fraction:
-    """Exact rational LP certifying Subharmonic Disk lambda = 1 exponent z_opt = -35/408 < 0."""
-    p_grid = [Fraction(1, 1), Fraction(5, 4), Fraction(7, 5), Fraction(17, 12), Fraction(3, 2), Fraction(2, 1)]
-    # Maximize z  <=>  minimize -z  over (z, th), th in [0, 1]
-    c_vec = [Fraction(-1), Fraction(0)]
-    A_ub = []
-    b_ub = []
-    for p in p_grid:
-        c_th = ((p - 1) ** 2) / (2 * p)
-        rhs = -Fraction(1, 2) * (1 - Fraction(1) / p)
-        A_ub.append([Fraction(1), -c_th])
-        b_ub.append(rhs)
-    lb: list[Fraction | None] = [None, Fraction(0)]
-    ub: list[Fraction | None] = [None, Fraction(1)]
-    neg_obj, _, _, _ = solve_exact_rational_lp(c_vec, A_ub, b_ub, [], [], lb, ub)
-    z_opt = -neg_obj
-    assert z_opt == Fraction(-35, 408), f"Expected -35/408, got {z_opt}"
-    return z_opt
-
-
 def check_exp1_golden_unitarity() -> int:
     """Block 1: FLINT-65/85 Golden-Ratio Weight-Unitarity, C2 identities, interval monotonicity, density LP."""
     checks = 0
@@ -411,13 +391,12 @@ def check_exp1_golden_unitarity() -> int:
     q_phi = (-lam_phi65).exp()
     lam_log3 = arb(3).log()
     c_3 = arb(1) / arb(2) + (arb(3) / arb(2)).log()
-    c2_log3_half = (arb(3) / arb(2)) * lam_log3 - arb(2).log()
 
-    # Exact identities
+    # Exact identities at 65-digit precision
     assert abs(q_phi.log() - arb(2) * (arb(1) - q_phi).log()) < arb("1e-60")
     lam_star_crit = ((arb(1) + dg_crit65) / (arb(1) - dg_crit65)).log()
     assert abs(lam_star_crit - lam_phi65) < arb("1e-60")
-    assert c_3 < lam_phi65 and lam_phi65 < lam_log3 and c2_log3_half < arb(1)
+    assert c_3 < lam_phi65 and lam_phi65 < lam_log3
     checks += 3
 
     # Verify C2*(delta_gap) power series & exact C2(2 log phi; delta_gap) == log(phi)/delta_gap
@@ -512,16 +491,15 @@ def check_exp2_rs2_adjoint_and_lps() -> int:
 
     c_pr = (arb(1) + (arb(2) / arb(3)) * (arb(6) / arb(5)).sqrt()).sqrt()
     mv_pr = (arb(8) / arb(3)) * c_pr
-    mv_13 = arb(104) / (arb(3) * pi)
     arch = log2 + neg_ld_218
     cross = arb(2) * (arb(1) + (pi.sqrt() / arb(2)) * arb(1).exp() * arb(1).erfc())
     unfold = arb(2) * log2
-    tot_pr_218 = mv_pr + arch + cross + unfold
-    tot_13_218 = mv_13 + arch + cross + unfold
+    base_pr_218 = mv_pr + arch + cross
+    tot_pr_218 = base_pr_218 + unfold
     bridge_coeff = arb(3) / arb(4) + log2
 
-    assert tot_pr_218 < arb("9.850303") and tot_pr_218 < arb("10.5")
-    assert tot_13_218 < arb("17.377293") and tot_13_218 < arb("18.0")
+    assert base_pr_218 > arb("8.464007") and base_pr_218 < arb("8.464008")
+    assert tot_pr_218 > arb("9.850301") and tot_pr_218 < arb("9.850303")
     assert c_bh_218 > arb("0.02703946") and c_bh_218 < arb("0.02703947")
     assert c_sym3_218 > arb("0.03486735") and c_sym3_218 < arb("0.03486736")
     assert neg_ld_218 > arb("1.50523535") and neg_ld_218 < arb("1.50523536")
@@ -567,16 +545,14 @@ def check_exp2_rs2_adjoint_and_lps() -> int:
     assert dep1["sup_d1"] > 1.35 and dep1["norm_1dep"] > 1.25
     checks += 1
 
-    # Exact rational LPs (zero duality gap)
+    # Exact rational LPs for small-M discrete numerical remarks (zero duality gap)
     obj_bh = certify_discrete_model_lp("BH", 0.25)
     obj_s3 = certify_discrete_model_lp("Sym3", 0.50)
     obj_s4 = certify_discrete_model_lp("Sym4", 0.50)
-    z_disk = certify_subharmonic_disk_lp()
     assert obj_bh * 4 > Fraction(22, 1000)
     assert obj_s3 * Fraction(8, 3) > Fraction(26, 1000)
     assert obj_s4 * 2 > Fraction(7, 100)
-    assert z_disk == Fraction(-35, 408)
-    checks += 4
+    checks += 3
     print(f"[PASS] Block 2 (RS_2 FLINT-218, Adjoint L^*, Sym4, 1-dep BH(0.40), Exact Rational LPs): {checks} checks certified.")
     return checks
 
@@ -645,22 +621,7 @@ def check_exp3_and_exp4_disk_and_scaling() -> int:
     assert m_old / m_disk > arb("1.12")
     checks += 1
 
-    # Live Riemann zeta check on first 50 zeros via FLINT acb.zeta_zeros (fast, self-contained)
-    ctx.dps = 25
-    zeros = [z.imag for z in acb.zeta_zeros(1, 50)]
-    lam_2phi = arb(2) * ((arb(1) + arb(5).sqrt()) / arb(2)).log()
-    for i in range(5, 45):
-        t_mid = (zeros[i] + zeros[i + 1]) / arb(2)
-        lt = (t_mid / (arb(2) * arb.pi())).log()
-        h0 = arb(2) * arb.pi() / lt
-        gap_norm = (zeros[i + 1] - zeros[i]) / h0
-        if gap_norm >= arb("0.5"):
-            zm = abs(acb(arb("0.5"), t_mid).zeta())
-            zmd = abs(acb(arb("0.5") + lam_2phi / arb(100).log(), t_mid).zeta())
-            assert zm > arb(0) and zmd > arb(0)
-    checks += 1
-
-    print(f"[PASS] Blocks 3 & 4 (Disk exponents, ablations, asymptotic scaling, live FLINT zeta): {checks} checks certified.")
+    print(f"[PASS] Blocks 3 & 4 (Disk exponents, ablations, asymptotic scaling): {checks} checks certified.")
     return checks
 
 

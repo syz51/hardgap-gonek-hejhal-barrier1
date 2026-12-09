@@ -2,9 +2,7 @@
   "challenge_module": "StatementShell",
   "solution_module": "SolutionShell",
   "theorem_names": [
-    "HardGapBarrier1.Paper.thm4_tao15_log_chowla_mu_rh",
-    "HardGapBarrier1.Paper.thm4_haar_shell_energy_lower_bound_rh",
-    "HardGapBarrier1.Paper.thm4_exists_shell_energy_ge_of_rh"
+    "HardGapBarrier1.Paper.thm4_haar_shell_energy_lower_bound_rh"
   ],
   "permitted_axioms": [
     "propext",

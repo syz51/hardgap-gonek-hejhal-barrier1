@@ -7,28 +7,29 @@ authors:
     given-names: Yizhe
     orcid: "https://orcid.org/0009-0005-6505-5461"
     email: "syzroy@gmail.com"
-date-released: "2026-12-08"
-version: "1.0.0"
+date-released: "2026-12-09"
+version: "1.1.0"
 doi: "10.5281/zenodo.24965521"
 repository-code: "https://github.com/syz51/hardgap-gonek-hejhal-barrier1"
 license: MIT
 abstract: >-
   Assuming the Riemann Hypothesis (RH) and a uniform simple-zero spacing lower bound
-  on dyadic windows for any fixed gap parameter δ in (0, 1/2], we establish four
-  interconnected analytic and spectral theorems for the Riemann zeta function ζ(s):
-  (1) an RH-only sub-horizon L¹([0, 1]) pair-correlation discrepancy bound with explicit
-  constant 16.5 (unfolded ceiling 18 via a formalized Montgomery–Vaughan diagonal constant,
-  and 9.850302… ≤ 10.5 via Preissmann's constant); (2) a universal adjoint-conservation
-  L¹([0, 1]) lower bound, uniform H¹ weak-derivative bound, singular-boundary positive
-  margin, and 1-dependent sharpness barrier for uncorrelated block-phase models; (3) the
-  exact golden-ratio weight-unitarity threshold λ = 2 log φ and critical gap density 1/√5
-  for the Carneiro–Chandee prime-sum weight, yielding sharp conditional upper bounds of the
-  conjectured Gonek–Hejhal order for continuous shifted negative moments and discrete
-  negative moments of ζ′ at zeros; and (4) a geometry-free subharmonic-disk
-  adversarial-boundary inequality under RH and hard-gap, a zero-exceptional-set Möbius
-  shell energy floor via Haar factorization and Tao's (2016) logarithmic two-point Chowla
-  cancellation (formalized under RH), and a gap-free contradiction ruling out uncorrelated
-  block-phase spectral realizations across all large block lengths.
+  on dyadic intervals for any fixed gap parameter δ in (0, 1/2], we establish five
+  interconnected analytic and spectral results for the Riemann zeta function ζ(s):
+  (1) a quantitative RH specialization of the Montgomery–Vaughan and
+  Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh pair-correlation framework yielding
+  an explicit L¹([0, 1]) discrepancy ceiling 16.5 / log T₀; (2) a universal
+  adjoint-conservation L¹([0, 1]) lower bound and uniform H¹ weak-derivative ceiling
+  for uncorrelated block-phase models; (3) the exact golden-ratio weight-unitarity
+  threshold λ = 2 log φ for the Carneiro–Chandee prime-sum weight, yielding sharp
+  conditional upper bounds of the conjectured Gonek–Hejhal order for continuous shifted
+  negative moments and discrete negative moments of ζ′ at zeros; (4) a
+  zero-exceptional-set Haar-averaged Möbius shell energy floor combining an exact
+  unconditional Haar factorization with Tao's logarithmic two-point Chowla cancellation
+  (formalized under RH from Mathlib for completeness); and (5) periodic Fejér-comb
+  cut-sum bounds and a gap-free contradiction ruling out uncorrelated block-phase
+  spectral realizations across all large block lengths under the pair-correlation and
+  boundary-jump realization hypothesis (Definition 1.4).
 keywords:
   - Riemann zeta function
   - Riemann Hypothesis

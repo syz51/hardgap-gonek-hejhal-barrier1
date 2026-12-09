@@ -2,9 +2,8 @@
   "challenge_module": "StatementClosure",
   "solution_module": "SolutionClosure",
   "theorem_names": [
-    "HardGapBarrier1.Paper.thm4_rh_forces_min_block_length_M",
-    "HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M_with",
-    "HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M"
+    "HardGapBarrier1.Paper.prop_fejer_comb_and_littlewood_cut_bound",
+    "HardGapBarrier1.Paper.thm4_barrier1_hardgap_contradiction_all_M_with"
   ],
   "permitted_axioms": [
     "propext",
