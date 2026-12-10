@@ -45,7 +45,7 @@ theorem headline_golden_ratio_unitarity :
       Real.exp (A * u) * w_lambda (A + 2 * Real.log Real.goldenRatio) u ≤ 1) :=
   HardGapBarrier1.Paper.thm3_golden_ratio_weight_unitarity
 
-/-- **Headline Corollary 2 (Sharp Hard-Gap Continuous & Discrete Gonek–Hejhal Moments):**
+/-- **Headline Corollary 2 (Hard-Gap Continuous & Discrete Gonek–Hejhal Negative-Moment Upper Bounds):**
 Under `RiemannHypothesis` and fixed `δ_gap ∈ (0, 1/2]` simple-zero Hard-Gap, for all `k > 0`:
 `(1 / T₀) ∫_{T₀}^{2 T₀} ‖ζ(1/2 + α + i t)‖^{-2k} dt ≪ min(log T₀, 1/α)^{k²}` and
 `∑_{T₀ < γ ≤ 2 T₀} ‖ζ'(ρ)‖^{-2k} ≪ T₀ (log T₀)^{(k - 1)²}` (the `[1, 2]`-uniform clause of
@@ -92,11 +92,11 @@ theorem headline_adjoint_and_haar_shell_floor (hRH : RiemannHypothesis) :
   ⟨HardGapBarrier1.Paper.thm2_adjoint_l1_lower_above_M0,
    fun {_} hc₀ => HardGapBarrier1.Paper.thm4_haar_shell_energy_lower_bound_rh hRH hc₀⟩
 
-/-- **Headline Corollary 4 (Quantitative Sub-Horizon `L¹` Ceiling & Unified Gap-Free Closure):**
+/-- **Headline Corollary 4 (Quantitative Sub-Horizon `L¹` Ceiling & Conditional Spectral-Realization Obstruction):**
 Bundles the quantitative RH-only sub-horizon `L¹([0, 1])` pair-correlation bound (`C = 16.5`)
-and the unified gap-free contradiction ruling out uncorrelated block-phase spectral
-realizations for arbitrary bridge constants `C_br > 0` and `C_err : ℝ` across all
-`M ≥ M0_margin m.v_max`. -/
+and the conditional spectral-realization obstruction (Theorem 1.10) ruling out realizations
+obeying Definition 1.4 (`UncorrelatedBlockPhaseRealizationWith`) for arbitrary bridge constants
+`C_br > 0` and `C_err : ℝ` across all `M ≥ M0_margin m.v_max`. -/
 theorem headline_barrier1_hardgap_closure
     (hRH : RiemannHypothesis)
     (m : UncorrelatedBlockPhaseModel)

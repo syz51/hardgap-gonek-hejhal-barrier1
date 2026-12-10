@@ -7,7 +7,7 @@ import HardGapBarrier1.S4_ObservableBridge
 import Mathlib.Tactic
 
 /-!
-# Verified Solution — Shard 5: Fejér-Comb Cut-Sum Bounds & Unified Closure (`SolutionClosure`)
+# Verified Solution — Shard 5: Fejér-Comb Cut-Sum Bounds & Conditional Spectral-Realization Obstruction (`SolutionClosure`)
 -/
 
 set_option autoImplicit false

@@ -14,7 +14,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Hard-Gap Gonek-Hejhal Negative Moments and RH-Only Closure of Uncorrelated Block-Phase Pair-Correlation Models},
+  pdftitle={Hard-Gap Gonek-Hejhal Negative Moments, Block-Phase Adjoint Conservation, and a Conditional Spectral-Realization Obstruction},
   pdfauthor={Yizhe Sun},
   pdfsubject={MSC 2020: 11M06, 11M26, 11N37, 11K38},
 ]{hyperref}
@@ -51,11 +51,11 @@
 \newcommand{\CRS}{C_{\mathrm{RS2}}}
 \newcommand{\CPr}{C_{\mathrm{Pr}}}
 
-\title[Hard-Gap Gonek--Hejhal Moments and Block-Phase Closure]{Hard-Gap Gonek--Hejhal Negative Moments and RH-Only Closure of Uncorrelated Block-Phase Pair-Correlation Models}
+\title[Hard-Gap Gonek--Hejhal Moments and Block-Phase Adjoint Conservation]{Hard-Gap Gonek--Hejhal Negative Moments, Block-Phase Adjoint Conservation, and a Conditional Spectral-Realization Obstruction}
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 9, 2026}
+\date{December 10, 2026}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -71,18 +71,16 @@
 \begin{document}
 
 \begin{abstract}
-Assuming the Riemann Hypothesis (RH) and a uniform simple-zero spacing lower bound $\gamma_{n+1} - \gamma_n \ge 2\pi\dgap / \log(\gamma_{n+1}/(2\pi))$ on dyadic intervals for any fixed $\dgap \in (0,\frac{1}{2}]$, we establish five interconnected analytic and spectral results for $\zeta(s)$. First, under RH alone, we specialize the dyadic Montgomery--Vaughan / Baluyot--Goldston--Suriajaya--Turnage-Butterbaugh framework to an explicit $L^1([0,1])$ pair-correlation ceiling $16.5 / \log T_0$. Second, for uncorrelated block-phase models with phase support in $[-\frac{1}{4},\frac{1}{4}]$ and maximal variance $\vmax < 1$, we prove a universal adjoint-conservation $L^1([0,1])$ lower bound $\ge v_1/(750 M)$ and uniform $H^1$ regularity.
+Assuming the Riemann Hypothesis (RH) and a uniform simple-zero spacing lower bound $\gamma_{n+1} - \gamma_n \ge 2\pi\dgap / \log(\gamma_{n+1}/(2\pi))$ on dyadic intervals for any fixed $\dgap \in (0,\frac{1}{2}]$, we establish three analytic results for $\zeta(s)$ and block-phase operators together with a conditional spectral-realization application. First, we identify the exact golden-ratio threshold $\lunit = 2\log\varphi$ (critical gap $\dcrit = 1/\sqrt{5}$) where the right derivative $w'_\lambda(0^+)$ of the Carneiro--Chandee weight vanishes, prove global weight-unitarity $e^{Au} w_{A + \lunit}(u) \le 1$, and deduce upper bounds of the conjectured Gonek--Hejhal order for continuous shifted negative moments (for all $k > 0$ and uniformly on $k \in [1,2]$) and discrete moments of $\zeta'(\rho)$, alongside periodic Fej\'er-comb cut-sum bounds.
 
-Third, we identify the golden-ratio threshold $\lunit = 2\log\varphi$ where $w'_\lambda(0^+)$ vanishes for the Carneiro--Chandee weight, prove global weight-unitarity $e^{Au} w_{A + \lunit}(u) \le 1$, and deduce sharp Gonek--Hejhal upper bounds for continuous shifted negative moments (for all $k > 0$ and uniformly on $k \in [1,2]$) and discrete negative moments of $\zeta'(\rho)$. Fourth, combining an unconditional Haar factorization with Tao's logarithmic two-point Chowla cancellation yields a zero-exceptional-set Möbius shell energy floor. Composing these inputs with a periodic Fej\'er-comb cut-sum bound rules out uncorrelated block-phase spectral realizations across all large block lengths under the pair-correlation and boundary-jump realization hypothesis (Definition~\ref{def:realization}).
+Second, for uncorrelated block-phase models with phase support in $[-\frac{1}{4},\frac{1}{4}]$ and maximal variance $\vmax < 1$, we prove a universal adjoint-conservation $L^1([0,1])$ lower bound $\ge v_1/(750 M)$ and uniform $H^1$ regularity, paired under RH alone with an explicit dyadic $L^1([0,1])$ pair-correlation ceiling $16.5 / \log T_0$. Third, an unconditional Haar factorization combined with Tao's unconditional logarithmic two-point Chowla theorem yields a zero-exceptional-set Möbius shell energy floor. Conditionally on the pair-correlation and boundary-jump realization hypothesis (Definition~\ref{def:realization}), composing these estimates rules out spectral realizations across all large block lengths.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-Montgomery's pair-correlation theorem \cite{Montgomery1973} and its unconditional quantitative refinement by Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} determine the pair-correlation form factor $F(\alpha)$ of nontrivial zeros of the Riemann zeta-function $\zeta(s)$ on the sub-horizon frequency band $|\alpha| \le 1$, where $F(\alpha) \approx |\alpha|$ matches the Gaussian Unitary Ensemble (GUE). Beyond $|\alpha| = 1$, however, the pair correlation of zeros remains open, and structured zero-spacing models---notably the Alternative Hypothesis of half-integer normalized zero spacings \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2025,CarneiroChandeeChirreMilinovich2022}---motivate testing how far rigid or block-wise phase-shifted lattice models can mimic GUE statistics on $[0,1]$ without violating known analytic constraints on $\zeta(s)$.
-
-A central obstacle to ruling out block-phase lattice models of length $M$ under the Riemann Hypothesis (RH) alone is the lack of unconditional bounds on negative moments of $\zeta(s)$ near the critical line and of $\zeta'(\rho)$ at nontrivial zeros $\rho = \frac{1}{2} + i\gamma$. Gonek \cite{Gonek1989} and Hejhal \cite{Hejhal1989} independently conjectured that for small $k > 0$ (originally proposed for all real $k$),
+Controlling negative moments of the Riemann zeta-function $\zeta(s)$ near the critical line and of $\zeta'(\rho)$ at nontrivial zeros $\rho = \frac{1}{2} + i\gamma$ is a central open problem in analytic number theory. Gonek \cite{Gonek1989} and Hejhal \cite{Hejhal1989} independently conjectured that for small $k > 0$ (originally proposed for all real $k$),
 \begin{equation}\label{eq:gh-conj}
   J_{-k}(T_0) := \sum_{T_0 < \gamma \le 2T_0} |\zeta'(\rho)|^{-2k} \;\asymp\; T_0 (\log T_0)^{(k-1)^2},
 \end{equation}
@@ -90,9 +88,17 @@ and random-matrix heuristics predict the shifted continuous analogue
 \begin{equation}\label{eq:ineg-conj}
   I_{-k}(\alpha, T_0) := \frac{1}{T_0} \int_{T_0}^{2T_0} \bigl|\zeta(\tfrac{1}{2} + \alpha + it)\bigr|^{-2k}\,dt \;\ll_{k}\; \min\!\left(\log T_0, \frac{1}{\alpha}\right)^{k^2}
 \end{equation}
-for $\alpha \gg (\log T_0)^{-1}$. Subsequent random-matrix work of Hughes, Keating, and O'Connell \cite{HughesKeatingOConnell2000} revealed a phase transition at $k = \frac{3}{2}$: for actual zeros of $\zeta(s)$ under GUE statistics, arbitrarily close zero pairs are expected to make \eqref{eq:gh-conj} fail for $k \ge \frac{3}{2}$. Recent work of Bui, Florea, and Milinovich \cite{BuiFloreaMilinovich2024} and Bui, Florea, and Heycock \cite{BuiFloreaHeycock2026} established upper bounds on $J_{-k}$ and $I_{-k}$ under RH using Carneiro--Chandee extremal majorants \cite{CarneiroChandee2011,CarneiroChandeeMilinovich2013}, showing how spacing repulsion controls small values of $|\zeta|$ and $|\zeta'|$.
+for $\alpha \gg (\log T_0)^{-1}$. Subsequent random-matrix work of Hughes, Keating, and O'Connell \cite{HughesKeatingOConnell2000} revealed a phase transition at $k = \frac{3}{2}$: for actual zeros of $\zeta(s)$ under Gaussian Unitary Ensemble (GUE) statistics, arbitrarily close zero pairs are expected to make \eqref{eq:gh-conj} fail for $k \ge \frac{3}{2}$. Recent work of Bui, Florea, and Milinovich \cite{BuiFloreaMilinovich2024} and Bui, Florea, and Heycock \cite{BuiFloreaHeycock2026} established conditional upper bounds on $J_{-k}$ and $I_{-k}$ under the Riemann Hypothesis (RH) using Carneiro--Chandee extremal majorants \cite{CarneiroChandee2011,CarneiroChandeeMilinovich2013}, showing how zero repulsion controls small values of $|\zeta|$ and $|\zeta'|$.
 
-In this paper we study zeros obeying a uniform simple-zero spacing lower bound (a $\dgap$-hard-gap hypothesis) for a fixed $\dgap \in (0,\frac{1}{2}]$. While conjecturally false for true GUE zeros, this hypothesis is satisfied by rigid and Alternative-Hypothesis-type spacing models (such as half-integer spacing $\dgap = \frac{1}{2}$) and isolates well-spaced zero subfamilies. We show that \emph{any} fixed $\dgap \in (0,\frac{1}{2}]$ suffices under RH to recover the exact conjectured order in both \eqref{eq:gh-conj} and \eqref{eq:ineg-conj} for \emph{every} $k > 0$, and that composing this analytic input with a quantitative RH sub-horizon $L^1([0,1])$ pair-correlation ceiling, an adjoint-conservation lower bound, a periodic Fej\'er-comb cut-sum bound, and a zero-exceptional-set Möbius shell energy floor rules out uncorrelated block-phase spectral realizations (Definition~\ref{def:realization}) uniformly across all large block lengths $M$. As a companion application of Montgomery's subharmonic-disk method \cite{Montgomery1971} to our uniform negative-moment bound, Proposition~\ref{prop:disk} in Section~\ref{sec:disk} records a geometry-free adversarial-boundary cap for arbitrary (non-periodic) well-spaced cut sets. All main results in this manuscript have been formally machine-checked end-to-end from standard Mathlib definitions in Lean~4; the complete formalization, proof-free specifications, and 65-/218-digit FLINT/Arb numerical verification suite are available at \url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1} and archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}.
+In parallel, Montgomery's pair-correlation theorem \cite{Montgomery1973} and its unconditional quantitative refinement by Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024} determine the pair-correlation form factor $F(\alpha)$ of nontrivial zeros on the sub-horizon band $|\alpha| \le 1$, where $F(\alpha) \approx |\alpha|$ matches GUE. Beyond $|\alpha| = 1$, pair correlation remains open, and structured zero-spacing models---notably the Alternative Hypothesis of half-integer normalized spacings \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2025,CarneiroChandeeChirreMilinovich2022}---motivate studying block-wise phase-shifted lattice operators $\mathcal{L}_M$ on $[0,1]$ and asking how rigid zero spacing interacts with analytic constraints on $\zeta(s)$.
+
+The permanent analytic centerpieces of this paper are three self-contained results, proved directly from RH (and, where indicated, a uniform $\dgap$-hard-gap spacing lower bound for fixed $\dgap \in (0,\frac{1}{2}]$, which holds for rigid and Alternative-Hypothesis-type spacing models even though it is conjecturally false for true GUE zeros):
+\begin{itemize}
+  \item \textbf{Golden-ratio weight-unitarity and arbitrary-$k$ hard-gap Gonek--Hejhal bounds (Theorem~\ref{thm:gonek}, Propositions~\ref{prop:disk} and \ref{prop:comb-littlewood}):} We identify the exact golden-ratio threshold $\lunit = 2\log\varphi$ ($\dcrit = 1/\sqrt{5}$) where the right derivative $w'_\lambda(0^+)$ of the Carneiro--Chandee weight vanishes, prove global weight-unitarity $e^{Au} w_{A + \lunit}(u) \le 1$, and deduce upper bounds of the conjectured order in both \eqref{eq:gh-conj} and \eqref{eq:ineg-conj} for \emph{every} $k > 0$ (and uniformly on $k \in [1,2]$), together with periodic Fej\'er-comb cut-sum bounds (Proposition~\ref{prop:comb-littlewood}) and a companion subharmonic-disk cap via Montgomery's method \cite{Montgomery1971} (Proposition~\ref{prop:disk}).
+  \item \textbf{Universal block-phase adjoint conservation and RH pair-correlation ceiling (Theorems~\ref{thm:adjoint} and \ref{thm:rs2}):} For every uncorrelated block-phase operator with phase support in $[-\frac{1}{4},\frac{1}{4}]$ and maximal variance $\vmax < 1$, exact adjoint conservation forces a universal $L^1([0,1])$ discrepancy lower bound $\ge v_1/(750 M)$ and uniform $H^1$ regularity (Theorem~\ref{thm:adjoint}), complemented under RH alone by an explicit dyadic sub-horizon $L^1([0,1])$ pair-correlation ceiling $16.5 / \log T_0$ (Theorem~\ref{thm:rs2}).
+  \item \textbf{Zero-exceptional-set Möbius shell energy floor (Theorem~\ref{thm:shell}):} Combining an unconditional exact Haar factorization with Tao's unconditional logarithmic two-point Chowla cancellation \cite[Corollary~1.5]{Tao2016} (formalized under RH from Mathlib in Lemma~\ref{lem:tao-known} solely to avoid external axioms) gives uniform pointwise lower bounds on dyadic Möbius shell energies in every sufficiently large logarithmic window.
+\end{itemize}
+As a \emph{conditional spectral-realization application} (Theorem~\ref{thm:closure}), composing these analytic theorems rules out any spectral realization obeying the explicit two-conjunct bridge predicate of Definition~\ref{def:realization} uniformly across all large block lengths $M$. We emphasize that Definition~\ref{def:realization}(2) assumes an analytic Perron boundary-jump decomposition for the Möbius shell energy whose rigorous derivation from a microscopic zero model remains open; accordingly, Theorem~\ref{thm:closure} is a conditional obstruction rather than an unconditional refutation of uncorrelated block-phase models. All numbered results have been formally machine-checked end-to-end from standard Mathlib definitions in Lean~4; the complete formalization, proof-free specifications, and 65-/218-digit FLINT/Arb numerical verification suite are available at \url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1}, archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}, and indexed in the Palomar Registry at \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1}{\texttt{PALOMAR-2026-12-10-000026}}.
 
 \subsection{Core Definitions}
 
@@ -152,7 +158,7 @@ and the effective seam constant (combining Theorems~\ref{thm:rs2} and \ref{thm:a
 \end{equation}
 For $\psi \in C(\T_2;\R)$, define its CUE pairing $\langle \psi, F_{\mathrm{CUE}}\rangle := \frac{1}{2}\psi(0) + \int_0^1 \alpha \psi(\alpha)\,d\alpha$. For an uncorrelated block-phase model $m$ and $M > 0$, because $\|T\|_{L^2} := \|(I - K_{2M})M_{v_1}\|_{L^2 \to L^2} \le \vmax < 1$, the Neumann series $\psi_{\mathrm{ex}} := \sum_{j=0}^\infty T^j \mathbf{1}$ (convergent in $L^2(\T_2)$) uniquely solves $\mathcal{L}_M^* \psi_{\mathrm{ex}} = \mathbf{1}$; normalizing by $c_{\mathrm{norm}} := \|\psi_{\mathrm{ex}}\|_\infty^{-1}$ yields the dual witness $\psi^* := c_{\mathrm{norm}} \psi_{\mathrm{ex}} \in H^1(\T_2)$ with $\|\psi^*\|_\infty = 1$.
 
-To keep the boundary between pure theorems about $\zeta(s)$ and model-bridge hypotheses completely transparent, we isolate the exact observable bridge linking a block-phase model to $\zeta(s)$. Heuristically, on a dyadic window $[T_0, 2T_0]$, if the zeros of $\zeta(s)$ are partitioned into blocks of length $M$ with independent phase shifts $\theta_b \sim \nu$, then shifting the Perron contour for the dyadic Möbius shell $\Sigma_{\mathrm{shell}}(X_1, 2X_1, t) = \sum_{X_1 < n \le 2X_1} \mu(n) n^{-1/2 - it}$ across the critical line via $\zeta(s)^{-1}$ yields destructive interference inside each rigid half-integer lattice block (where $e^{2\pi i \gamma_n \cdot 2}$ is constant per block) up to a sub-asymptotic Perron tail $O(1/\log_2 T_0)$, leaving boundary jumps concentrated near the block-cut ordinates $t_b = b\Delta_M$ weighted by the phase-jump variance $J_{\mathrm{var}}(m) = \mathbb{E}[|e^{4\pi i\theta_2} - e^{4\pi i\theta_1}|^2]$ and the horizontal contour integral $A_{\mathrm{cut}}$ of $|\zeta(\frac{1}{2}+\alpha+i\tau)|^{-1}$ damped by the Perron decay factor $(\log T_0)^{-\gamma_{\mathrm{cut}}\alpha}$. Definition~\ref{def:realization} formalizes this heuristic as an explicit two-conjunct realization hypothesis so that every analytic theorem about $\zeta(s)$ and $\mu(n)$ remains strictly separate from model-specific assumptions.
+To keep the boundary between pure theorems about $\zeta(s)$ and model-bridge hypotheses completely transparent, we isolate the exact observable bridge used in our conditional spectral-realization application (Theorem~\ref{thm:closure}). Heuristically, on a dyadic window $[T_0, 2T_0]$, if the zeros of $\zeta(s)$ are partitioned into blocks of length $M$ with independent phase shifts $\theta_b \sim \nu$, then shifting the Perron contour for the dyadic Möbius shell $\Sigma_{\mathrm{shell}}(X_1, 2X_1, t) = \sum_{X_1 < n \le 2X_1} \mu(n) n^{-1/2 - it}$ across the critical line via $\zeta(s)^{-1}$ suggests destructive interference inside each rigid half-integer lattice block up to a sub-asymptotic Perron tail $O(1/\log_2 T_0)$, leaving boundary jumps concentrated near the block-cut ordinates $t_b = b\Delta_M$ weighted by the phase-jump variance $J_{\mathrm{var}}(m) = \mathbb{E}[|e^{4\pi i\theta_2} - e^{4\pi i\theta_1}|^2]$ and the horizontal contour integral $A_{\mathrm{cut}}$ of $|\zeta(\frac{1}{2}+\alpha+i\tau)|^{-1}$ damped by the Perron decay factor $(\log T_0)^{-\gamma_{\mathrm{cut}}\alpha}$. Proving this boundary-jump bound rigorously from a microscopic zero model remains open; Definition~\ref{def:realization} records it explicitly as a strong assumed hypothesis alongside pair-correlation matching so that every analytic theorem about $\zeta(s)$, $\mu(n)$, and $\mathcal{L}_M$ remains strictly separate from model-specific assumptions.
 
 For $T_0 > e^e$, $M \ge 1$, $\gamma_{\mathrm{cut}} > 0$, and $c_0 \ge 1$, set $L_{T_0} := \log(T_0/(2\pi))$, $\Delta_M := 2\pi M / L_{T_0}$, $\eta_{\mathrm{cut}} := \pi / L_{T_0}$, and $\mathcal{B}(M, T_0) := \{b \in \N_{\ge 1} : T_0 < b\Delta_M \le 2T_0\}$. Define the dyadic Möbius shell Dirichlet polynomial
 \begin{equation}\label{eq:shell-poly}
@@ -179,7 +185,7 @@ Given an uncorrelated block-phase model $m$, parameters $\dgap \in (0,\frac{1}{2
   \[
     \int_0^1 \bigl|F_Y(\alpha) - F_{Y,\mathrm{dyad}}(T_0, \alpha)\bigr|\,d\alpha \;\le\; \bigl(1 - \beta(T_0, T_0)^{-2}\bigr) + \frac{(\frac{3}{4} + \log 2) L_{\mathrm{lip}}}{\log T_0}.
   \]
-  (Note that the proof of Corollary~\ref{cor:M-forced} uses this inequality solely after pairing against $\psi^*$; stating the $L^1$ form matches the Lean specification directly.)
+  (Corollary~\ref{cor:M-forced} combines this $L^1([0,1])$ discrepancy bound directly with Theorems~\ref{thm:rs2} and \ref{thm:adjoint} via the $L^1([0,1])$ triangle inequality, matching the Lean specification directly.)
   \item \emph{(Boundary-jump decomposition)} The unweighted dyadic Möbius shell energy obeys
   \[
     E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\le\; C_{\mathrm{br}}\, E_{\mathrm{cut}}(m, \dgap, \gamma_{\mathrm{cut}}, M, T_0) + \frac{C_{\mathrm{err}}}{\log_2 T_0}.
@@ -187,7 +193,7 @@ Given an uncorrelated block-phase model $m$, parameters $\dgap \in (0,\frac{1}{2
 \end{enumerate}
 \end{definition}
 
-Definition~\ref{def:realization} contains zero hidden analytic theorems about $\zeta(s)$: every statement about $\zeta(s)$, $\zeta'(\rho)$, and $\mu(n)$ in Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:shell}, and Proposition~\ref{prop:disk} below is proved directly from RH (and Definition~\ref{def:hardgap} where stated).
+Definition~\ref{def:realization} is never invoked in Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, \ref{thm:shell}, or Propositions~\ref{prop:disk} and \ref{prop:comb-littlewood}: every statement about $\zeta(s)$, $\zeta'(\rho)$, $\mu(n)$, and $\mathcal{L}_M$ in those results is proved directly from RH (and Definition~\ref{def:hardgap} where stated). Only Corollary~\ref{cor:M-forced} and the conditional spectral-realization application in Theorem~\ref{thm:closure} assume Definition~\ref{def:realization}.
 
 \subsection{Main Theorems}
 
@@ -222,28 +228,28 @@ Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model (Definition~\ref{def
 
 Our third theorem is a standalone analytic result in the theory of $\zeta(s)$: it identifies the exact golden-ratio weight-unitarity threshold for the Carneiro--Chandee prime-sum weight and proves the conjectured Gonek--Hejhal order for both continuous and discrete negative moments under RH and any fixed $\dgap \in (0,\frac{1}{2}]$.
 
-Recall the Carneiro--Chandee weight \cite{CarneiroChandee2011,BuiFloreaHeycock2026} for $\lambda > 0$ and $u \in (0,1]$:
+Recall the Carneiro--Chandee weight \cite{CarneiroChandee2011,BuiFloreaHeycock2026} for $\lambda > 0$ and $u \in (0,1]$, extended continuously to $u = 0$ by $w_\lambda(0) := \lim_{u \to 0^+} w_\lambda(u) = 1$:
 \begin{equation}\label{eq:cc-weight}
-  w_\lambda(u) \;:=\; u e^{-\lambda u}\sum_{j=0}^{\infty} (j+1) e^{-\lambda j}\!\left(\frac{1}{u+j} - \frac{e^{-2\lambda(1-u)}}{j+2-u}\right),
+  w_\lambda(u) \;:=\; u e^{-\lambda u}\sum_{j=0}^{\infty} (j+1) e^{-\lambda j}\!\left(\frac{1}{u+j} - \frac{e^{-2\lambda(1-u)}}{j+2-u}\right) \qquad (u \in (0,1]), \qquad w_\lambda(0) := 1,
 \end{equation}
 and for $\dgap \in (0,\frac{1}{2}]$ set $\kappa(\dgap) := (1-\dgap)/(2\dgap)$ and
 \begin{equation}\label{eq:C2-def}
   C_2(\lambda; \dgap) \;:=\; \kappa(\dgap)\lambda + \log\!\left(\frac{1}{1 - e^{-\lambda}}\right), \qquad \lambda_*(\dgap) \;:=\; \log\!\left(\frac{1 + \dgap}{1 - \dgap}\right).
 \end{equation}
 
-\begin{theorem}[Golden-ratio weight-unitarity and sharp hard-gap Gonek--Hejhal moments]\label{thm:gonek}
+\begin{theorem}[Golden-ratio weight-unitarity and hard-gap Gonek--Hejhal negative-moment upper bounds]\label{thm:gonek}
 Set $\lunit := 2\log\varphi$.
 \begin{enumerate}
-  \item \emph{(Exact golden-ratio threshold and global weight-unitarity)} For every $\lambda > 0$, the right derivative $w'_\lambda(0^+) = \log\bigl(e^{-\lambda}/(1 - e^{-\lambda})^2\bigr)$ vanishes at $\lambda = \lunit$; and for \emph{all} $A \ge 0$ and $u \in (0,1]$,
+  \item \emph{(Exact golden-ratio threshold and global weight-unitarity)} For every $\lambda > 0$, the right derivative $w'_\lambda(0^+) := \lim_{u \to 0^+} (w_\lambda(u) - 1)/u = \log\bigl(e^{-\lambda}/(1 - e^{-\lambda})^2\bigr)$ vanishes at $\lambda = \lunit$; and for \emph{all} $A \ge 0$ and $u \in (0,1]$,
   \begin{equation}\label{eq:unitarity}
     e^{Au}\, w_{A + \lunit}(u) \;\le\; 1.
   \end{equation}
-  \item \emph{(Sharp continuous negative moments, pointwise and uniform on $[1,2]$)} For every $\dgap \in (0,\frac{1}{2}]$, $k > 0$, and $c > 0$, there exists $C_k > 0$ such that for all $T_0 \ge e^{e^2}+1$ and $c/\log T_0 \le \alpha \le \frac{1}{2}$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$,
+  \item \emph{(Continuous negative-moment upper bounds, pointwise and uniform on $[1,2]$)} For every $\dgap \in (0,\frac{1}{2}]$, $k > 0$, and $c > 0$, there exists $C_k > 0$ such that for all $T_0 \ge e^{e^2}+1$ and $c/\log T_0 \le \alpha \le \frac{1}{2}$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$,
   \begin{equation}\label{eq:Ineg-thm}
     I_{-k}(\alpha, T_0) \;\le\; C_k\,\min\!\left(\log T_0, \frac{1}{\alpha}\right)^{k^2}.
   \end{equation}
   Furthermore, there exists a single constant $C_{\mathrm{unif}}(\dgap, c) > 0$ for which \eqref{eq:Ineg-thm} holds uniformly over all $k \in [1,2]$.
-  \item \emph{(Sharp discrete Gonek--Hejhal moments)} There exists $T_J > e^{e^2}$ such that for every $\dgap \in (0,\frac{1}{2}]$ and every $k > 0$, there exists $C_k > 0$ such that for all $T_0 \ge T_J$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$,
+  \item \emph{(Discrete Gonek--Hejhal negative-moment upper bounds)} There exists $T_J > e^{e^2}$ such that for every $\dgap \in (0,\frac{1}{2}]$ and every $k > 0$, there exists $C_k > 0$ such that for all $T_0 \ge T_J$, under RH and $\dgap$-hard-gap on $[T_0/2, 3T_0]$,
   \begin{equation}\label{eq:Jneg-thm}
     J_{-k}(T_0) \;\le\; C_k\, T_0 (\log T_0)^{(k-1)^2}.
   \end{equation}
@@ -252,7 +258,7 @@ Set $\lunit := 2\log\varphi$.
 
 A short calculation shows that the unconstrained minimizer $\lambda_*(\dgap)$ of $C_2(\cdot;\dgap)$ crosses $\lunit = 2\log\varphi \approx 0.962424$ precisely at $\dcrit := 1/\sqrt{5} \approx 0.447214$, below which $w_{\lambda_*}(u)$ exceeds $1$ near $u = 0^+$ (for instance, in 65-digit FLINT/Arb arithmetic, $w_{\lunit - 10^{-3}}(10^{-3}) > 1.0000005$) and inflates the prime-sum variance beyond Harper's $k^2$ threshold. Pinning $\lambda$ at $\lunit$ eliminates this blow-up globally via \eqref{eq:unitarity} while simplifying $C_2(\lunit;\dgap)$ directly to $(\log\varphi)/\dgap$.
 
-Our fourth theorem extracts a zero-exceptional-set lower bound for the dyadic Möbius shell energies \eqref{eq:Eshell-unw}--\eqref{eq:Eshell-sm} by pairing an exact Haar factorization \eqref{eq:haar-factor} with Tao's unconditional logarithmic two-point Chowla cancellation \cite[Corollary~1.5]{Tao2016}. Both ingredients are unconditional mathematical theorems (with exact asymptotic Haar average $\frac{6}{\pi^2}\log 2 \approx 0.4214$); RH appears in the hypothesis below solely because our self-contained Lean~4 formalization proves Tao's input under RH from Mathlib (Lemma~\ref{lem:tao-known}) rather than axiomatizing \cite{Tao2016}, and our elementary sieve lower bound $\frac{1}{9}$ is conservative relative to $\frac{6}{\pi^2}\log 2$ while sufficing identically for Theorem~\ref{thm:closure}.
+Our fourth theorem extracts a zero-exceptional-set lower bound for the dyadic Möbius shell energies \eqref{eq:Eshell-unw}--\eqref{eq:Eshell-sm} by pairing an exact Haar factorization \eqref{eq:haar-factor} with Tao's unconditional logarithmic two-point Chowla cancellation \cite[Corollary~1.5]{Tao2016}. Mathematically, both ingredients---and therefore the lower bounds \eqref{eq:shell-haar}--\eqref{eq:shell-floor}, indeed with the exact asymptotic Haar average $\frac{6}{\pi^2}\log 2 \approx 0.4214$---are \emph{unconditional} theorems (requiring neither RH nor any zero-spacing hypothesis). We state Theorem~\ref{thm:shell} with the hypothesis ``Assume RH'' solely to match our self-contained Lean~4 specification 1-to-1, where Tao's input is proved from Mathlib under RH (Lemma~\ref{lem:tao-known}) rather than axiomatized; substituting Tao's unconditional \cite[Corollary~1.5]{Tao2016} for Lemma~\ref{lem:tao-known} in the proof of Section~\ref{sec:closure} removes RH verbatim.
 
 \begin{theorem}[Zero-exceptional-set Haar-averaged Möbius shell energy floor]\label{thm:shell}
 Assume RH. For every $c_0 \ge 1$, there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_0 \ge 16$ such that for all $X \ge X_0$, the Haar-averaged smooth shell energy satisfies
@@ -263,10 +269,11 @@ and consequently there exists $T_0 \in [X/\omega, X]$ with
 \begin{equation}\label{eq:shell-floor}
   E_{\mathrm{shell}}^{\mathrm{sm}}(c_0, T_0) \;\ge\; \frac{1}{10} \qquad \text{and} \qquad E_{\mathrm{shell}}^{\mathrm{unw}}(c_0, T_0) \;\ge\; \frac{1}{20}.
 \end{equation}
+(Unconditionally, the same bounds \eqref{eq:shell-haar}--\eqref{eq:shell-floor} hold without assuming RH upon invoking Tao's unconditional \cite[Corollary~1.5]{Tao2016} in place of Lemma~\ref{lem:tao-known}.)
 \end{theorem}
 
-Finally, composing Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, and \ref{thm:shell} with the periodic Fej\'er-comb cut-sum bound of Proposition~\ref{prop:comb-littlewood} across the three exhaustive regimes $M < \ceff(m) v_1 \log T_0$, $\ceff(m) v_1 \log T_0 \le M \le T_0^{3/20}$, and $M > T_0^{3/20}$ yields our headline closure theorem:
-\begin{theorem}[Gap-free closure of uncorrelated block-phase spectral realizations]\label{thm:closure}
+Finally, as a conditional spectral-realization application, composing Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, and \ref{thm:shell} with the periodic Fej\'er-comb cut-sum bound of Proposition~\ref{prop:comb-littlewood} across the three exhaustive regimes $M < \ceff(m) v_1 \log T_0$, $\ceff(m) v_1 \log T_0 \le M \le T_0^{3/20}$, and $M > T_0^{3/20}$ yields the following conditional obstruction:
+\begin{theorem}[Conditional spectral-realization obstruction for uncorrelated block-phase models]\label{thm:closure}
 Assume RH. Let $m = (\nu, \vmax)$ be an uncorrelated block-phase model, and let $\dgap \in (0,\frac{1}{2}]$, $\gamma_{\mathrm{cut}} > 0$, $c_0 \ge 1$, $C_{\mathrm{br}} > 0$, and $C_{\mathrm{err}} \in \R$. Then there exists $\omega_0 \ge 4$ such that for every $\omega \ge \omega_0$ there exists $X_{\mathrm{eff}} \ge 16$ such that for every $X \ge X_{\mathrm{eff}}$ and every $M \ge M_{0,\mathrm{margin}}(\vmax)$ uniformly, it is impossible that both the $\dgap$-hard-gap condition on $[T_0/2, 3T_0]$ and an uncorrelated block-phase spectral realization with constants $(C_{\mathrm{br}}, C_{\mathrm{err}})$ (Definition~\ref{def:realization}) hold for all $T_0 \in [X/\omega, X]$.
 \end{theorem}
 
@@ -295,7 +302,7 @@ Möbius shell floor ($E_{\mathrm{shell}}^{\mathrm{sm}}$ / $E_{\mathrm{shell}}^{\
 
 \section{Sub-Horizon \texorpdfstring{$L^1([0,1])$}{L1([0,1])} Pair-Correlation Bound}\label{sec:rs2}
 
-We prove Theorem~\ref{thm:rs2} as a quantitative RH specialization of Montgomery \cite{Montgomery1973}, Montgomery--Vaughan \cite{MontgomeryVaughan1974}, and the dyadic explicit formula of Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024}, combining a Mellin contour analysis of the diagonal prime sum $D(x)$ with the ported Montgomery--Vaughan mean-value inequality (\texttt{MVDiag 13}, Table~B of \texttt{lean/INDEX.md}).
+We prove Theorem~\ref{thm:rs2} as a quantitative RH specialization of Montgomery \cite{Montgomery1973}, Montgomery--Vaughan \cite{MontgomeryVaughan1974}, and the dyadic explicit formula of Baluyot, Goldston, Suriajaya, and Turnage-\allowbreak Butterbaugh \cite{BaluyotGoldstonSuriajayaTurnageButterbaugh2024}. Our argument combines a Mellin contour analysis of the diagonal prime sum $D(x)$ with the ported Montgomery--Vaughan mean-value inequality (\texttt{MVDiag 13}, Table~B of \path{lean/INDEX.md}).
 
 Set for $x \ge 1$ and $t \in \R$ the prime-power Dirichlet sum
 \begin{equation}\label{eq:S-and-D}
@@ -408,15 +415,15 @@ For the atomic term, Parseval's identity gives $\int_0^1 \psi^*(\alpha) v_1(\alp
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:adjoint}]
-First we establish the uniform $L^2$, $L^\infty$, and $H^1$ bounds on $\eta = \psi_{\mathrm{ex}} - \mathbf{1}$ driving parts~(1)--(2). Because $\eta = (I - T)^{-1}(I - K_{2M})v_1$ and $(1 - w_k^{\mathrm{Fej}})^2 \le \min(1, |k|/(2M))^2$, Fourier decay of $v_1 \in H^1(\T_2)$ yields for \emph{all} $M \ge 1$ the explicit $L^2$ and $H^1$ estimates $\|\eta\|_{L^2} \le \frac{v_1}{(1-\vmax) M}$ and $\|D\eta\|_{L^2} \le \frac{11 v_1}{(1-\vmax)^2 \sqrt{M}}$ (from applying $(I - (I - K_{2M}^{\mathrm{odd}})M_{v_1})^{-1}$ to \eqref{eq:eta-deriv}). By the sharp one-dimensional Sobolev/Gagliardo--Nirenberg interpolation $\|\eta\|_\infty \le \sqrt{2}\,\|\eta\|_{L^2}^{1/2}\|D\eta\|_{L^2}^{1/2}$ (since $\hat\eta(0) = 0$ and $\sqrt{22} < 5$), we obtain
+First we establish the uniform $L^2$, $L^\infty$, and $H^1$ bounds on $\eta = \psi_{\mathrm{ex}} - \mathbf{1}$ driving parts~(1)--(2). Because $\eta = (I - T)^{-1}(I - K_{2M})v_1$ and $(1 - w_k^{\mathrm{Fej}})^2 \le \min(1, |k|/(2M))^2$, Fourier decay of $v_1 \in H^1(\T_2)$ yields for \emph{all} $M \ge 1$ the explicit $L^2$ and $H^1$ estimates $\|\eta\|_{L^2} \le \frac{v_1}{(1-\vmax) M}$ and $\|D\eta\|_{L^2} \le \frac{11 v_1}{(1-\vmax)^2 \sqrt{M}}$ (from applying $(I - (I - K_{2M}^{\mathrm{odd}})M_{v_1})^{-1}$ to \eqref{eq:eta-deriv}). By the one-dimensional Sobolev/Gagliardo--Nirenberg interpolation $\|\eta\|_\infty \le \sqrt{2}\,\|\eta\|_{L^2}^{1/2}\|D\eta\|_{L^2}^{1/2}$ (since $\hat\eta(0) = 0$ and $\sqrt{22} < 5$), we obtain
 \begin{equation}\label{eq:eta-linf-allM}
   \|\eta\|_\infty \;\le\; \frac{5 v_1}{(1 - \vmax)^2 M^{3/4}} \qquad (\forall M \ge 1).
 \end{equation}
-For part~(2), rearranging \eqref{eq:eta-deriv} pointwise as
+For part~(2), for $M \ge \max(1, (1-\vmax)^{-2})$ the quadratic term in \eqref{eq:eta-deriv} sharpens the $H^1$ bound to $\|D\eta\|_{L^2} \le \frac{11 v_1}{(1-\vmax)\sqrt{M}}$. Rearranging \eqref{eq:eta-deriv} pointwise via $D(v_1 \eta) = v_1' \eta + v_1 D\eta$ as
 \[
-  (1 - v_1) D\eta \;=\; D\bigl((I - K_{2M})v_1\bigr) + (I - K_{2M}^{\mathrm{odd}})(v_1' \eta) - K_{2M}^{\mathrm{odd}}\bigl(D(v_1 \eta)\bigr),
+  (1 - v_1) D\eta \;=\; D\bigl((I - K_{2M})v_1\bigr) + v_1' \eta - K_{2M}^{\mathrm{odd}}\bigl(D(v_1 \eta)\bigr),
 \]
-using the $L^1$-unitarity of the Fej\'er kernel to bound $\|D((I - K_{2M})v_1)\|_\infty \le 2\|v_1'\|_\infty$ and Bernstein's inequality $\|K_{2M}^{\mathrm{odd}} g\|_\infty \le \sqrt{2M}\,\|g\|_{L^2}$ on the band-limited term $K_{2M}^{\mathrm{odd}}(D(v_1 \eta))$ (where $\sqrt{2M} \cdot \|D\eta\|_{L^2}$ cancels $\sqrt{M}$ identically!), and dividing by $1 - v_1 \ge 1 - \vmax$ yields $|(D\psi^*)(t)| \le 63 v_1 / (1-\vmax)^2$ a.e.\ for all $M \ge \max(1, (1-\vmax)^{-2})$ (using $M \ge (1-\vmax)^{-2}$ to control the quadratic cross-term $\|v_1' \eta\|_\infty$).
+splitting $K_{2M}^{\mathrm{odd}} v_1'$ at the integer-degree Fej\'er kernel $K_{\lfloor 2M\rfloor/2}^{\mathrm{odd}}$ (which is $L^1$-unitary) plus a $\pi v_1/M$ remainder to bound $\|D((I - K_{2M})v_1)\|_\infty \le 2\|v_1'\|_\infty + \pi v_1/M$, applying Bernstein's inequality $\|K_{2M}^{\mathrm{odd}} g\|_\infty \le \sqrt{2M}\,\|g\|_{L^2}$ to $K_{2M}^{\mathrm{odd}}(D(v_1 \eta))$ (where $\sqrt{2M} \cdot \|D\eta\|_{L^2}$ cancels $\sqrt{M}$ identically and stays $O(v_1/(1-\vmax))$), and dividing by $1 - v_1 \ge 1 - \vmax$ (with $c_{\mathrm{norm}} \le 1$) yields $|(D\psi^*)(t)| \le 63 v_1 / (1-\vmax)^2$ a.e.\ for all $M \ge \max(1, (1-\vmax)^{-2})$.
 
 To prove part~(1), write
 \[
@@ -434,7 +441,7 @@ with an explicit universal constant $c_{\mathrm{univ}} > 1/250$. Three canonical
 \[
   1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \;\ge\; \left(c_{\mathrm{univ}} - \frac{20 v_1}{(1-\vmax)^2\sqrt{M}}\right)\frac{v_1}{M} \qquad (\forall M \ge 1).
 \]
-For $M \ge M_{0,\mathrm{margin}}(\vmax)$ we have $\sqrt{M} \ge 10000/(1-\vmax)^2$, so the error term is at most $1/500$ while $c_{\mathrm{univ}} > 1/250$, giving $1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \ge \frac{1}{500} v_1/M$, and $M \ge M_{0,\mathrm{pos}}(\vmax)$ ensures by \eqref{eq:eta-linf-allM} that $\|\eta\|_\infty \le \frac{1}{2}$, hence $c_{\mathrm{norm}} = (1 + \|\eta\|_\infty)^{-1} \ge \frac{2}{3}$. Multiplying by $c_{\mathrm{norm}}$ gives $c_{\mathrm{norm}} - \langle \psi^*, F_{\mathrm{CUE}}\rangle \ge \frac{2}{3}\cdot\frac{1}{500}\frac{v_1}{M} = \frac{1}{750}\frac{v_1}{M}$, and \eqref{eq:l1-duality} yields \eqref{eq:adj-lower}. Note that in the small-variance regime $20\vmax/(1-\vmax)^2 \le 1/500$, the exact same estimate and \eqref{eq:eta-linf-allM} already give $\|\eta\|_\infty \le \frac{1}{2000} \le \frac{1}{2}$ and hence \eqref{eq:adj-lower} for \emph{every} $M \ge 1$.
+For $M \ge M_{0,\mathrm{margin}}(\vmax)$ we have $\sqrt{M} \ge 10000/(1-\vmax)^2$, so the error term is at most $1/500$ while $c_{\mathrm{univ}} > 1/250$, giving $1 - \langle \psi_{\mathrm{ex}}, F_{\mathrm{CUE}}\rangle \ge \frac{1}{500} v_1/M$, and $M \ge M_{0,\mathrm{pos}}(\vmax)$ ensures by \eqref{eq:eta-linf-allM} that $\|\eta\|_\infty \le \frac{1}{2}$, hence $c_{\mathrm{norm}} = \|\mathbf{1} + \eta\|_\infty^{-1} \ge (1 + \|\eta\|_\infty)^{-1} \ge \frac{2}{3}$. Multiplying by $c_{\mathrm{norm}}$ gives $c_{\mathrm{norm}} - \langle \psi^*, F_{\mathrm{CUE}}\rangle \ge \frac{2}{3}\cdot\frac{1}{500}\frac{v_1}{M} = \frac{1}{750}\frac{v_1}{M}$, and \eqref{eq:l1-duality} yields \eqref{eq:adj-lower}. Note that in the small-variance regime $20\vmax/(1-\vmax)^2 \le 1/500$, the exact same estimate and \eqref{eq:eta-linf-allM} already give $\|\eta\|_\infty \le \frac{1}{2000} \le \frac{1}{2}$ and hence \eqref{eq:adj-lower} for \emph{every} $M \ge 1$.
 \end{proof}
 
 \begin{remark}[Sharpness of $\vmax < 1$, singular-boundary example, and $1$-dependent barrier]\label{rem:sharpness}
@@ -449,11 +456,11 @@ Both hypotheses in Theorem~\ref{thm:adjoint} are sharp for Neumann inversion of 
 At $M = 2$ below $M_{0,\mathrm{margin}}(\vmax)$, discrete checks on the $8$-point cosine grid ($n_{\mathrm{lat}} = 8$, exact rational LP with zero duality gap in \path{scripts/verify_flint.py}) confirm strictly positive $L^1$ lower bounds $c_{L^1} > 0.022$ for $\mathrm{BH}(0.25)$ and $c_{L^1} > 0.026$ for $\mathrm{Sym3}(0.50)$, lying below their respective $M \to \infty$ limits ($0.034867\ldots$ for $\mathrm{BH}(0.25)$ and $0.048024\ldots$ for $\mathrm{Sym3}(0.50)$) and consistent with the small-variance asymptotic infima $c_{\mathrm{ACUE}}^{\mathrm{BH}} \approx 0.0270$ and $c_{\mathrm{ACUE}}^{\mathrm{Sym3}} \approx 0.0349$.
 \end{remark}
 
-\section{Golden-Ratio Weight-Unitarity and Sharp Hard-Gap Gonek--Hejhal Moments}\label{sec:gonek}
+\section{Golden-Ratio Weight-Unitarity and Hard-Gap Gonek--Hejhal Negative-Moment Upper Bounds}\label{sec:gonek}
 
 We prove Theorem~\ref{thm:gonek} in three steps: (i) an elementary, purely analytic linear envelope establishing global golden-ratio weight-unitarity; (ii) Hadamard vertical shifting combined with Euler's sine product and the Carneiro--Chandee / Bui--Florea--Heycock prime-sum majorant \cite{BuiFloreaHeycock2026}; and (iii) a multi-scale Harper decomposition \cite{Harper2013} coupled with the Landau--Gonek shifted Dirichlet-polynomial mean-value theorem \cite{BuiFloreaMilinovich2024}.
 
-\begin{lemma}[Sharp linear envelope and global golden-ratio weight-unitarity]\label{lem:golden-envelope}
+\begin{lemma}[Exact-slope linear envelope and global golden-ratio weight-unitarity]\label{lem:golden-envelope}
 For every $\lambda > 0$ and $u \in (0,1]$, writing $q := e^{-\lambda} \in (0,1)$, the Carneiro--Chandee weight \eqref{eq:cc-weight} obeys
 \begin{equation}\label{eq:sharp-lin-env}
   e^{\lambda u} w_\lambda(u) \;=\; u \sum_{j=0}^{\infty} (j+1) q^j \!\left(\frac{1}{u+j} - \frac{q^2 e^{2\lambda u}}{j+2-u}\right) \;\le\; 1 + \bigl(-2\log(1-q)\bigr)\,u.
@@ -501,8 +508,9 @@ the following three bounds hold:
   \]
   \item \emph{(Simple zeros)} For every simple zero $\rho = \frac{1}{2} + i\gamma_0$ with $\gamma_0 \in [T_0, 2T_0]$ and $\lambda_0/\log x \le \frac{3}{2}$,
   \[
-    \log\!\left(\frac{L_{\gamma_0}}{|\zeta'(\frac{1}{2}+i\gamma_0)|}\right) \;\le\; -P(x, \lambda_0, \gamma_0) + C_2(\lambda_0;\dgap)\frac{L_{\gamma_0}}{\log x} - \log 2 + C_{\mathrm{maj}}.
+    \log\!\left(\frac{L_{\gamma_0}}{|\zeta'(\frac{1}{2}+i\gamma_0)|}\right) \;\le\; -P(x, \lambda_0, \gamma_0) + C_2(\lambda_0;\dgap)\frac{L_{\gamma_0}}{\log x} - \log 2 + C_{\mathrm{maj}}
   \]
+  (retaining the explicit $-\log 2$ term from $\log\dgap \le -\log 2$ to match the Lean statement verbatim, although it could be absorbed into $C_{\mathrm{maj}}$).
 \end{enumerate}
 \end{lemma}
 
@@ -631,7 +639,7 @@ Since $\theta \le 1$, direct algebra bounds the exponent uniformly by $-e(\lambd
 If $\lambda \le 1$, then $\sqrt{1+\lambda} - 1 = \lambda/(\sqrt{1+\lambda}+1) \ge \frac{2}{5}\lambda$, whence $e(\lambda) \ge \frac{2}{25}\lambda^2 \ge \frac{32}{25}\frac{\log_3 T_0}{\log_2 T_0}$ and $(\log T_0)^{-e(\lambda)} \log_2 T_0 \le (\log_2 T_0)^{-7/25} \to 0$. If $\lambda > 1$, then $e(\lambda) \ge e(1) > \frac{1}{12}$, so $(\log T_0)^{-e(\lambda)}\log_2 T_0 \le (\log T_0)^{-1/12}\log_2 T_0 \to 0$. Combining both branches gives $\mathcal{E}_{\mathrm{bdy}}(B, T_0) < \eps$ uniformly for all $T_0 \ge T_\eps$.
 \end{proof}
 
-\section{Möbius Shell Energy Floor and Unified Closure}\label{sec:closure}
+\section{Möbius Shell Energy Floor and Conditional Spectral-Realization Obstruction}\label{sec:closure}
 
 We first record the classical logarithmic two-point Chowla cancellation of Tao \cite{Tao2016} used as an input to Theorem~\ref{thm:shell}. Tao proved \eqref{eq:log-chowla} unconditionally; to keep our Lean~4 formalization completely self-contained from Mathlib without external axioms, we formalize its RH-conditional specialization (Table~B of \texttt{lean/INDEX.md}).
 
@@ -758,7 +766,7 @@ All three regimes yield a contradiction, completing the proof.
 Three aspects of Theorem~\ref{thm:closure} merit explicit clarification:
 \begin{enumerate}
   \item \emph{Zero exceptional set vs.\ almost-all-scale bounds:} Using Theorem~\ref{thm:shell} (via \cite{Tao2016}) removes any exceptional set of scales $T_0$ and requires no lower bound on the parameter $\gamma_{\mathrm{cut}} > 0$. An alternative route via the quantitative almost-all-scale correlations of Tao and Teräväinen \cite[Theorem~3.1]{TaoTeravainen2026} operates for sufficiently small $\gamma_{\mathrm{cut}}$ outside a sparse exceptional set of scales.
-  \item \emph{Observable-bridge framing:} Theorems~\ref{thm:rs2}, \ref{thm:gonek}, \ref{thm:shell}, and Proposition~\ref{prop:disk} are pure analytic statements about $\zeta(s)$ and $\mu(n)$ with no model-realization predicates. Theorem~\ref{thm:closure} invokes Definition~\ref{def:realization} to bridge a concrete block-phase lattice model to the pair-correlation and Möbius-shell observables, and holds uniformly across all $M \ge M_{0,\mathrm{margin}}(\vmax)$ (whereas the all-$M \ge 1$ small-$\vmax$ observation at the end of Theorem~\ref{thm:adjoint}'s proof applies specifically to the adjoint lower bound).
+  \item \emph{Observable-bridge framing:} Theorems~\ref{thm:rs2}, \ref{thm:adjoint}, \ref{thm:gonek}, \ref{thm:shell}, and Propositions~\ref{prop:disk} and \ref{prop:comb-littlewood} are standalone analytic statements about $\zeta(s)$, $\mu(n)$, and $\mathcal{L}_M$ with no model-realization predicates. Theorem~\ref{thm:closure} is a conditional spectral-realization application that invokes Definition~\ref{def:realization} to bridge a concrete block-phase lattice model to the pair-correlation and Möbius-shell observables, and holds uniformly across all $M \ge M_{0,\mathrm{margin}}(\vmax)$ (whereas the all-$M \ge 1$ small-$\vmax$ observation at the end of Theorem~\ref{thm:adjoint}'s proof applies specifically to the adjoint lower bound). Deriving the boundary-jump energy inequality Definition~\ref{def:realization}(2) directly from a microscopic zero model remains open.
   \item \emph{Open residuals beyond this paper:} Four regimes lie outside Theorem~\ref{thm:closure}: (i) omniscient adaptive (non-periodic) cut locations inside the sub-polynomial strip
   \[
     \ceff v_1 \log T_0 \;\le\; M \;\le\; (\log T_0)\exp\bigl(4\sqrt{\log_2 T_0 \log_3 T_0}\bigr)
@@ -769,7 +777,7 @@ Three aspects of Theorem~\ref{thm:closure} merit explicit clarification:
 
 \section{Formal Verification, Certificate Inventory, and Transparency Disclosure}\label{sec:verify}
 
-The paper's substantive original results (Theorems~\ref{thm:rs2}, \ref{thm:adjoint}--\ref{thm:closure}, Proposition~\ref{prop:disk}, and Proposition~\ref{prop:comb-littlewood}) are exported across five proof-free comparator shards ($10$ declarations in Table~A of \mbox{\path{lean/INDEX.md}}), while known prerequisites formalized from Mathlib for completeness (Lemma~\ref{lem:tao-known}, the ported \texttt{MVDiag 13} bound, and the Carneiro--Chandee / Landau--Gonek inputs) are segregated in Table~B of \mbox{\path{lean/INDEX.md}} and excluded from the comparator novelty count. Every supporting lemma and corollary (Lemmas~\ref{lem:diag-D}, \ref{lem:mv-offdiag}, \ref{lem:adj-duality}, \ref{lem:golden-envelope}, \ref{lem:hardgap-majorant}, \ref{lem:tao-known}, and Corollary~\ref{cor:M-forced}) is likewise formally verified inside the internal proof modules in Lean~4 (\texttt{leanprover/lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \texttt{sorry} in all proof modules and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The repository (\url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}) packages the minimal transitive closure ($353$ library modules: $178$ paper-specific modules plus $175$ minimal Apache-2.0 analytic number theory and operator prerequisites documented in \path{lean/NOTICE}, alongside $13$ top-level specification and verification entrypoints).
+The paper's substantive original results (Theorems~\ref{thm:rs2}, \ref{thm:adjoint}--\ref{thm:closure}, Proposition~\ref{prop:disk}, and Proposition~\ref{prop:comb-littlewood}) are exported across five proof-free comparator shards ($10$ declarations in Table~A of \mbox{\path{lean/INDEX.md}}), while known prerequisites formalized from Mathlib for completeness (Lemma~\ref{lem:tao-known}, the ported \texttt{MVDiag 13} bound, and the Carneiro--Chandee / Landau--Gonek inputs) are segregated in Table~B of \mbox{\path{lean/INDEX.md}} and excluded from the comparator novelty count. Every supporting lemma and corollary (Lemmas~\ref{lem:diag-D}, \ref{lem:mv-offdiag}, \ref{lem:adj-duality}, \ref{lem:golden-envelope}, \ref{lem:hardgap-majorant}, \ref{lem:tao-known}, and Corollary~\ref{cor:M-forced}) is likewise formally verified inside the internal proof modules in Lean~4 (\texttt{leanprover/lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \texttt{sorry} in all proof modules and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The repository (\url{https://github.com/syz51/hardgap-gonek-hejhal-barrier1}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24965521}{\texttt{10.5281/zenodo.24965521}}; Palomar Registry \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1}{\texttt{PALOMAR-2026-12-10-000026}}) packages the minimal transitive closure ($353$ library modules: $178$ paper-specific modules plus $175$ minimal Apache-2.0 analytic number theory and operator prerequisites documented in \path{lean/NOTICE}, alongside $13$ top-level specification and verification entrypoints).
 
 To eliminate trust in any single type checker or custom script, continuous integration verifies the formalization across five independent Lean~4 kernels in three programming languages:
 \begin{enumerate}
@@ -789,7 +797,7 @@ Independent 65- and 218-digit FLINT/Arb ball-arithmetic enclosures (where every 
 \label{tab:certs}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
 \toprule
 Numerical Cross-Check & File & Precision / Scope & Verifier \\
 \midrule

@@ -7,12 +7,13 @@ import HardGapBarrier1.S4_BridgeDefs
 import Mathlib.Tactic
 
 /-!
-# Proof-Free Specification — Shard 5: Fejér-Comb Cut-Sum Bounds & Unified Closure (`StatementClosure`)
+# Proof-Free Specification — Shard 5: Fejér-Comb Cut-Sum Bounds & Conditional Spectral-Realization Obstruction (`StatementClosure`)
 
 Proof-free `by sorry` specifications checked by `lake comparator` against `SolutionClosure`.
 Exports the periodic Fejér-comb and super-comb cut-sum bounds (Proposition 6.2) together with
-the unified gap-free Barrier-1 Hard-Gap contradiction across all `M ≥ M0_margin m.v_max` for
-arbitrary bridge constants `C_br > 0` and `C_err : ℝ` (Theorem 1.10).
+the conditional spectral-realization obstruction (Theorem 1.10) ruling out realizations obeying
+Definition 1.4 (`UncorrelatedBlockPhaseRealizationWith`) across all `M ≥ M0_margin m.v_max` for
+arbitrary bridge constants `C_br > 0` and `C_err : ℝ`.
 -/
 
 set_option autoImplicit false

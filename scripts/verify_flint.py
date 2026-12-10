@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Self-contained FLINT/Arb (65- and 218-digit) and exact rational LP verification suite
-for "Hard-Gap Gonek-Hejhal Negative Moments and RH-Only Closure of Uncorrelated
-Block-Phase Pair-Correlation Models".
+for "Hard-Gap Gonek-Hejhal Negative Moments, Block-Phase Adjoint Conservation,
+and a Conditional Spectral-Realization Obstruction".
 
 Independently certifies all numerical constants, exact algebraic identities, exact
 rational LP dual certificates (zero duality gap), adjoint-operator spectra, synthetic
