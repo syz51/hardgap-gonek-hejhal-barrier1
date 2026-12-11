@@ -1,7 +1,8 @@
 hardgap-gonek-hejhal-barrier1 — Third-Party Apache-2.0 Attribution Notice
 
-Original formalization modules under `lean/HardGapBarrier1/` and `lean/Foundations/`
-are Copyright (c) 2026 Yizhe Sun.
+Original formalization modules under `lean/*.lean`, `lean/HardGapBarrier1/`, and
+`lean/Foundations/` are Copyright (c) 2026 Yizhe Sun and licensed under the MIT
+License as described in the root `LICENSE`.
 
 This directory includes minimal transitive-closure prerequisite Lean 4 modules ported
 under the Apache License, Version 2.0 (see `LICENSE-APACHE`), retaining all original

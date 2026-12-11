@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Section (`standalone formalization`): RH-Only Sub-Horizon `L¹([0, 1])` `RS_2` Theorem 1 (`T2B_RS2L1`).
 Pure-Mathlib Lean 4 (`v4.36.0`), zero `sorry`, zero custom axioms.
 

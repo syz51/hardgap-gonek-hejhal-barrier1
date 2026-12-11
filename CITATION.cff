@@ -7,8 +7,8 @@ authors:
     given-names: Yizhe
     orcid: "https://orcid.org/0009-0005-6505-5461"
     email: "syzroy@gmail.com"
-date-released: "2026-12-10"
-version: "1.2.0"
+date-released: "2026-12-11"
+version: "1.2.1"
 doi: "10.5281/zenodo.24965521"
 repository-code: "https://github.com/syz51/hardgap-gonek-hejhal-barrier1"
 license: MIT

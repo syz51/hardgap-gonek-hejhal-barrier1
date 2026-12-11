@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M1):
 Singular Values `s_k(T)`, Schmidt Decomposition, Schauder Adjoint Compactness,
 `s_k(T†) = s_k(T)`, and Two-Sided Ideal Monotonicity `s_k(A T B) ≤ ‖A‖ ‖B‖ s_k(T)`.

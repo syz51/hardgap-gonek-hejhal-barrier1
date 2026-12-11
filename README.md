@@ -2,7 +2,7 @@
 
 [![Verification](https://github.com/syz51/hardgap-gonek-hejhal-barrier1/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/hardgap-gonek-hejhal-barrier1/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24965521.svg)](https://doi.org/10.5281/zenodo.24965521) [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--10--000026-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1) [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/hardgap-gonek-hejhal-barrier1.pdf)** · [Zenodo Preprint (`v1.2.0`)](https://doi.org/10.5281/zenodo.24965521) · [Palomar Registry (`PALOMAR-2026-12-10-000026`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/hardgap-gonek-hejhal-barrier1.pdf)** · [Zenodo Preprint (`v1.2.1`)](https://doi.org/10.5281/zenodo.24965521) · [Palomar Registry (`PALOMAR-2026-12-10-000026`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/StatementGonekDisk.lean`](lean/StatementGonekDisk.lean)), and 65-/218-digit FLINT/Arb numerical verification suite.
 
@@ -41,6 +41,10 @@ Every analytic theorem about $`\zeta(s)`$, $`\zeta'(\rho)`$, $`\mu(n)`$, and $`\
 └── scripts/
     └── verify_flint.py                      # 65- and 218-digit FLINT/Arb numerical verification suite
 ```
+
+## License
+
+Original code, scripts, and Lean 4 formalization modules (`lean/*.lean`, `lean/HardGapBarrier1/`, `lean/Foundations/`) are released under the **MIT License**, the manuscript (`paper/`) is licensed under **CC-BY-4.0**, and third-party prerequisite modules (`lean/FormalMath/`, `lean/OpenAI/`, `lean/PaperLib/`) retain their upstream **Apache-2.0** licenses as documented in [`lean/NOTICE`](lean/NOTICE) and [`lean/LICENSE-APACHE`](lean/LICENSE-APACHE). Because the Citation File Format and Zenodo metadata schemas require a single SPDX license identifier, [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) carry `MIT`, while [`LICENSE`](LICENSE) records the complete MIT / CC-BY-4.0 / Apache-2.0 split.
 
 ## Acknowledgments and Transparency Disclosure
 

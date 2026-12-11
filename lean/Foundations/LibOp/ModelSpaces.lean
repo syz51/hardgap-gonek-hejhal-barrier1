@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M4):
 Inner Multipliers `M_Θ`, Model Spaces `K_Θ = H² ⊖ Θ H²`, Ahern–Clark Orthogonal Splitting,
 Compressed Shift `S_Θ`, Reproducing Kernels `k_w^Θ`, and Monomial Witness `K_{z^N}`.

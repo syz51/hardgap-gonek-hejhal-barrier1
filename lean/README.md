@@ -15,8 +15,8 @@ This directory contains the self-contained, zero-`sorry` Lean 4 (`leanprover/lea
 
 ## Minimal-Closure Architecture (`366` Lean Files)
 
-- `HardGapBarrier1/` (`169` paper proof modules + `9` proof-free `*Defs*.lean` specification splits = `178` modules): complete proofs of all main theorems, supporting lemmas, and non-vacuity `example` witnesses.
-- `Foundations/` (`23` modules): operator-theoretic circle Sobolev/Fejér tools and Dirichlet-polynomial mean-value lemmas.
+- `HardGapBarrier1/` (`168` paper proof modules + `10` `*Def*.lean` specification/definition splits = `178` modules): complete proofs of all main theorems, supporting lemmas, and non-vacuity `example` witnesses.
+- `Foundations/` (`23` modules): original operator-theoretic circle Sobolev/Fejér tools and Dirichlet-polynomial mean-value lemmas (MIT).
 - `FormalMath/` (`134`), `OpenAI/` (`16`), `PaperLib/` (`2`) (`152` minimal transitive prerequisite modules): audited Apache-2.0 analytic number theory prerequisites (unconditional Weil explicit formula, Riemann–von Mangoldt counting, Stirling bounds, `MVDiag 13`, and prime-gap additive sieves); full attribution is recorded in [`NOTICE`](NOTICE) and [`LICENSE-APACHE`](LICENSE-APACHE).
 - Top-level `lean/*.lean` (`13` files): five sharded `Statement*` / `Solution*` comparator pairs, `Solution.lean`, `Headline.lean`, and `VerifyAxioms.lean`.
 

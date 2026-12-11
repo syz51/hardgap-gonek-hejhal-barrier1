@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Section (`standalone formalization`): Dyadic Pair-Correlation Explicit Formula — Part 2c.
 Pure-Mathlib Lean 4 (`v4.36.0`), zero `sorry`, zero custom axioms.
 

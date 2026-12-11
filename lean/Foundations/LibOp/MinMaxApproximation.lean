@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M1):
 Courant–Fischer / Allakhverdiev Min-Max Theorem, Finite-Rank Norm Density &
 Ky Fan / Weyl Singular-Value Inequalities.

@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M2):
 Compact Positive Fractional Powers `|T|^r` (`r > 0`), `S_2 · S_2 → S_1` Product Bound
 & `S_1 = S_2 · S_2` Factorization Theorem.

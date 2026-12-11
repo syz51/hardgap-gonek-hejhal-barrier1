@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M4):
 Hardy Space `H²(𝔻)`, Circle Space `L²(𝕋)`, Unilateral/Bilateral Shifts, Orthogonal Riesz
 Decomposition `L²(𝕋) = H²(𝔻) ⊕ H²₋`, and Szegő Reproducing Kernel on `𝔻`.

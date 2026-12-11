@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-Op` (`standalone formalization`, Milestone M2):
 Hilbert–Schmidt Class `S_2(H₁, H₂)`, Basis-Independent HS Norm & HS Inner Product.
 

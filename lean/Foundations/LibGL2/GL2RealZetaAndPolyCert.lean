@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-GL2` (`standalone formalization`, M4 — Real Zeta Values, Euler Products,
 In-Kernel `ζ(3)` Enclosure, `List ℤ` Polynomial Certificates & Bernoulli Tail Sandwich):
 Provides the reusable analytic & in-kernel certification engine for `GL2Sym2Moments.lean`:
