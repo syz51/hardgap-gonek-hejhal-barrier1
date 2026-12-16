@@ -42,9 +42,9 @@ Every analytic theorem about $`\zeta(s)`$, $`\zeta'(\rho)`$, $`\mu(n)`$, and $`\
     └── verify_flint.py                      # 65- and 218-digit FLINT/Arb numerical verification suite
 ```
 
-## License
+## License & Third-Party Attributions
 
-Original code, scripts, and Lean 4 formalization modules (`lean/*.lean`, `lean/HardGapBarrier1/`, `lean/Foundations/`) are released under the **MIT License**, the manuscript (`paper/`) is licensed under **CC-BY-4.0**, and third-party prerequisite modules (`lean/FormalMath/`, `lean/OpenAI/`, `lean/PaperLib/`) retain their upstream **Apache-2.0** licenses as documented in [`lean/NOTICE`](lean/NOTICE) and [`lean/LICENSE-APACHE`](lean/LICENSE-APACHE). Because the Citation File Format and Zenodo metadata schemas require a single SPDX license identifier, [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) carry `MIT`, while [`LICENSE`](LICENSE) records the complete MIT / CC-BY-4.0 / Apache-2.0 split.
+Original code, scripts, and Lean 4 formalization modules (`lean/*.lean`, `lean/HardGapBarrier1/`, `lean/Foundations/`: `214` original `.lean` files) are released under the **MIT License** ([`LICENSE`](LICENSE)), and the manuscript (`paper/`) is licensed under **CC-BY-4.0**. Minimal transitive Lean 4 prerequisites (`152` ported `.lean` files, `366` total under `lean/`, located in `lean/FormalMath/`, `lean/OpenAI/`, and `lean/PaperLib/`) retain their upstream **Apache-2.0** licenses ([`lean/LICENSE-APACHE`](lean/LICENSE-APACHE), [`lean/NOTICE`](lean/NOTICE)) with full commit-level attribution to `anthropics/formal-math`, `PrimeNumberTheoremAnd` (`AlexKontorovich/PrimeNumberTheoremAnd`, via `lean/FormalMath/Zeta23/FromPNTPlus/`), `openai/math` (`3344da59`, Apache-2.0), `teorth/expdb`, `google-deepmind/formal-papers`, and `AxiomMath/RiemannJensen`. Because the Citation File Format and Zenodo metadata schemas require a single SPDX license identifier, [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) carry `MIT`, while [`LICENSE`](LICENSE) records the complete MIT / CC-BY-4.0 / Apache-2.0 split.
 
 ## Acknowledgments and Transparency Disclosure
 
